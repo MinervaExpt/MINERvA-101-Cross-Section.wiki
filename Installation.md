@@ -1,5 +1,65 @@
-# Installing the MINERvA 101 2021 Tutorial
-TODO
+# Installing the Whole MINERvA 101 2021 Tutorial
+``#Prerequisites: install ROOT
+~/app$ echo $ROOTSYS #Should be set by thisroot.sh.  See ROOT instructions.
+/home/aolivier/app/root/opt
+~/app$ echo $CVSROOT #Set this one yourself.  This is how you check out code from MINERvA CVS repositories
+minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft
+aolivier@aolivier-Precision-7530:~$ kinit #To check out from CVS, you need a Fermilab kerberos ticket right now.  Our goal is to replace the CVS steps with github soon so this requirement goes away.
+
+~/app$ mkdir installExampleMINERvA101 && cd installExampleMINERvA101/ #Make a directory for installing and working on this tutorial
+
+#Check out MINERvA packages from CVS.  This will take a while.
+#TODO: Copy MParamFiles and PlotUtils/data from the tutorial USB stick
+~/app/installExampleMINERvA101$ cvs co Ana/PlotUtils
+~/app/installExampleMINERvA101$ cvs co Ana/UnfoldUtils
+~/app/installExampleMINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
+
+~/app/installExampleMINERvA101$ mkdir opt && cd opt #Create an install "prefix"
+~/app/installExampleMINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
+
+#Build and install PlotUtils
+~/app/installExampleMINERvA101/opt/build$ mkdir PlotUtils && cd PlotUtils
+~/app/installExampleMINERvA101/opt/build/PlotUtils$ CC=`which gcc` CXX=`which g++` cmake ../../../Ana/PlotUtils -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
+#This message is normal after installing each package:
+#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
+#   ROOT component Reflex not found
+#Call Stack (most recent call first):
+#  CMakeLists.txt:21 (find_package)
+#
+#
+#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
+#   ROOT component Cintex not found
+#Call Stack (most recent call first):
+#  CMakeLists.txt:21 (find_package)
+#
+#
+#Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
+#I don't need Cintex on this platform, so skipping it...
+
+~/app/installExampleMINERvA101/opt/build/PlotUtils$ make install #Prints lots of warnings, but there should be no "error"s
+
+#Build and install UnfoldUtils
+~/app/installExampleMINERvA101/opt/build/PlotUtils$ cd .. && mkdir UnfoldUtils && cd UnfoldUtils/
+~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ CC=`which gcc` CXX=`which g++` cmake ../../../Ana/UnfoldUtils -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
+~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ make install
+
+#Build and install tutorial
+~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ cd .. && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section/
+~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ CC=`which gcc` CXX=`which g++` cmake ../../../MINERvA-101-Cross-Section/ -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
+~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ make install
+
+#Run an example job over xrootd
+#TODO: Use the USB stick
+~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ cd ../../..
+~/app/installExampleMINERvA101$ mkdir test && cd test
+~/app/installExampleMINERvA101/test$ cigetcert --noreuseonly --institution 'Fermi National Accelerator Laboratory' --minhours=180 #You'll probably need to be on a GPVM for this.  I have instructions on my Redmine page if you really want to use xrootd from a laptop.  Not for the faint of heart.
+~/app/installExampleMINERvA101/test$ voms-proxy-init --rfc --voms=fermilab:/fermilab/minerva/Role=Analysis --noregen
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_*.sh
+~/app/installExampleMINERvA101/test$ export MPARAMFILESROOT=`pwd`/../MParamFiles
+~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
+
+~/app/installExampleMINERvA101/test$ runEventLoop
+``
 
 # Installing Just this Package
 1. Install [dependencies](#Dependencies)
