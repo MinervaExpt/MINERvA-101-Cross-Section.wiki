@@ -1,0 +1,92 @@
+# The 2021 MINERvA 101 Tutorial
+
+## Goals
+- Extract a working single-differential cross section: Dan's ME inclusive cross section in muon pT
+  - Why Inclusive?
+    - Easiest cross section to extract
+    - No sidebands
+    - Cuts useful to all CC muon analyses
+  - Steps:
+    - Event loop handles all data and MC histograms at same time
+    - Program to extract cross section given file from event loop
+    - Modify Amy/Dan's GENIEXSecExtract for closure test
+    - Use TransWarp to run warping studies and choose number of unfolding iterations
+  - Validation: Compare to Dan's 2D inclusive results at `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_CollablJan2021_MuonEnergyScan/Inclusive_CV`
+  - Status:
+    - Event loop making good progress
+      - (2D) efficiency denominator matches Dan to 1e-3
+      - (2D) Efficiency numerator off by about 5% -> must be MINOS efficiency weight?
+      - Migration matrix filled in same place as efficiency numerator
+      - TODO: Data/selected events, backgrounds
+    - Copy my cross section extraction program?
+    - Hoping to reuse Amy/Dan's GENIEXSecExtract
+    - TransWarp ready
+- Plotting scripts
+- NSF Validation Suite
+- Available energy study
+- Suggestions for intentional bugs to introduce?
+
+## We Have the Technology
+- Goals:
+  - Uses **MAD tuples** at:
+    - Data: TODO
+    - MC: TODO
+  - Works on GPVMs
+  - Works on **personal computers** running:
+    - OS X
+    - Linux (Ubuntu and probably SL7 so far)
+  - Works with only me1A from **AnaTuple USB drives**
+  - Uses Satyajit's **github PlotUtils** repository
+  - Stretch Goal: Automatic setup via CMake's `ExternalProject_Add()`
+  - Stretch Goal: On the grid would be awesome
+  - Stretch Goal: Dan requested 2D cross section
+  - Stretch Goal: Nuclear targets.  Maybe Aneczka's analysis now?
+- We'll be using:
+  - Source code on **public** github: `https://github.com/MinervaExpt/MAT_IncPions`
+  - Build system: CMake
+  - MAT for everything it's worth:
+    - MnvH1D/2D
+    - Systematic universes
+    - MacroUtil
+    - Cutter
+    - TODO: Upgrade/replace HistFolio with Categorized.  Currently in project-specific code.
+    - TODO: Reweighter
+  - Start with PlotUtils from CVS.  I've built it on Zubair's MacBook Pro before with some tweaks.  Eventually switch to Satyajit's github repo.
+  - MParamFiles, UnfoldUtils from CVS.  Maybe put MParamFiles on USB drives if room?
+  - ROOT 6 if we can swing it.  Falling back to ROOT 5.34 shouldn't be a show stopper for at least CVS PlotUtils.
+  - gcc, maybe clang for OS X support?
+  - Markdown for documentation?  Easy for github to turn into web page.  Laura: Put all documentation in github wiki!
+
+## Starting Tasks
+- Andrew
+  - Distribute MAD AnaTuples.  Ordering 10 USB drives now through U of R.  Tested file downloads today.
+  - Figure out remaining efficiency validation problem.  Pretty sure my macro had the same symptoms right before I got it working, so probably in my notes.
+  - Move MAD AnaTuples to /minerva/data at Heidi's request to prevent dCache problems when institutions copy them?
+- Christian
+  - Only OS X tester for now?  Hopefully Sean will catch up in about 1 week.  Not sure if he has a Mac.
+- David
+  - Try compiling what I have on a GPVM.  Tell me what works and what doesn't.
+- On the horizon:
+  - Validate data/selection against Dan's CCQENu AnaTuples.  Someone has to ask Dan which file/histogram to compare to selection.
+  - Install migration matrix.  Should just work once efficiency numerator and data selection work.
+  - Test against Rob's NSF Validation Suite (in PlotUtils).  Probably means adding new histograms to or rewriting event loop.
+  - Background histograms via Categorized.  Dan says we just need GENIE categories.  I at least have those set up in Mehreen's macro.
+
+## Reference
+- Result based on Amy's LE and Dan's ME 2D inclusive analyses.  Amy has a great paper explaining the LE at TODO
+- This tutorial is a heavily modified fork of Mehreen's macro.
+- Key to CCQENu comparison:
+  - Tuples to compare to:
+    - Official CCQENu reference: `https://cdcvs.fnal.gov/redmine/projects/ccqenu-management/wiki`
+    - In playlists directory as `CCQENu_*.txt`.  Ignore the Extended 2p2h playlist though.
+    - Data: `/pnfs/minerva/persistent/users/drut1186/CCQENu_Anatuples/MuonKludge_ProtonLLR_UpdatedNeutron/Data_Merged/minervame1Apass1/*.root`
+    - MC: `/pnfs/minerva/persistent/users/drut1186/CCQENu_Anatuples/MuonKludge_ProtonLLR_UpdatedNeutron/MC_Merged/minervame1Apass1/*.root`
+  - Efficiency numerator: `h_pzmu_ptmu_CC` in `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_CollablJan2021_MuonEnergyScan/Inclusive_CV/EffPurity_MakeFlux-1_minervame1A.root`
+  - Efficiency denominator: `h_pzmu_ptmu_truth_CC` in `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_CollablJan2021_MuonEnergyScan/Inclusive_CV/EffPurity_MakeFlux-1_minervame1A.root`
+  - Selected data: TODO in TODO
+  - Backgrounds: TODO in TODO
+- MAD AnaTuples can be found according to: `https://docs.google.com/spreadsheets/d/1t7AR6FuA6klaxo8lqJfm_ULlVNKQnZgG8UMRB6XCSxs/edit?ts=60806baf#gid=0`.  I might copy them to /minerva/data soon.
+- GENIEXSecExtract program: TODO
+- My repository for cross section extraction program and plotting scripts: `https://github.com/MinervaExpt/NucCCNeutrons/tree/develop` and `https://github.com/aolivier23/MINERvANeutronMultiplicity`
+- Markdown guide for github: `https://guides.github.com/features/mastering-markdown/`
+- CMake setup instructions: In README.md for now.
