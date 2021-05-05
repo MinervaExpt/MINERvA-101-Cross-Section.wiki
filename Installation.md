@@ -57,7 +57,9 @@ aolivier@aolivier-Precision-7530:~$ kinit #To check out from CVS, you need a Fer
 ~/app/installExampleMINERvA101$ mkdir test && cd test
 ~/app/installExampleMINERvA101/test$ cigetcert --noreuseonly --institution 'Fermi National Accelerator Laboratory' --minhours=180 #You'll probably need to be on a GPVM for this.  I have instructions on my Redmine page if you really want to use xrootd from a laptop.  Not for the faint of heart.
 ~/app/installExampleMINERvA101/test$ voms-proxy-init --rfc --voms=fermilab:/fermilab/minerva/Role=Analysis --noregen
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_*.sh
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_PlotUtils.sh
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_UnfoldUtils.sh
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_MAT_IncPions.sh
 ~/app/installExampleMINERvA101/test$ export MPARAMFILESROOT=`pwd`/../MParamFiles
 ~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
 
