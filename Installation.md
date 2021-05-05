@@ -1,5 +1,8 @@
 # Installing the Whole MINERvA 101 2021 Tutorial
-``#Prerequisites: install ROOT
+
+All lines begin with `<path>$ ` to illustrate what directory I'm in in case you run into problems.  Remove this part of the line to run the commands yourself.
+
+```#Prerequisites: install ROOT
 ~/app$ echo $ROOTSYS #Should be set by thisroot.sh.  See ROOT instructions.
 /home/aolivier/app/root/opt
 ~/app$ echo $CVSROOT #Set this one yourself.  This is how you check out code from MINERvA CVS repositories
@@ -59,7 +62,7 @@ aolivier@aolivier-Precision-7530:~$ kinit #To check out from CVS, you need a Fer
 ~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
 
 ~/app/installExampleMINERvA101/test$ runEventLoop
-``
+```
 
 # Installing Just this Package
 1. Install [dependencies](#Dependencies)
