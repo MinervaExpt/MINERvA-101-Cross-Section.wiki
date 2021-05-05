@@ -1,9 +1,9 @@
 # Installation Instructions
 1. Install [dependencies](#Dependencies)
 2. Make a working directory.  Mine is called `MINERvA101_2021/`
-3. Download the complete source from [MinervaExpt](https://github.com/MinervaExpt/MAT_IncPions): `git clone https://github.com/MinervaExpt/MAT_IncPions.git src #Makes a src subdirectory for you`
-4. Make a build directory: `mkdir opt && cd opt && mkdir build && cd build #opt for optimized build as opposed to debug build`
-5. Run cmake to generate a build system: ``cmake ../../src -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release``
+3. Download the complete source from [MinervaExpt](https://github.com/MinervaExpt/MINERvA-101-Cross-Section): `git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git src #Makes a src subdirectory for you`
+4. Make a build directory: `mkdir opt && cd opt && mkdir build && cd build && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section #opt for optimized build as opposed to debug build`
+5. Run cmake to generate a build system: ``cmake ../../../src -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release``
 6. Compile and install: `make install`
 
 For debugging, produce a `debug` build by creating a second build directory and replacing step 5 with: ``cmake ../../src -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Debug``.  This will turn on `assert()`s and include debug symbols that `gdb` and `valgrind` use to tell you line numbers of memory errors.  You probably want to rebuild each dependency in debug mode too to maximize helpfulness of the debugger.
