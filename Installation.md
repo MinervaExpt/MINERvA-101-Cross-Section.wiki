@@ -5,8 +5,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ```#Prerequisites: install ROOT
 ~/app$ echo $ROOTSYS #Should be set by thisroot.sh.  See ROOT instructions.
 /home/aolivier/app/root/opt
-~/app$ echo $CVSROOT #Set this one yourself.  This is how you check out code from MINERvA CVS repositories
-minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft
+~/app$ export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #This is how you check out code from MINERvA CVS repositories
 aolivier@aolivier-Precision-7530:~$ kinit #To check out from CVS, you need a Fermilab kerberos ticket right now.  Our goal is to replace the CVS steps with github soon so this requirement goes away.
 
 ~/app$ mkdir installExampleMINERvA101 && cd installExampleMINERvA101/ #Make a directory for installing and working on this tutorial
