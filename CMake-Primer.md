@@ -9,6 +9,8 @@
 3. Download the complete source from [MinervaExpt](https://github.com/MinervaExpt/MINERvA-101-Cross-Section): `git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git src #Makes a src subdirectory for you`
 4. Make a build directory: `mkdir opt && cd opt && mkdir build && cd build && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section #opt for optimized build as opposed to debug build`
 5. Run cmake to generate a build system: ``cmake ../../../src -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release``
+
+You may have to tell CMake about dependencies with additional flags like this example for PlotUtils: `-DPlotUtils_DIR=/path/to/PlotUtils/opt/lib/cmake`.  Remember to put any such dependencies on your `LD_LIBRARY_PATH` to run the executables you build here!
 6. Compile and install: `make install`
 
 # Debug builds
