@@ -79,3 +79,8 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 TODO: Write an `ExternalProject_add()`-based installer
 
 # FAQs
+1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
+We're going to use a newer ROOT version than what the Gaudi framework uses.  Set up ROOT (and CMake) on the GPVMs like this:
+```source /cvmfs/minerva.opensciencegrid.org/minerva/hep_hpc_products/setups
+setup root v6_10_04d -q e14:prof
+setup cmake v3_7_1```
