@@ -4,7 +4,7 @@
 2. It has higher level commands.  CMake macros do things like `add_executable` instead of calling `g++` directly.  CMake versions after version 3 are better about this than older versions.
 
 # Installing Just this Package with CMake
-1. Install [dependencies](#Dependencies)
+1. Install [dependencies](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Installation/#Dependencies)
 2. Make a working directory.  Mine is called `MINERvA101_2021/`
 3. Download the complete source from [MinervaExpt](https://github.com/MinervaExpt/MINERvA-101-Cross-Section): `git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git src #Makes a src subdirectory for you`
 4. Make a build directory: `mkdir opt && cd opt && mkdir build && cd build && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section #opt for optimized build as opposed to debug build`
