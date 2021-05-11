@@ -49,7 +49,10 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ cd .. && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section/
 ~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ CC=`which gcc` CXX=`which g++` cmake ../../../MINERvA-101-Cross-Section/ -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
 ~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ make install
+```
 
+# Usage
+```
 #Run an example job over xrootd
 #TODO: Use the USB stick
 ~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ cd ../../..
@@ -63,12 +66,6 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
 
 ~/app/installExampleMINERvA101/test$ runEventLoop
-```
-
-# Usage
-```
-source /path/to/install/dir/opt/bin/setup.sh
-runEventLoop #May try to read files via xrootd for now which requires voms-proxy-init and other authentication steps
 ```
 
 # Dependencies
