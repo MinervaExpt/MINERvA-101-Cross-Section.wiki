@@ -68,6 +68,16 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/test$ runEventLoop
 ```
 
+#Special GPVM Instructions
+```
+#Don't do any other setup before or after this.  The normal Gaudi framework setup probably interferes with ROOT 6.
+#If you have problems with conflicting ROOT versions or anything mentions ROOT 5.34 after setup,
+#check your ~/.bash_profile for "source" and comment out any lines like that.
+source /cvmfs/minerva.opensciencegrid.org/minerva/hep_hpc_products/setups
+setup root v6_10_04d -q e14:prof
+setup cmake v3_7_1
+```
+
 # Dependencies
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
 1. [CMake 2.8](https://cmake.org/install/): build system generator for lots of operating systems.  **You probably already have this**
