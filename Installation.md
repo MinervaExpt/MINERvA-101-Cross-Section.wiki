@@ -70,6 +70,8 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 
 # Special GPVM Instructions
 
+If you've logged into a computer at Fermilab for this exercise, run this code each time you log in to work on the MINERvA 101 exercises.  That includes before [installing the tutorial](installing-the-whole-minerva-101-2021-tutorial) for the first time.  We're setting up some of the [dependencies](dependencies) from a standard location that the Open Science Grid and the FermiGrid can also access.
+
 ```
 #Don't do any other setup before or after this.  The normal Gaudi framework setup probably interferes with ROOT 6.
 #If you have problems with conflicting ROOT versions or anything mentions ROOT 5.34 after setup,
