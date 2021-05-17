@@ -15,6 +15,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101$ cvs co Ana/PlotUtils
 ~/app/installExampleMINERvA101$ cvs co Ana/UnfoldUtils
 ~/app/installExampleMINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
+~/app/installExampleMINERvA101$ cvs co MParamFiles
 
 ~/app/installExampleMINERvA101$ mkdir opt && cd opt #Create an install "prefix"
 ~/app/installExampleMINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
