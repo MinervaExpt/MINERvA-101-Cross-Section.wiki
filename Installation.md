@@ -68,7 +68,8 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/test$ runEventLoop
 ```
 
-#Special GPVM Instructions
+# Special GPVM Instructions
+
 ```
 #Don't do any other setup before or after this.  The normal Gaudi framework setup probably interferes with ROOT 6.
 #If you have problems with conflicting ROOT versions or anything mentions ROOT 5.34 after setup,
