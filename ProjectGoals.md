@@ -59,8 +59,18 @@
 
 ## Starting Tasks
 - Andrew
-  - Distribute MAD AnaTuples.  Drives almost complete.
-  - 
+  - Distribute MAD AnaTuples.  Drives almost ready to be mailed.
+  - Improve `runEventLoop` interface and general clean up
+    - Pick playlist on the command line.  How does that interface with flux used?  Should there be a default?
+    - Read playlist from STDIN?
+    - Put everything in one .root file.  Change the file name so it makes more sense in this context.  Make sure histogram names match what cross section extraction expects.  Add in flux and number of nucleons.  Add in metadata about what was run?
+    - How are warping studies going to work?
+    - Write USAGE details in error messages.  Standardize return code and check for failed file accesses while I'm at it.
+  - Copy my cross section program into the tutorial.  Make sure tutorial histograms have the names it expects.
+  - Get GENIEXSecExtract to compile without cmt
+    - Install a CMake build system like I did to PlotUtils and UnfoldUtils
+    - This leads to writing a GENIEXSecExtract for a 1D inclusive cross section
+    - Probably copy Amy and Dan's GENIEXSecExtract and take out the higher dimensionality parts?
 - Christian
   - Only OS X tester for now?  Hopefully Sean will catch up in about 1 week.  Not sure if he has a Mac.
   - Compare 2D inclusive data to Dan
