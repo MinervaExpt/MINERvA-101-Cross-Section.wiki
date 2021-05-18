@@ -1,5 +1,7 @@
 my Current OS: MacOS Big Sur version 11.3.1
 
+The easiest method (for me) to install/upgrade root was ->  brew install root/ brew upgrade root
+
 When trying to compile PlotUtils, the code couldn't find the Headers. error output something like ->
 
 fatal error:‘stdlib.h’ when running make install for Mac
