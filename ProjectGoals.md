@@ -71,6 +71,7 @@
     - Install a CMake build system like I did to PlotUtils and UnfoldUtils
     - This leads to writing a GENIEXSecExtract for a 1D inclusive cross section
     - Probably copy Amy and Dan's GENIEXSecExtract and take out the higher dimensionality parts?
+  - Use `PlotUtils::Model` for all reweights in the tutorial.  Hopefully speeds things up a bit when using systematics.
 - Christian
   - Only OS X tester for now?  Hopefully Sean will catch up in about 1 week.  Not sure if he has a Mac.
   - Compare 2D inclusive data to Dan
@@ -102,3 +103,28 @@
 - My repository for cross section extraction program and plotting scripts: `https://github.com/MinervaExpt/NucCCNeutrons/tree/develop` and `https://github.com/aolivier23/MINERvANeutronMultiplicity`
 - Markdown guide for github: `https://guides.github.com/features/mastering-markdown/`
 - CMake setup instructions: In README.md for now.
+
+## `runEventLoop` User Interface Brainstorming
+- `runEventLoop` needs these modes:
+  - Systematics on/off.  Off is for faster debugging.
+  - 1D cross section mode for the tutorial
+  - 2D cross section from CCQENu for validating the CV
+  - NSF Validation Suite mode for validating systematics
+  - Alternative models for warping studies?
+- Can I combine them?
+  - TLDR: Make extra histograms if and only if the tree name is "CCQE"
+  - 1D versus 2D CCQE mode: check tree name
+    - If it's "CCQE", make 2D histograms on top of others.
+    - Else, just do 1D cross section
+    - Important because I suspect that filling 2D histograms takes _forever_ compared to 1D and I'm impatient
+  - NSF Validation suite: only do this in CCQE mode?
+  - Systematics definitely need to be on in CCQE mode for the validation suite.  `assert()` this?  Does it run fast enough in 1D mode?
+  - Alternative models will require changing the code anyway.
+- User interface itself will just be files.  Following Gtk's Command Line Interface (CLI) design philosophy from good old days: [Gtk documentation](https://developer.gnome.org/GtkApplication/)
+- Application returns 0 if and only if all files opened/closed properly.  If any file not opened properly, it returns something that's not 0.  This way, scripts can decide whether to stop when `runEventLoop` fails.
+- Application prints warnings and errors to `stderr`.  Printout to `stdout` will summarize the configuration and results.  I might print things like event numbers to `std::clog` so I can easily switch between the two later.
+- Can I get the application to support reading file names from `stdin`?
+  - If successful, this would let me use both playlist files and individual files (for e.g. debugging) with no if statement.
+  - Downside: I need to separate data and MC files
+    - I don't want to look for "data" in the file name because that seems like a code stink.
+    - I could look for a tree named "Truth", but then I'd have to open every file an extra time.  Seems like this might kill start performance when reading via xrootd (which is the default plan for the GPVMs).
