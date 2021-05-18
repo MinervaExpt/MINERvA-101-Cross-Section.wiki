@@ -59,13 +59,15 @@
 
 ## Starting Tasks
 - Andrew
-  - Distribute MAD AnaTuples.  Ordering 10 USB drives now through U of R.  Tested file downloads today.
-  - Figure out remaining efficiency validation problem.  Pretty sure my macro had the same symptoms right before I got it working, so probably in my notes.
-  - Move MAD AnaTuples to /minerva/data at Heidi's request to prevent dCache problems when institutions copy them?
+  - Distribute MAD AnaTuples.  Drives almost complete.
+  - 
 - Christian
   - Only OS X tester for now?  Hopefully Sean will catch up in about 1 week.  Not sure if he has a Mac.
+  - Compare 2D inclusive data to Dan
 - David
-  - Try compiling what I have on a GPVM.  Tell me what works and what doesn't.
+  - Compare 2D inclusive backgrounds to Dan
+- Sean
+  - Run NSFValidationSuite against the tutorial.  This will show us whether the standard systematics are working.
 - On the horizon:
   - Validate data/selection against Dan's CCQENu AnaTuples.  Someone has to ask Dan which file/histogram to compare to selection.
   - Install migration matrix.  Should just work once efficiency numerator and data selection work.
