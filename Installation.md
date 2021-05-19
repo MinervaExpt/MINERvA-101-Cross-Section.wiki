@@ -66,7 +66,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/test$ export MPARAMFILESROOT=`pwd`/../MParamFiles
 ~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
 
-~/app/installExampleMINERvA101/test$ runEventLoop
+~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
 ```
 
 # Special GPVM Instructions
