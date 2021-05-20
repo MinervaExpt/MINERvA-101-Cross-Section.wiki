@@ -1,4 +1,5 @@
 # Visibility and Authorship
+- MINERvA collaborators: email Andrew Olivier to get permission to edit this wiki.
 - The entire world can see our repository.  This helps accomplish MINERvA's [data preservation](https://arxiv.org/abs/2009.04548) goals.
 - Don't put things here that you don't want the world to see.  That includes passwords as well as snarky code comments.
 - This is a heavily modified fork of Mehreen's new MAT-based analysis code.  The initial modifications and wiki page were written by Andrew Olivier.
