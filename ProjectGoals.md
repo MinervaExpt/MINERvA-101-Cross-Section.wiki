@@ -11,7 +11,9 @@
     - Program to extract cross section given file from event loop
     - Modify Amy/Dan's GENIEXSecExtract for closure test
     - Use TransWarp to run warping studies and choose number of unfolding iterations
-  - Validation: Compare to Dan's 2D inclusive results at `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_CollablJan2021_MuonEnergyScan/Inclusive_CV`
+  - Validation: Compare to Dan's 2D inclusive results at 
+    - OLD: `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_CollablJan2021_MuonEnergyScan/Inclusive_CV`
+    - NEW(recommended by Dan to David): `/minerva/data/users/drut1186/ME_Inclusive/PubProcessing_v102_Rerun_NoBubbleConstraint_AddedStatUnc/Inclusive_CV`
   - Status:
     - Event loop making good progress
       - (2D) efficiency denominator matches Dan to 1e-3
