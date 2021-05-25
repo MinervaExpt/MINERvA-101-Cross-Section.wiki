@@ -16,6 +16,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101$ cvs co Ana/UnfoldUtils
 ~/app/installExampleMINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
 ~/app/installExampleMINERvA101$ cvs co MParamFiles
+~/app/installExampleMINERvA101$ cvs co GENIEXSecExtract
 
 ~/app/installExampleMINERvA101$ mkdir opt && cd opt #Create an install "prefix"
 ~/app/installExampleMINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
@@ -46,8 +47,13 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ CC=`which gcc` CXX=`which g++` cmake ../../../Ana/UnfoldUtils -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
 ~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ make install
 
+#Build and install GENIEXSecExtract
+~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ cd .. && mkdir GENIEXSecExtract && cd GENIEXSecExtract
+~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ CC=`which gcc` CXX=`which g++` cmake ../../../GENIEXSecExtract -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
+~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ make install
+
 #Build and install tutorial
-~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ cd .. && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section/
+~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ cd .. && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section/
 ~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ CC=`which gcc` CXX=`which g++` cmake ../../../MINERvA-101-Cross-Section/ -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
 ~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ make install
 ```
@@ -89,6 +95,7 @@ setup cmake v3_7_1
 3. [PlotUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/PlotUtils): the MINERvA Analysis Toolkit and associated systematics tools (TODO: via github)
 4. [UnfoldUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks (TODO: via github)
 5. [MParamFiles](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/MParamFiles): additional reweighting and calibration parameters for MINERvA systematics.  **Included on MINERvA 101 USB drives**
+6. GENIEXSecExtract: "Secret" package in the MINERvA CVS repository used for the closure test.
 
 TODO: Write an `ExternalProject_add()`-based installer
 
