@@ -1,4 +1,4 @@
-* [[Prerequisites]]
+* [[Installing Prerequisites]]
 * [[Installation]]
 * [[Exercise A: The Event Loop]]
 * [[Exercise B: The Closure Test]]
