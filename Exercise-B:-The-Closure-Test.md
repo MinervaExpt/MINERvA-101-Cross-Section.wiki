@@ -14,3 +14,5 @@ This is the step you show to the whole collaboration to show that your analysis 
 ## Your Task
 
 ## Solution
+
+### Next: [[Exercise C: Warping Studies]]
