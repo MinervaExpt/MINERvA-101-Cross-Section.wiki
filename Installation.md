@@ -111,3 +111,5 @@ setup cmake v3_7_1
 I recommend you put the tutorial code in a different directory from the one where you run it.  This way, git won't try to commit your tutorial results if you catch a bug in the tutorial, and you'll be much less likely to erase your code changes by mistake if you start an exercise from scratch.
 - On my personal computer, I put *code* in `~/app/installExampleMINERvA101` and *run the tutorial* in `~/Documents/MINERvA101_2021`
 - On the GPVMs, I put *code* in `/minerva/app/users/$USER/installExampleMINERvA101` and *run the tutorial* in `/minerva/data/users/$USER/MINERvA101_2021`
+
+### Next: [[Exercise A: The Event Loop]]
