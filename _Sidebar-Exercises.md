@@ -1,3 +1,4 @@
+# Exercises for MINERvA101 2021
 * [[Installing Prerequisites]]
 * [[Installation]]
 * [[Exercise A: The Event Loop]]
