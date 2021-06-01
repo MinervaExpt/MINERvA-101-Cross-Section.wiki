@@ -7,3 +7,5 @@
 ## Your Task
 
 ## The Solution
+
+### Next: [[Exercise B: The Closure Test]]
