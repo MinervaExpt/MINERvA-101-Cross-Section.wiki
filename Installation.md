@@ -20,22 +20,6 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 #Build and install the tutorial.  Builds several packages for you.
 ~/app/installExampleMINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
 ~/app/installExampleMINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
-
-#This message is normal after installing each package:
-#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
-#   ROOT component Reflex not found
-#Call Stack (most recent call first):
-#  CMakeLists.txt:21 (find_package)
-#
-#
-#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
-#   ROOT component Cintex not found
-#Call Stack (most recent call first):
-#  CMakeLists.txt:21 (find_package)
-#
-#
-#Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
-#I don't need Cintex on this platform, so skipping it...
 ```
 
 # Usage
@@ -85,5 +69,24 @@ setup cmake v3_7_1
 I recommend you put the tutorial code in a different directory from the one where you run it.  This way, git won't try to commit your tutorial results if you catch a bug in the tutorial, and you'll be much less likely to erase your code changes by mistake if you start an exercise from scratch.
 - On my personal computer, I put *code* in `~/app/installExampleMINERvA101` and *run the tutorial* in `~/Documents/MINERvA101_2021`
 - On the GPVMs, I put *code* in `/minerva/app/users/$USER/installExampleMINERvA101` and *run the tutorial* in `/minerva/data/users/$USER/MINERvA101_2021`
+
+3. I got a message about Reflex missing from ROOT.  Is my build OK?
+The following message is normal after installing each package.  Reflex is a part of ROOT 5 that has been replaced in ROOT 6.  This tutorial uses ROOT 6, so it doesn't need Reflex anymore.
+```
+#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
+#   ROOT component Reflex not found
+#Call Stack (most recent call first):
+#  CMakeLists.txt:21 (find_package)
+#
+#
+#CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
+#   ROOT component Cintex not found
+#Call Stack (most recent call first):
+#  CMakeLists.txt:21 (find_package)
+#
+#
+#Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
+#I don't need Cintex on this platform, so skipping it...
+```
 
 ### Next: [[Exercise A: The Event Loop]]
