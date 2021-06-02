@@ -19,10 +19,16 @@ The DATA histogram will also be unique because it comes from the data sample.  A
 * The **backgrounds** are subtracted from the data, so they must also be binned in reco variables and pass the reco selection.
 * The **efficiency numerator** characterizes signal events that pass the reco selection.  It is applied to the data after the migration matrix, so it must be calculated in true variables.
 * The **efficiency denominator** counts all events that pass the signal definition, even if they fail the reco selection.  The AnaTool that produced the **MasterAnaDev AnaTuples** we'll be using already threw out some signal events, so the efficiency denominator has its own larger tuple of events that we could have detected.
-* The **migration matrix** converts reco variables to true variables, so it is a 2D hsitogram with one axis of each type.  We're going to apply it before the efficiency * acceptance correction.
+* The **migration matrix** converts reco variables to true variables, so it is a 2D histogram with one axis of each type.  We're going to apply it before the efficiency * acceptance correction.
 * The **flux** is simulated and constrained independently from our analysis.  It is provided in true variables.
 
 ## Whirlwind Tour of `runEventLoop`
+`runEventLoop` calculates the cross section ingredients in one pass over the data and MC samples.  The flux our detector receives changed throughout data taking, so we split our data sample, and our MC sample to match, into flux periods called **playlists**.  We're going to be analyzing the minervame1A playlist throughout this tutorial.  `runEventLoop` is designed to process only 1 playlist at a time, and we have to tell it which files to process on the command line like this:
+```runEventLoop data.txt mc.txt```
+
+If you hit the TAB key after typing `runEventLoop `, the shell will list suitable file lists.  This is a feature of the **bash shell** called auto-completion.  If you run `runEventLoop` with no arguments, it will tell you about its input and output.  This is typical behavior for programs in UNIX-based operating systems.  If you read its "help text" closely, you'll notice that `runEventLoop` also looks for some environment variables.
+
+The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  
 
 ## Your Task
 
