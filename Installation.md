@@ -12,18 +12,13 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 
 #Check out MINERvA packages from CVS.  This will take a while.
 #TODO: Copy MParamFiles and PlotUtils/data from the tutorial USB stick
-~/app/installExampleMINERvA101$ cvs co Ana/PlotUtils
-~/app/installExampleMINERvA101$ cvs co Ana/UnfoldUtils
 ~/app/installExampleMINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
-~/app/installExampleMINERvA101$ cvs co MParamFiles
-~/app/installExampleMINERvA101$ cvs co GENIEXSecExtract
 
 ~/app/installExampleMINERvA101$ mkdir opt && cd opt #Create an install "prefix"
 ~/app/installExampleMINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
 
-#Build and install PlotUtils
-~/app/installExampleMINERvA101/opt/build$ mkdir PlotUtils && cd PlotUtils
-~/app/installExampleMINERvA101/opt/build/PlotUtils$ CC=`which gcc` CXX=`which g++` cmake ../../../Ana/PlotUtils -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
+#Build and install the tutorial.  Builds several packages for you.
+~/app/installExampleMINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
 #This message is normal after installing each package:
 #CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
 #   ROOT component Reflex not found
@@ -40,22 +35,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 #Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
 #I don't need Cintex on this platform, so skipping it...
 
-~/app/installExampleMINERvA101/opt/build/PlotUtils$ make install #Prints lots of warnings, but there should be no "error"s
-
-#Build and install UnfoldUtils
-~/app/installExampleMINERvA101/opt/build/PlotUtils$ cd .. && mkdir UnfoldUtils && cd UnfoldUtils/
-~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ CC=`which gcc` CXX=`which g++` cmake ../../../Ana/UnfoldUtils -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
-~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ make install
-
-#Build and install GENIEXSecExtract
-~/app/installExampleMINERvA101/opt/build/UnfoldUtils$ cd .. && mkdir GENIEXSecExtract && cd GENIEXSecExtract
-~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ CC=`which gcc` CXX=`which g++` cmake ../../../GENIEXSecExtract -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
-~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ make install
-
-#Build and install tutorial
-~/app/installExampleMINERvA101/opt/build/GENIEXSecExtract$ cd .. && mkdir MINERvA-101-Cross-Section && cd MINERvA-101-Cross-Section/
-~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ CC=`which gcc` CXX=`which g++` cmake ../../../MINERvA-101-Cross-Section/ -DCMAKE_INSTALL_PREFIX=`pwd`/../.. -DCMAKE_BUILD_TYPE=Release #Environment variables CC and CXX only needed on the MINERvA GPVMs
-~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ make install
+~/app/installExampleMINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
 ```
 
 # Usage
@@ -66,11 +46,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/installExampleMINERvA101$ mkdir test && cd test
 ~/app/installExampleMINERvA101/test$ cigetcert --noreuseonly --institution 'Fermi National Accelerator Laboratory' --minhours=180 #You'll probably need to be on a GPVM for this.  I have instructions on my Redmine page if you really want to use xrootd from a laptop.  Not for the faint of heart.
 ~/app/installExampleMINERvA101/test$ voms-proxy-init --rfc --voms=fermilab:/fermilab/minerva/Role=Analysis --noregen
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_PlotUtils.sh
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_UnfoldUtils.sh
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setup_MAT_IncPions.sh
-~/app/installExampleMINERvA101/test$ export MPARAMFILESROOT=`pwd`/../MParamFiles
-~/app/installExampleMINERvA101/test$ export MPARAMFILES=$MPARAMFILESROOT/data
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setup.sh
 
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
 ```
@@ -96,8 +72,6 @@ setup cmake v3_7_1
 4. [UnfoldUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks (TODO: via github)
 5. [MParamFiles](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/MParamFiles): additional reweighting and calibration parameters for MINERvA systematics.  **Included on MINERvA 101 USB drives**
 6. GENIEXSecExtract: "Secret" package in the MINERvA CVS repository used for the closure test.
-
-TODO: Write an `ExternalProject_add()`-based installer
 
 # FAQs
 1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
