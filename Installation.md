@@ -42,7 +42,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ```
 #Run an example job over xrootd
 #TODO: Use the USB stick
-~/app/installExampleMINERvA101/opt/build/MINERvA-101-Cross-Section$ cd ../../..
+~/app/installExampleMINERvA101/opt/build$ cd ../..
 ~/app/installExampleMINERvA101$ mkdir test && cd test
 ~/app/installExampleMINERvA101/test$ cigetcert --noreuseonly --institution 'Fermi National Accelerator Laboratory' --minhours=180 #You'll probably need to be on a GPVM for this.  I have instructions on my Redmine page if you really want to use xrootd from a laptop.  Not for the faint of heart.
 ~/app/installExampleMINERvA101/test$ voms-proxy-init --rfc --voms=fermilab:/fermilab/minerva/Role=Analysis --noregen
