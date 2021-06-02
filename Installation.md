@@ -19,6 +19,8 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 
 #Build and install the tutorial.  Builds several packages for you.
 ~/app/installExampleMINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+~/app/installExampleMINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
+
 #This message is normal after installing each package:
 #CMake Warning at /home/aolivier/app/root/opt/cmake/ROOTConfig.cmake:155 (message):
 #   ROOT component Reflex not found
@@ -34,8 +36,6 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 #
 #Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
 #I don't need Cintex on this platform, so skipping it...
-
-~/app/installExampleMINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
 ```
 
 # Usage
