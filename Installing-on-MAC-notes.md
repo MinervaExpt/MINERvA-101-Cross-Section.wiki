@@ -19,7 +19,7 @@ Update gethub: `git pull origin main`
 
 For USB stick: to Access the files on Mac they are located in the directory of  `/Volumes`
 
-IF you opening a root file using `root -l filename.root` and your not seeing anything it may be you have to add this file to your directory where you using root 
+IF you opening a root file using `root -l filename.root` and your not seeing anything it may be you need to add this file to your directory where you using root commands  
 
 `vim .rootlogon.C`
 then put in it 
