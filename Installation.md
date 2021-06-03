@@ -28,8 +28,7 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 #TODO: Use the USB stick
 ~/app/installExampleMINERvA101/opt/build$ cd ../..
 ~/app/installExampleMINERvA101$ mkdir test && cd test
-~/app/installExampleMINERvA101/test$ cigetcert --noreuseonly --institution 'Fermi National Accelerator Laboratory' --minhours=180 #You'll probably need to be on a GPVM for this.  I have instructions on my Redmine page if you really want to use xrootd from a laptop.  Not for the faint of heart.
-~/app/installExampleMINERvA101/test$ voms-proxy-init --rfc --voms=fermilab:/fermilab/minerva/Role=Analysis --noregen
+~/app/installExampleMINERvA101/test$ source ../opt/bin/setupROOT6OnGPVMs.sh
 ~/app/installExampleMINERvA101/test$ source ../opt/bin/setup.sh
 
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
@@ -43,9 +42,7 @@ If you've logged into a computer at Fermilab for this exercise, run this code ea
 #Don't do any other setup before or after this.  The normal Gaudi framework setup probably interferes with ROOT 6.
 #If you have problems with conflicting ROOT versions or anything mentions ROOT 5.34 after setup,
 #check your ~/.bash_profile for "source" and comment out any lines like that.
-source /cvmfs/minerva.opensciencegrid.org/minerva/hep_hpc_products/setups
-setup root v6_10_04d -q e14:prof
-setup cmake v3_7_1
+source /path/to/MINERvA101Tutorial/opt/bin/setupROOT6OnGPVMs.sh
 ```
 
 # Dependencies
