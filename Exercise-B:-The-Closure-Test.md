@@ -3,6 +3,7 @@
 ## Why do we need a closure test?
 
 ## Step 1a
+# Create the text file with the Paths of the root files 
 
 ## Step 1b
 
