@@ -17,3 +17,8 @@ set up paths for root for my local machine when opening a new terminal:
 
 Update gethub: `git pull origin main`
 
+For USB stick: to Access the files on Mac they are located on directory of  `/Volumes`
+
+
+
+
