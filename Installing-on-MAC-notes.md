@@ -8,12 +8,12 @@ fatal error:‘stdlib.h’ when running make install for Mac
 
 my solution was to
 
-xcode —-install
+`xcode —-install`
 
-pushd /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/ sudo ln -s MacOSX.sdk MacOSX10.14.sdk popd
+`pushd /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/ sudo ln -s MacOSX.sdk MacOSX10.14.sdk popd`
 
 set up paths for root for my local machine:
-source /usr/local/bin/thisroot.sh
+`source /usr/local/bin/thisroot.sh`
 
 Update gethub: `git pull origin main`
 
