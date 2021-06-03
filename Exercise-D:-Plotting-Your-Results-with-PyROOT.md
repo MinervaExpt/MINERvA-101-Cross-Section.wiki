@@ -1,19 +1,36 @@
 # Exercise D: Plotting Your Results with PyROOT
 We're not quite done yet because we don't just publish .root files for other researchers to look at.  We publish **plots**, graphical representations of histograms.  A plot might display only a certain bin range, display multiple histograms together, or split a multi-dimensional histogram into multiple 1D histograms.
 
-We separate _plotting_ from _histogram making_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms yesterday, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
+We separate _plotting_ from _histogram filling_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms yesterday, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
 * Which files you compare
 * What exactly is in the axis labels
 * Displaying related plots together in a regular grid
 * Breaking our systematic uncertainties down into the best possible categories
 * Whether the line colors you use are distinguishable to color-blind researchers
 
-We can write **plotting macros** to make our solutions to these problems reproducible and easy to update.  ROOT's interpreter can actually read a series of plotting commands from a file.  But we're going to use **python** to make our plotting macros shorter and easier to debug.
+We can write **plotting scripts** to make our solutions to these problems reproducible and easy to update.  ROOT's interpreter can actually read a series of plotting commands from a file.  But we're going to use **python** to make our plotting macros shorter and easier to debug.  MINERvAns often choose scripts for plotting over full programs because scripting language programs are easier to update and don't need robust user interfaces.
 
-## Useful PlotUtils
+##ROOT's Plotting Interfaces
+ROOT provides a lot of tools for plotting histograms.  The vast majority of them can be accessed from the [TH1 base class](https://root.cern.ch/doc/master/classTH1.html) that all histograms (even `PlotUtils::MnvH1D`) derive from.  But TH1 itself is very complex, so I'll break down some commonly used tools.
 
-## The Example: A Background Breakdown
+We might want to perform mathematical histograms on histograms before plotting them.  `TH1` provides the interface that allow us to plot ratios of histograms, area normalize them, and subtract backgrounds.  Some common histogram operations are:
+* `TH1::Scale()`: multiply each bin by the same constant.  If that constant is the `TH1::GetIntegral()`, then the scaled histogram is said to be **area-normalized**.
+* `TH1::Divide()`: take the ratio of two histograms.  We usually use `TH1::Divide(TH1*, TH1*, /*...*/)`, which replaces the contents of the first histogram with the ratio, because it's the only interface that propagates systematics between `MnvH1D`s.
+* `TH1::Add()`: add corresponding bins from two histograms **that have the same axes**.  Notice the multiplicative factor in the second parameter.  We use -1 for the scale factor to subtract background histograms from the data in `ExtractCrossSection`.
+
+`TH1::Draw()` (really `TObject::Draw()`) takes a string as its only argument to control options as diverse as not redrawing the current `TCanvas` and drawing a 2D histogram as a contour plot instead of a heatmap.  These so-called "draw options" are actually documented in a separate class, [THistPainter](https://root.cern/doc/master/classTHistPainter.html).  I'll highlight a few I use often:
+* SAME: Draw a histogram on the same `TCanvas` as already-drawn histogram.  Calling `TH1::Draw()` with no arguments erases an existing `TCanvas` and redraws it with just the new histogram.
+* COLZ: Draw a 2D histogram as a heatmap.  The default `TH2::Draw()` behavior is kind of hard to interpret in most cases.  We use this often with `TEXT` to represent migration and covariance matrices.
+* E3: Draw error bars as an error envelope instead.  I usually use this with `SetFillColorAlpha()` to make sure the error envelope is transparent.
+* HIST: Don't draw error bars at all.  Sometimes, the default statistical uncertainties ROOT calculates are distracting or misleading.
+
+You'll notice in the example that I also interact with the axes of a plot, via [TAxis](https://root.cern.ch/doc/master/classTAxis.html), the "window" the histogram is plotted in, via [TCanvas](https://root.cern.ch/doc/master/classTCanvas.html), the [TLegend](https://root.cern.ch/doc/master/classTLegend.html), and a global style variable, [gStyle](https://root.cern.ch/doc/master/classTStyle.html).
+
+## PlotUtils
+
+## Example: A Background Breakdown
 
 ## Your Task
+1. Write a python script that 
 
 ## Solution
