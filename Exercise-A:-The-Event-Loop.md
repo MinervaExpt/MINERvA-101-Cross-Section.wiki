@@ -31,9 +31,37 @@ If you hit the TAB key after typing `runEventLoop `, the shell will list suitabl
 The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  The event selections made are controlled by a `PlotUtils::Cutter`, and the physics model is reweighted to **MnvTunev1** with a `PlotUtils::Model`.  Histograms are mapped to physics quantities by `PlotUtils::Variable`s.  The `main()` function sets all of them up and delegates the event loops to 1 function for each chain.  All of these things are more or less ready for you.
 
 ## Your Task
-Check out the "exerciseA" branch: `cd MINERvA-101-Cross-Section && git checkout exerciseA`.  You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.    
+Check out the "exerciseA" branch: `cd MINERvA-101-Cross-Section && git checkout exerciseA`.  You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
+
+1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
+2. `Write()` is in `WriteMC()` or `WriteData()` so it can be plotted in another program
+3. Call `SyncCVHistos()` in `SyncCVHistos()` so that systematics work correctly
+4. `Fill()` it in `runEventLoop.cxx` in a function like `LoopAndFillData()` after a Universe passes the necessary Cuts.
+
+There are a few example histograms that are not cross section ingredients to get you started.
+
+Once you have the cross section ingredients installed, you're ready to use `runEventLoop`.  In a new shell:
+1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
+2. `source /path/to/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
+3. Create a working directory _that is not in the source code directory or the build area_.  On my laptop, I put this in `Documents/MINERvA101`.  On the GPVMs, I use `/minerva/data/users/$USER/MINERvA101`.
+4. Create a "playlist" file that will tell `runEventLoop` where to find anaTuple files.  On the GPVMs, this is already done for you.  On your laptop, plug in your **MINERvA101 USB drive**:
+    a. On MacOS, new USB drives end up in Volumes.  Run `find Volumes/ -name "MAD_MINERvA101_2021" -type d`.  That should print a directory name I'll call DIR.  Now, run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
+    b. On Linux, new USB drives end up in `/media/$USER/<a bunch of numbers>`.  Look for a new directory here that I'll call DIR.  Then run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
+5. `runEventLoop --help` to get a summary of how it works.
+6. Test your event loop with shorter file lists and systematics off:
+    a. Turn off systematics with `export MNV101_SKIP_SYST=1`
+    b. Generate truncated playlists with `tail -n 5 MAD_USB_MC.txt > shortMC.txt` and `tail -n 5 MAD_USB_Data.txt > shortData.txt`
+7. Now `runEventLoop shortData.txt shortMC.txt`.  Do you get a message that says "Success" at the end?  If not, ask for help from the instructor.
+
+Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
+1. `root -l runEventLoopMC.root`
+2. `.ls #Lists ROOT objects like histograms in the current TDirectory`
+3. `TODO->Draw()`
+
+You should see something like this:
+TODO: post an image of the histogram I have in mind.
 
 ## The Solution
-The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.
+The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare your 
 
 ### Next: [[Exercise B: The Closure Test]]
