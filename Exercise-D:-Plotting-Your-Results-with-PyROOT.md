@@ -32,10 +32,13 @@ A MINERvA-specific package called [PlotUtils](https://cdcvs.fnal.gov/redmine/pro
 We are in the process of releasing PlotUtils to the public via [github](https://github.com/DPUtils/DPUtils).  Check back on this project in a couple of months.
 
 ## PyROOT Primer
+ROOT ships with "python bindings" that make c++ objects available as python objects in a module named `ROOT`.  So, a `TH1D` histogram could be created like: `hist = ROOT.TH1D("name", "title", nBins, min, max)`.  Python works well with ROOT because they use the same kind of memory model.  ROOT often returns opaque pointers to a universal base class called `TObject`, and pyROOT lets us use the full list of functions available to the underlying object.  Make ROOT's python bindings available in a python script by importing it like a module: `import ROOT`.  ROOT also comes with machinery to generate python bindings for user-defined classes when it generates a "dictionary" for c++ code.  We take advantage of this in PlotUtils, so you can also `from ROOT import PlotUtils`.
 
 ## Example: A Background Breakdown
 
+
 ## Your Task
-1. Write a python script that 
+1. Write a python script that compares the cross section from data with the cross section GENIEXSecExtract predicted.  Start with just opening the right files and `Draw()`ing both histograms at once.  Then try to produce a second data/MC ratio plot with an error envelope around the MC line and points for the data.  As a final challenge, try merging both plots into one plot on the same `TCanvas`.
+2. In Amy's 2D Inclusive cross section Wine and Cheese presentation, one of her critical plots broke down the predicted event rate by which GENIE process produced each neutrino interaction.  Using the background histograms as an example, add a `Categorized<>` to `runEventLoop` that breaks the selected events down by `GetInteractionType()`.  If you follow Amy's work closely, you'll notice that she breaks GENIE's DIS category into "Soft DIS" and "True DIS" categories based on kinematics.  Finally, write a python script to plot the total predicted selected event rate along with the individual GENIE categories and data points.
 
 ## Solution
