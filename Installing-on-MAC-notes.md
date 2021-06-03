@@ -12,7 +12,7 @@ my solution was to
 
 `pushd /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/ sudo ln -s MacOSX.sdk MacOSX10.14.sdk popd`
 
-set up paths for root for my local machine:
+set up paths for root for my local machine when opening a new terminal:
 `source /usr/local/bin/thisroot.sh`
 
 Update gethub: `git pull origin main`
