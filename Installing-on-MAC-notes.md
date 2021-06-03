@@ -1,6 +1,6 @@
 my Current OS: MacOS Big Sur version 11.3.1
 
-The easiest method (for me) to install/upgrade root was ->  `brew install` And to upgrade root  `brew upgrade root`
+The easiest method (for me) to install/upgrade root was ->  `brew install root` And to upgrade root  `brew upgrade root`
 
 When trying to compile PlotUtils, the code couldn't find the Headers. error output something like ->
 
