@@ -10,7 +10,7 @@ We separate _plotting_ from _histogram filling_ in MINERvA analyses because plot
 
 We can write **plotting scripts** to make our solutions to these problems reproducible and easy to update.  ROOT's interpreter can actually read a series of plotting commands from a file.  But we're going to use **python** to make our plotting macros shorter and easier to debug.  MINERvAns often choose scripts for plotting over full programs because scripting language programs are easier to update and don't need robust user interfaces.
 
-##ROOT's Plotting Interfaces
+## ROOT's Plotting Interfaces
 ROOT provides a lot of tools for plotting histograms.  The vast majority of them can be accessed from the [TH1 base class](https://root.cern.ch/doc/master/classTH1.html) that all histograms (even `PlotUtils::MnvH1D`) derive from.  But TH1 itself is very complex, so I'll break down some commonly used tools.
 
 We might want to perform mathematical histograms on histograms before plotting them.  `TH1` provides the interface that allow us to plot ratios of histograms, area normalize them, and subtract backgrounds.  Some common histogram operations are:
@@ -27,6 +27,11 @@ We might want to perform mathematical histograms on histograms before plotting t
 You'll notice in the example that I also interact with the axes of a plot, via [TAxis](https://root.cern.ch/doc/master/classTAxis.html), the "window" the histogram is plotted in, via [TCanvas](https://root.cern.ch/doc/master/classTCanvas.html), the [TLegend](https://root.cern.ch/doc/master/classTLegend.html), and a global style variable, [gStyle](https://root.cern.ch/doc/master/classTStyle.html).
 
 ## PlotUtils
+A MINERvA-specific package called [PlotUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/PlotUtils) associates systematic Universes with "central value", or unmodified, histograms.  So, we have to provide plotting functionality for summarizing systematic uncertainties too.  The PlotUtils "histogram with systematics" class, `MnvH1D`, broadcasts operations like `Add()` and `Scale()` to each Universe's histogram.  The error bands on an `MnvH1D` are statistical-only by default though.  To get full error bands, you have to `GetCVHistoWithSystematics()`.  `MnvPlotter` has lots of useful functions like `PlotErrorSummary()` for making sense of Universe histograms as systematic uncertainties.
+
+We are in the process of releasing PlotUtils to the public via [github](https://github.com/DPUtils/DPUtils).  Check back on this project in a couple of months.
+
+## PyROOT Primer
 
 ## Example: A Background Breakdown
 
