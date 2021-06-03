@@ -19,6 +19,25 @@ Update gethub: `git pull origin main`
 
 For USB stick: to Access the files on Mac they are located in the directory of  `/Volumes`
 
+IF you opening a root file using `root -l filename.root` and your not seeing anything it may be you have to add this file to your directory where you using root 
+
+`vim .rootlogon.C`
+then put in it 
+`{`
+  `if( gSystem->Getenv("PLOTUTILSROOT") )`
+  `{`
+    `gInterpreter->AddIncludePath( gSystem->ExpandPathName("$PLOTUTILSROOT") );`
+    `string newpath = string(gROOT->GetMacroPath()) + ":" + string(gSystem->ExpandPathName("$PLOTUTILSROOT")) + "/PlotUtils";`
+    `gROOT->SetMacroPath( newpath.c_str() );`
+    `//gSystem->Load( "libCintex.so" );  // needed to process the dictionaries for the objects`
+    `//Cintex::Enable();`
+    `gSystem->Load( gSystem->ExpandPathName("$PLOTUTILSROOT/libPlotUtils.so") );`
+    `gInterpreter->ExecuteMacro("PlotStyle.C");`
+  `}`
+`}`
+
+
+
 
 
 
