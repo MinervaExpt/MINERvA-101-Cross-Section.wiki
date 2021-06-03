@@ -45,12 +45,12 @@ Once you have the cross section ingredients installed, you're ready to use `runE
 2. `source /path/to/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
 3. Create a working directory _that is not in the source code directory or the build area_.  On my laptop, I put this in `Documents/MINERvA101`.  On the GPVMs, I use `/minerva/data/users/$USER/MINERvA101`.
 4. Create a "playlist" file that will tell `runEventLoop` where to find anaTuple files.  On the GPVMs, this is already done for you.  On your laptop, plug in your **MINERvA101 USB drive**:
-    a. On MacOS, new USB drives end up in Volumes.  Run `find Volumes/ -name "MAD_MINERvA101_2021" -type d`.  That should print a directory name I'll call DIR.  Now, run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
-    b. On Linux, new USB drives end up in `/media/$USER/<a bunch of numbers>`.  Look for a new directory here that I'll call DIR.  Then run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
+    - On MacOS, new USB drives end up in Volumes.  Run `find Volumes/ -name "MAD_MINERvA101_2021" -type d`.  That should print a directory name I'll call DIR.  Now, run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
+    - On Linux, new USB drives end up in `/media/$USER/<a bunch of numbers>`.  Look for a new directory here that I'll call DIR.  Then run: `find DIR/mc -name "*.root" > MAD_USB_MC.txt` and `find DIR/data -name "*.root" > MAD_USB_Data.txt`
 5. `runEventLoop --help` to get a summary of how it works.
 6. Test your event loop with shorter file lists and systematics off:
-    a. Turn off systematics with `export MNV101_SKIP_SYST=1`
-    b. Generate truncated playlists with `tail -n 5 MAD_USB_MC.txt > shortMC.txt` and `tail -n 5 MAD_USB_Data.txt > shortData.txt`
+    - Turn off systematics with `export MNV101_SKIP_SYST=1`
+    - Generate truncated playlists with `tail -n 5 MAD_USB_MC.txt > shortMC.txt` and `tail -n 5 MAD_USB_Data.txt > shortData.txt`
 7. Now `runEventLoop shortData.txt shortMC.txt`.  Do you get a message that says "Success" at the end?  If not, ask for help from the instructor.
 
 Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
