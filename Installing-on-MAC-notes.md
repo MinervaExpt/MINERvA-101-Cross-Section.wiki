@@ -14,3 +14,6 @@ pushd /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Devel
 
 set up paths for root for my local machine:
 source /usr/local/bin/thisroot.sh
+
+Update gethub: `git pull origin main`
+
