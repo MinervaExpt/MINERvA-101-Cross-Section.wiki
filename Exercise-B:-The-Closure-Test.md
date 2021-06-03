@@ -3,8 +3,8 @@
 ## Why do we need a closure test?
 
 ## Step 1a
-Create the text file with the Paths of the root files 
-
+Create a text file with the Paths of the MC root files - Practice your vim and terminal command skills
+I do something like `ls <path> > filenameMC.txt` then add the full path to each line using visual mode in vim. 
 ## Step 1b
 
 ## Step 1c
