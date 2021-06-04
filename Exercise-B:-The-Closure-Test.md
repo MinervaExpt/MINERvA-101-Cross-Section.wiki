@@ -9,6 +9,11 @@ I do something like `ls <path> > filenameMC.txt` then  I add the full path to ea
 * You want to now use `GENIEXSECEXTRACT` to extract a cross-section to compare too. In the /test directory you run `runXSecLooper MCTextFile.txt`
 
 ## Step 1c
+* Once you have two root files, one from runXSecLooper (GENIEXSECEXTRACT) and the other from ExtractCrossSection (Your cross-section script) you want to check that they produce the same result (to about 0.1%) the easiest way to do this visually is to make a ratio plot of the cross-sections. Typically, you'll use your own plotting scripts and make "pretty plots", but you can also do this quickly by using Root interactively. 
+* First you want to open root with two  attached root files, this can be done by `root -l file1.root file2.root`  
+* Next you want to make a histogram object so you can perform operations on it. The Root files are label as _file0, _file1, ...
+* These objects(_fileN) are TFiles and you can perform c++ operations just as in a script
+* From each object you want to get the histogram (mvnh1) that is the cross-section and take the ratio and draw() it! 
 
 ## Step 2
 This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
