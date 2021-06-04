@@ -1,4 +1,3 @@
-# Exercise A: The Event Loop
 An **event loop** reads independent neutrino interactions and reduces them to some simplified format.  Every data preservation analysis starts with one or more event loops over so-called AnaTuples.  There are actually other event loops that were used to produce these AnaTuples, but they have already been run by the production team.
 
 Our **macro stage** event loop will reduce AnaTuples to the ingredients we need for a **cross section**.  We're going to learn to run and edit a simple 1-stage macro stage event loop.  Analysis that produce multi-dimensional cross sections or have other unique computing needs might split their event loops up into more stages by memory requirements or run time.  At the end of this exercise, you'll be have a .root file with cross section ingredients from the `runEventLoop` program you updated.
