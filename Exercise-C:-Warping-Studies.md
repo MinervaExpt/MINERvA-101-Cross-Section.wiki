@@ -1,4 +1,3 @@
-# Exercise C: Warping Studies
 Once we have subtracted estimated backgrounds from the data, we are left with a selected event distribution in reconstructed variables.  The migration matrix we found with the event loop maps our best estimate of true variables to reconstructed variables, so we want to use its inverse for **unfolding**.  Unfortunately, experimental migration matrices are almost never invertible because of effects like smearing during reconstruction and statistical fluctuations in the Monte Carlo.  **Regularization** procedures use extra information from our Monte Carlo simulation to find a minimally biased estimate of the inverse of the migration matrix.
 
 But suppose that our Monte Carlo simulation predicts the wrong event distribution.  It might not predict enough 2p2h interactions for example.  Then, unfolding our background-subtracted data could further bias our published result away from the physics process we're trying to measure.
