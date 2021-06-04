@@ -13,6 +13,7 @@ I do something like `ls <path> > filenameMC.txt` then  I add the full path to ea
 * First you want to open root with two  attached root files, this can be done by `root -l file1.root file2.root`  
 * Next you want to make a histogram object so you can perform operations on it. The Root files are label as _file0, _file1, ...
 * These objects(_fileN) are TFiles and you can perform c++ operations just as in a script
+> * you can look https://root.cern.ch/doc/master/classTH1D.html or https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/entry/AnalysisFramework/Ana/PlotUtils/PlotUtils/MnvH1D.h to see the basic c++ operations.
 * From each object you want to get the histogram (mvnh1) that is the cross-section and take the ratio and draw() it! 
 
 ## Step 2
