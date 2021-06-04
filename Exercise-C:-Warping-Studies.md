@@ -23,14 +23,14 @@ Finally, since the statistical throws make the variance in the mean chi squared 
 ## Your Task
 Modify `runEventLoop` to produce warped migration matrices.  Look for the `Model` object set up in `main()` and add/remove `Reweighter`s to set up [Your Warps](#your-warps).  `TransWarpExtractor` only uses the CV migration matrix, so **use `runEventLoop` with systematics turned off for the warps** to make sure you can finish this exercise in time.
 
-The `runTransWarp.sh` script maps `runEventLoop`'s histograms to `TransWarpExtractor`'s command line arguments.  Run it like `runTransWarp.sh fakeData.root warped.root`.  It will produce a file named TODO each time it is run.  Open these files like this:
+The `runTransWarp.sh` script maps `runEventLoop`'s histograms to `TransWarpExtractor`'s command line arguments.  Run it like `runTransWarp.sh fakeData.root warped.root`.  It will produce a file named `Warping_<warped file name>.root` each time it is run.  Open these files like this:
 
 ```
-root -l TODO.root
+root -l Warping_warpedMC_AMUDIS.root
 TBrowser tb; //Graphical display of directories, histograms, and other ROOT objects
 ```
 
-Now, look at the truncated mean chi2 versus iteration histograms in directory TODO which are named TODO and choose the minimum number of iterations for each warp.  We usually publish a result using the largest minimum number of iterations among 3-4 warps.
+Now, look at the truncated mean chi2 versus iteration histograms in directory `Chi2_Iteration_Dists` which are named `m_avg_chi2_modelData_trueData_iter_chi2_truncated` and choose the minimum number of iterations for each warp.  We usually publish a result using the largest minimum number of iterations among 3-4 warps.
 
 ## Solution
 We'll discuss in person what number of iterations we should choose and whether our warps are reasonable.  I'll fill in some plots here later.
