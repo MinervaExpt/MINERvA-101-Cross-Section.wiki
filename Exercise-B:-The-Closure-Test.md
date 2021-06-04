@@ -1,5 +1,3 @@
-# Exercise B: The Closure Test
-
 ## Why do we need a closure test?
 
 ## Step 1a
