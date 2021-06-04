@@ -21,7 +21,7 @@ This is the step you show to the whole collaboration to show that your analysis 
 ## Your Task
 
 ## Solution
-* to make hist1 
+* to make ratio interactively
 > *  `_file0->cd()`
 > *  `auto denominator = (PlotUtils::MnvH1D*)(gDirectory->Get("nameofhist1"))`
 > *  `_file1->cd()`
