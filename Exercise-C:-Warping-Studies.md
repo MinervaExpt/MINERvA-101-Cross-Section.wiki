@@ -7,11 +7,15 @@ But suppose that our Monte Carlo simulation predicts the wrong event distributio
 ## How to Interpret Warping Study Results
 We want to choose the minimum number of d'Agostini iterations that produces an acceptable chi squared statistic across multiple warped models.  It's also desirable for the chi squared statistic to be stable with number of iterations around the number we pick.  A tool called TransWarpExtractor produces a chi squared versus iterations histogram like this:
 
-TODO: example TransWarp histogram
+[[AMUWarp_profile.png]]
+
+The chi2 is often pretty bad with very few iterations.  That's just an indication that the warp is indeed very different from the CV "fake data".  So zoom in on the y axis so you can focus on the minimum of the chi2 distribution like this:
+
+[[AMUWarp_profile_zoom.png]]
 
 It's a little more complicated because TransWarpExtractor also simulates (Poisson-distributed) statistical fluctuations on each bin.  We usually use the truncated mean chi squared to choose a number of iterations for a given warp.  If the chi squared seems unusually large or the truncated mean is very far from the mean (a different histogram in the same `TDirectory`), then we also look at a heat map of all statistical throws like this:
 
-TODO: example TransWarp heat map
+[[AMUWarp_heatMap_zoom.png]]
 
 Finally, since the statistical throws make the variance in the mean chi squared depend on total number of events, we need a standard for the sample size used in warping studies.  **Our standard is 12e20 Monte Carlo POT** to match the data exposure.  We don't have time to process 12e20 MC POT during MINERvA101 (although **FermiGrid** might help), so this tutorial is only a first look at a warping study for an inclusive analysis.
 
