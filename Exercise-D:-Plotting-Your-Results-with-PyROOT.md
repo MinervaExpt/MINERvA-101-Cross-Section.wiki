@@ -35,6 +35,7 @@ ROOT ships with "python bindings" that make c++ objects available as python obje
 
 ## Example: Background Breakdown
 
+[[pTmuDataMCRatio.png]]
 
 ## Your Task
 1. Write a python script that compares the cross section from data with the cross section GENIEXSecExtract predicted.  Start with just opening the right files and `Draw()`ing both histograms at once.  Then try to produce a second data/MC ratio plot with an error envelope around the MC line and points for the data.  As a final challenge, try merging both plots into one plot on the same `TCanvas`.
