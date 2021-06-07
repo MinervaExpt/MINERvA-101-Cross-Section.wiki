@@ -24,7 +24,18 @@ I do something like `ls <path> > filenameMC.txt` then  I add the full path to ea
 
 
 ## Step 2
-This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
+* This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
+* Possible reasons and checks why your closure test would fail
+1.  Signal definitions are not identical
+2. Unfolding is not closing
+3. Your "MC bkg" subtraction is not correct
+Normalization issues will come in a few varieties
+4. your fiducial volumes in the analysis and GXSEC aren't identical
+5. you used the wrong flux
+6. you used the wrong number of planes for the number of targets
+7. Wrong splines (would be a small effect I suspect)
+
+
 
 ## Your Task
 
