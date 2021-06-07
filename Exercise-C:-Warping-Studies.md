@@ -37,6 +37,17 @@ TBrowser tb; //Graphical display of directories, histograms, and other ROOT obje
 Now, look at the truncated mean chi2 versus iteration histograms in directory `Chi2_Iteration_Dists` which are named `m_avg_chi2_modelData_trueData_iter_chi2_truncated` and choose the minimum number of iterations for each warp.  We usually publish a result using the largest minimum number of iterations among 3-4 warps.
 
 ## Solution
-We'll discuss in person what number of iterations we should choose and whether our warps are reasonable.  I'll fill in some plots here later.
+Look at one heat map, like the example on this page, for each warp.
+1. Estimate the iteration where the mean chi squared starts to level off.  In the example on this page, I think that happens around 6 iterations.
+2. We don't want the rough standard deviation in chi squared to be too large at the iteration we choose.  In this example, I concluded that the deviation isn't too large after about 6 iterations because the slightly green region spans less than the number of degrees of freedom.
+
+Conclusions for each warp:
+| Warp         | iterations | comment           |
+-------------------------------------------------
+| AMU DIS      | 6          | good              |
+| No 2p2h Tune | 8          | good              |
+| Pion Supp.   | 10         | chi squared high  |
+
+The chi squared statistics for this analysis only get slightly better at higher number of iterations and worse at very low number of iterations.  So we choose to unfold the final result to *10 iterations*.
 
 ### Next: [[Exercise D: Plotting your Results with PyROOT]]
