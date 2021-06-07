@@ -48,6 +48,6 @@ Conclusions for each warp:
 
 The chi squared statistics for this analysis only get slightly better at higher number of iterations and worse at very low number of iterations.  So we choose to unfold the final result to **10 iterations**.
 
-If you didn't get your event loop running well enough to pass the closure test, you can look at example warping study results using these files instead: [[warpedMC_AMUDIS.root]], [[warpedMC_2p2h.root]], and [[warpedMC_lowQ2PiJOINT.root]]
+If you didn't get your event loop running well enough to pass the closure test, you can look at example warping study results using these files instead: [AMU DIS](warpedMC_AMUDIS.root), [2p2h tune off](warpedMC_2p2h.root), and [low Q2 pion suppression](warpedMC_lowQ2PiJOINT.root)
 
 ### Next: [[Exercise D: Plotting your Results with PyROOT]]
