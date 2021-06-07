@@ -2,20 +2,18 @@ Once we have subtracted estimated backgrounds from the data, we are left with a 
 
 But suppose that our Monte Carlo simulation predicts the wrong event distribution.  It might not predict enough 2p2h interactions for example.  Then, unfolding our background-subtracted data could further bias our published result away from the physics process we're trying to measure.
 
-**Warping studies** look for this effect and help us figure out how little regularization bias we can get away with.  We change the underlying Monte Carlo simulation in ways that we suspect could better simulate some aspect of the natural process we're measuring and apply it to the unmodified MC selected distribution, which we call "fake data".  We then perform a Chi squared test between the unfolded "fake data" and the unmodified selected signal truth distribution (the efficiency numerator).  As we increase the amount of regularization, measured by the number of times the iterative d'Agostini algorithm is applied, we want this chi squared statistic to approach the number of degrees of freedom (number of bins).
+**Warping studies** look for this effect and help us figure out how little regularization bias we can get away with.  We change the "fake data", generated as a "warped" Monte Carlo simulation, in ways that we suspect could better simulate some aspect of the natural process we're measuring and unfold it with our nominal migration matrix.  We then perform a chi squared test between the unfolded "fake data" and the warped efficiency numerator.  As we increase the amount of regularization, measured by the number of times the iterative d'Agostini algorithm is applied, we want this chi squared statistic to approach the number of degrees of freedom (number of bins).
 
 ## How to Interpret Warping Study Results
-We want to choose the minimum number of d'Agostini iterations that produces an acceptable chi squared statistic across multiple warped models.  It's also desirable for the chi squared statistic to be stable with number of iterations around the number we pick.  A tool called TransWarpExtractor produces a chi squared versus iterations histogram like this:
-
-[[AMUWarp_profile.png]]
-
-The chi2 is often pretty bad with very few iterations.  That's just an indication that the warp is indeed very different from the CV "fake data".  So zoom in on the y axis so you can focus on the minimum of the chi2 distribution like this:
-
-[[AMUWarp_profile_zoom.png]]
-
-It's a little more complicated because TransWarpExtractor also simulates (Poisson-distributed) statistical fluctuations on each bin.  We usually use the truncated mean chi squared to choose a number of iterations for a given warp.  If the chi squared seems unusually large or the truncated mean is very far from the mean (a different histogram in the same `TDirectory`), then we also look at a heat map of all statistical throws like this:
+We want to choose the minimum number of d'Agostini iterations that produces an acceptable chi squared statistic across multiple warped models.  It's also desirable for the chi squared statistic to be stable with number of iterations around the number we pick.  A tool called from PlotUtils TransWarpExtractor produces a chi squared versus iterations histogram like this:
 
 [[AMUWarp_betterHeatMap.png]]
+
+The chi2 is often pretty bad with very few iterations.  That's just an indication that the warp is indeed very different from the CV "fake data".  So I zoomed in on the y axis.
+
+There are multiple entries per bin because TransWarpExtractor also simulates (Poisson-distributed) statistical fluctuations on each bin.  We can also use the truncated mean chi squared (a `TProfile` in the same `TDirectory`), like the plot below, to choose a number of iterations for a given warp.
+
+[[AMUWarp_profile_zoom.png]]
 
 Finally, since the statistical throws make the variance in the mean chi squared depend on total number of events, we need a standard for the sample size used in warping studies.  **Our standard is 12e20 Monte Carlo POT** to match the data exposure.  We don't have time to process 12e20 MC POT during MINERvA101 (although **FermiGrid** might help), so this tutorial is only a first look at a warping study for an inclusive analysis.
 
@@ -25,16 +23,16 @@ Finally, since the statistical throws make the variance in the mean chi squared 
 - Change our DIS model.  In the Low Energy 2D inclusive result, Amy pointed out that DIS dominates in the high pz, high pT regions where the data and MC disagree most violently.  Our colleagues from Aligarh Muslim University had just developed a new model for neutrino Deep Inelastic Scattering that we compared to MnvTunev1.  We're going to reweight GENIE to this AMU model to simulate different DIS kinematics in nature.
 
 ## Your Task
-Modify `runEventLoop` to produce warped migration matrices.  Look for the `Model` object set up in `main()` and add/remove `Reweighter`s to set up [Your Warps](#your-warps).  `TransWarpExtractor` only uses the CV migration matrix, so **use `runEventLoop` with systematics turned off for the warps** to make sure you can finish this exercise in time.
+Modify `runEventLoop` to produce warped "fake data".  Look for the `Model` object set up in `main()` and add/remove `Reweighter`s to set up [Your Warps](#your-warps).  `TransWarpExtractor` only uses the CV migration matrix, so use `runEventLoop` with **systematics turned off** for the warps to make sure you can finish this exercise in time.
 
-The `runTransWarp.sh` script maps `runEventLoop`'s histograms to `TransWarpExtractor`'s command line arguments.  Run it like `runTransWarp.sh fakeData.root warped.root`.  It will produce a file named `Warping_<warped file name>.root` each time it is run.  Open these files like this:
+The `runTransWarp.sh` script maps `runEventLoop`'s histograms to `TransWarpExtractor`'s command line arguments.  Run it like `runTransWarp.sh runEventLoopMC.root warpedMC_AMUDIS.root`.  It will produce a file named `Warping_warpedMC_AMUDIS.root` each time it is run.  Open these files like this:
 
 ```
 root -l Warping_warpedMC_AMUDIS.root
 TBrowser tb; //Graphical display of directories, histograms, and other ROOT objects
 ```
 
-Now, look at the truncated mean chi2 versus iteration histograms in directory `Chi2_Iteration_Dists` which are named `m_avg_chi2_modelData_trueData_iter_chi2_truncated` and choose the minimum number of iterations for each warp.  We usually publish a result using the largest minimum number of iterations among 3-4 warps.
+Now, look at the truncated mean chi2 versus iteration histograms in directory `Chi2_Iteration_Dists` which are named `h_chi2_modelData_trueData_iter_chi2` and choose the minimum number of iterations for each warp.  We usually publish a result using the largest minimum number of iterations among 3-4 warps.
 
 ## Solution
 Look at one heat map, like the example on this page, for each warp.
