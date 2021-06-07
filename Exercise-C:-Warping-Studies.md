@@ -43,11 +43,11 @@ Look at one heat map, like the example on this page, for each warp.
 
 Conclusions for each warp:
 | Warp         | iterations | comment           |
--------------------------------------------------
+|--------------|------------|-------------------|
 | AMU DIS      | 6          | good              |
 | No 2p2h Tune | 8          | good              |
 | Pion Supp.   | 10         | chi squared high  |
 
-The chi squared statistics for this analysis only get slightly better at higher number of iterations and worse at very low number of iterations.  So we choose to unfold the final result to *10 iterations*.
+The chi squared statistics for this analysis only get slightly better at higher number of iterations and worse at very low number of iterations.  So we choose to unfold the final result to **10 iterations**.
 
 ### Next: [[Exercise D: Plotting your Results with PyROOT]]
