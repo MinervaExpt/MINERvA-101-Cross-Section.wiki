@@ -1,5 +1,6 @@
 ## Why do we need a closure test? 
-* You want to dot your i's and cross your t's for the MINERvA Collaboration. The closure test gives the collaboration confidence that your cross-section script produces a  signal definition that is equal to an external MINERvA script.  For this exercise, this is done by comparing the simulation (GENIE Minerva-v1 tune) differential cross-section produced by Exercise A ( pretending it's your personal method ) to the simulation (GENIE Minerva-v1 tune) differential cross-section produced by GENIEXSECEXTRACT (MINERvA's standardized method). 
+* “You must not fool yourself, and you are the easiest person to fool" -Feynman 
+* The closure test gives the collaboration confidence that your cross-section script produces a  signal definition that is equal to an external MINERvA script.  For this exercise, this is done by comparing the simulation (GENIE Minerva-v1 tune) differential cross-section produced by Exercise A ( pretending it's your personal method ) to the simulation (GENIE Minerva-v1 tune) differential cross-section produced by GENIEXSECEXTRACT (MINERvA's standardized method). 
 
 
 
