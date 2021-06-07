@@ -70,7 +70,8 @@ Now, let's look at some of the histograms you produced to make sure they're not 
      KEY: PlotUtils::MnvH1D	pTmu_reweightedflux_integrated;1	pTmu
      KEY: TParameter<double>	pTmu_fiducial_nucleons;1	
    ```
-3. `pTmu_efficiency_numerator->Draw("HIST")`
+3. `pTmu_efficiency_numerator->SetLineWidth(3) #Make histogram line easier to see`
+4. `pTmu_efficiency_numerator->Draw("HIST")`
 
 You should see something like this:
 [[exampleEventLoopHistogram.png]]
