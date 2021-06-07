@@ -15,7 +15,7 @@ The chi2 is often pretty bad with very few iterations.  That's just an indicatio
 
 It's a little more complicated because TransWarpExtractor also simulates (Poisson-distributed) statistical fluctuations on each bin.  We usually use the truncated mean chi squared to choose a number of iterations for a given warp.  If the chi squared seems unusually large or the truncated mean is very far from the mean (a different histogram in the same `TDirectory`), then we also look at a heat map of all statistical throws like this:
 
-[[AMUWarp_heatMap_zoom.png]]
+[[AMUWarp_betterHeatMap.png]]
 
 Finally, since the statistical throws make the variance in the mean chi squared depend on total number of events, we need a standard for the sample size used in warping studies.  **Our standard is 12e20 Monte Carlo POT** to match the data exposure.  We don't have time to process 12e20 MC POT during MINERvA101 (although **FermiGrid** might help), so this tutorial is only a first look at a warping study for an inclusive analysis.
 
