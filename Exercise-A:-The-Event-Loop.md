@@ -61,7 +61,7 @@ You should see something like this:
 TODO: post an image of the histogram I have in mind.
 
 ## The Solution
-The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to the histograms in TODO.
+The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to the histograms in [[runEventLoopMC.root]].
 
 ## Homework
 `runEventLoop` takes a lot longer when it's accounting for our standard set of systematic uncertainties.  Repeat the instructions to run it, but **do not set `MNV101_SKIP_SYST`** this time.  This will take 1-2.5 hours to complete.  If you have problems with your laptop disconnecting from a GPVM while the tutorial is running, read about using GNU `screen` to wrap your interactive session.
