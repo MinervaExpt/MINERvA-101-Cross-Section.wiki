@@ -55,13 +55,28 @@ Once you have the cross section ingredients installed, you're ready to use `runE
 Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
 1. `root -l runEventLoopMC.root`
 2. `.ls #Lists ROOT objects like histograms in the current TDirectory`
-3. `TODO->Draw()`
+   ```
+   TFile**		runEventLoopMC.root	
+ TFile*		runEventLoopMC.root	
+  KEY: PlotUtils::MnvH1D	pTmu_background_Wrong_Sign;1	Wrong_Sign
+  KEY: PlotUtils::MnvH1D	pTmu_background_NC;1	NC
+  KEY: PlotUtils::MnvH1D	pTmu_background_Other;1	Other
+  KEY: PlotUtils::MnvH1D	pTmu_efficiency_numerator;1	pTmu
+  KEY: PlotUtils::MnvH1D	pTmu_efficiency_denominator;1	pTmu
+  KEY: PlotUtils::MnvH2D	pTmu_migration;1	pTmu
+  KEY: PlotUtils::MnvH1D	pTmu_selected_signal_reco;1	pTmu
+  KEY: PlotUtils::MnvH1D	pTmu_data;1	pTmu
+  KEY: TParameter<double>	POTUsed;1	
+  KEY: PlotUtils::MnvH1D	pTmu_reweightedflux_integrated;1	pTmu
+  KEY: TParameter<double>	pTmu_fiducial_nucleons;1	
+   ```
+3. `pTmu_efficiency_numerator->Draw("HIST")`
 
 You should see something like this:
-TODO: post an image of the histogram I have in mind.
+[[exampleEventLoopHistogram.png]]
 
 ## The Solution
-The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to the histograms in [[runEventLoopData.root]] and [[runEventLoopMC.root]].
+The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to [example data](runEventLoopData.root) and [example MC](runEventLoopMC.root).
 
 ## Homework
 `runEventLoop` takes a lot longer when it's accounting for our standard set of systematic uncertainties.  Repeat the instructions to run it, but **do not set `MNV101_SKIP_SYST`** this time.  This will take 1-2.5 hours to complete.  If you have problems with your laptop disconnecting from a GPVM while the tutorial is running, read about using GNU `screen` to wrap your interactive session.
