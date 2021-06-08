@@ -8,28 +8,27 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app$ export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #This is how you check out code from MINERvA CVS repositories
 ~/app$ kinit #To check out from CVS, you need a Fermilab kerberos ticket right now.  Our goal is to replace the CVS steps with github soon so this requirement goes away.
 
-~/app$ mkdir installExampleMINERvA101 && cd installExampleMINERvA101/ #Make a directory for installing and working on this tutorial
+~/app$ mkdir MINERvA101 && cd MINERvA101/ #Make a directory for installing and working on this tutorial
 
 #Check out MINERvA packages from CVS.  This will take a while.
 #TODO: Copy MParamFiles and PlotUtils/data from the tutorial USB stick
-~/app/installExampleMINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
+~/app/MINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
 
-~/app/installExampleMINERvA101$ mkdir opt && cd opt #Create an install "prefix"
-~/app/installExampleMINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
+~/app/MINERvA101$ mkdir opt && cd opt #Create an install "prefix"
+~/app/MINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
 
 #Build and install the tutorial.  Builds several packages for you.
-~/app/installExampleMINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
-~/app/installExampleMINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
+~/app/MINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+~/app/MINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
 ```
 
 # Usage
 ```
 #Run an example job over xrootd
 #TODO: Use the USB stick
-~/app/installExampleMINERvA101/opt/build$ cd ../..
-~/app/installExampleMINERvA101$ mkdir test && cd test
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setupROOT6OnGPVMs.sh
-~/app/installExampleMINERvA101/test$ source ../opt/bin/setup.sh
+~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
+~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
+~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
 
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
 ```
@@ -44,6 +43,9 @@ If you've logged into a computer at Fermilab for this exercise, run this code ea
 #check your ~/.bash_profile for "source" and comment out any lines like that.
 source /path/to/MINERvA101Tutorial/opt/bin/setupROOT6OnGPVMs.sh
 ```
+
+# If You Have a MINERvA101 USB Drive and No Fermilab Computing Account
+Older versions of our CVS dependencies are on your USB drive at `MAD_MINERvA101_2021/Ana` and `MAD_MINERvA101_2021/MParamFiles`.  You still need GENIEXSecExtract which can be downloaded [here](GENIEXSecExtract.tar.gz).  `cp -r` each directory to TODO.  You'll also have to ask me how to disable automatic updates when you install the tutorial.
 
 # Dependencies
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
