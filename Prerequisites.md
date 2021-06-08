@@ -1,13 +1,37 @@
-# Installing Prerequisites
 The main prerequisite for this tutorial is the [ROOT](https://root.cern/) analysis toolkit.  I recommend a tarball-based installation as your first approach.  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball.
 
-## On a Linux Laptop
+## Creating a Working Area
+I put files that I use at work in 3 categories:
+1. source code (usually .h, .cxx, and .py)
+2. binaries and libraries (.so and compiled programs)
+3. documents (.root and most .txt)
+
+I use my working area's **directory structure** to keep them separate because:
+- Documents and binaries are specific to me and my laptop.  So they shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
+- Fermilab has dedicated disk hardware for each of these categories.  For example, `/minerva/app` probably runs code faster than `/pnfs` but is more expensive.
+
+Here's the directory structure you should use for this tutorial:
+### On a Laptop
+- `~/app/MINERvA101` for source code and binaries
+  - `opt` for **binaries**
+  - Directories like `MINERvA-101-Cross-Section` will be populated with **source code** using `git` in the next step
+- `~/Documents/MINERvA101` for **documents**
+
+### On a Fermilab GPVM
+You might have to create `/minerva/app/users/$USER` or `/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /minerva/app/users/$USER` if so and welcome to the team :)
+- `/minerva/app/users/$USER/MINERvA101` for source code and binaries
+  - `opt` for **binaries**
+  - Directories like `MINERvA-101-Cross-Section` will be populated with **source code** using `git` in the next step
+- `/minerva/data/users/$USER/MINERvA101` for **documents**
+
+## Your First ROOT Installation On a Linux Laptop
+We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because one day, you're going to be such an awesome physicist that you'll work on MINERvA and DUNE or something.  ROOT stays the same for both.
 1. Follow the instructions for a **tarball installation** at https://root.cern/install/.  When installing dependencies on Ubuntu 20.04, I had to leave out libssl-devel and a few others for which `apt install` gave me 404 errors.  They seem to already be installed as part of a fresh OS install.
 2. Please get a ROOT version compiled with c++14 or c++17 support if you can.  I had to change one line in the tutorial CMakeLists.txt on Ubuntu 20 when I got a fairly recent ROOT tarball that was compiled with only c++11 support.
 3. Set up ROOT in a new shell.  You have to `source /path/to/root/bin/thisroot.sh`.  Since I only ever work with 1 ROOT version on my laptop, I make this automatic whenever I open a terminal.  To do that, put it as a new line in your `~/.bashrc`.
 4. To keep your PlotUtils code up to date, you'll need to install kerberos too for now.  On Ubuntu, you want the package `krb5-user` for *MIT kerberos* and not Heimdall Kerberos.  Then, you'll need to update your `/etc/krb5.conf` to match [Fermilab's standards](https://authentication.fnal.gov/krb5conf/).
 
-## On a MacBook
+## Your First ROOT Installation On a MacBook
 With `homebrew`:
 1. `brew install root`
 2. Install xcode to see the c++ standard libraries for things like `std::vector`
