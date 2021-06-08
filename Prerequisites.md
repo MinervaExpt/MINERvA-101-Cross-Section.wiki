@@ -64,7 +64,7 @@ With `homebrew`:
 4. To keep your PlotUtils code up to date, you'll need to install kerberos too for now.  You need *MIT kerberos* and not Heimdall Kerberos to talk to Fermilab's code repositories.  Then, you'll need to update your `/etc/krb5.conf` to match [Fermilab's standards](https://authentication.fnal.gov/krb5conf/).
 
 ### On one of Fermilab's GPVMs
-Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
+Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this on your own, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
 
 ## Every Time you Start Work
 Every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day when you're entrusted with work on another experiment.
