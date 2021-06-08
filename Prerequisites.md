@@ -2,9 +2,11 @@ The main prerequisite for this tutorial is the [ROOT](https://root.cern/) Object
 
 ## Creating a Working Area
 I put files that I use at work in 3 categories:
-1. source code (usually .h, .cxx, and .py)
-2. binaries and libraries (.so and compiled programs)
-3. documents (.root and most .txt)
+1. source code (usually `.h`, `.cxx`, `.sh`, and `.py`)
+2. binaries and libraries (`.so` and compiled programs)
+3. documents (`.root` and most `.txt`)
+
+I **run** my programs in my documents directory so that their files end up in the right place automatically.  So, I often have **two terminals** set up when I'm working: one working in documents and another working on source code.
 
 I use my working area's **directory structure** to keep them separate because:
 - Documents and binaries are specific to me and my laptop.  So they shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
