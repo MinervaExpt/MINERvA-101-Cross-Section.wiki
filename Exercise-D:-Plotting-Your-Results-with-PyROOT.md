@@ -42,3 +42,22 @@ ROOT ships with "python bindings" that make c++ objects available as python obje
 2. In [Amy's 2D Inclusive cross section Wine and Cheese presentation](https://minerva-docdb.fnal.gov/cgi-bin/sso/RetrieveFile?docid=25818&filename=W%26C_2DInclusive.pdf&version=3), one of her plots broke down the predicted event rate by which GENIE process produced each neutrino interaction.  Using the background histograms as an example, add a `Categorized<>` to `runEventLoop` that breaks the selected events down by `GetInteractionType()`.  If you follow Amy's work closely, you'll notice that she breaks GENIE's DIS category into "Soft DIS" and "True DIS" categories based on kinematics.  Finally, write a python script to plot the total predicted selected event rate along with the individual GENIE categories and data points.
 
 ## Solution
+
+## FAQs
+1. When I run `backgroundStack.py`, I get messages like:
+```
+Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvH1D
+Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvH1D
+TClass::Init:0: RuntimeWarning: no dictionary for class PlotUtils::MnvH1D is available
+Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvH1D
+Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvVertErrorBand
+Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvVertErrorBand
+```
+Solution: make sure you run in a directory with a `.rootlogon.C` file like the one in [[Prerequisites]]
+
+2. I get a message about ROOT not being a module:
+```
+from ROOT import *
+ImportError: No module named ROOT
+```
+Solution: Copy `backgroundStack.py` to your working directory and run it like this instead: `python3 backgroundStack.py`.  The problem is that your ROOT installation was built against python3, but your system `python` command points to python 2.  I ran out of time to juggle this requirements across platforms.
