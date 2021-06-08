@@ -43,6 +43,6 @@ Verify that the `main` branch of this tutorial passes the closure test.
 > *  `_file1->cd()`
 > *  `auto numerator = (PlotUtils::MnvH1D*)(gDirectory->Get("nameofhist2"))`
 > * `numerator->Divide(numerator, denominator)`
-> * `numerator->Draw()`
+> * `numerator->Draw("HIST")`
 
 ### Next: [[Exercise C: Warping Studies]]
