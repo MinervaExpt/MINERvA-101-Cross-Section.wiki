@@ -1,4 +1,4 @@
-The main prerequisite for this tutorial is the [ROOT](https://root.cern/) analysis toolkit.  I recommend a tarball-based installation as your first approach.  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball.
+The main prerequisite for this tutorial is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  I'm also going to walk you through how to organize your first MINERvA files.
 
 ## Creating a Working Area
 I put files that I use at work in 3 categories:
@@ -12,33 +12,66 @@ I use my working area's **directory structure** to keep them separate because:
 
 Here's the directory structure you should use for this tutorial:
 ### On a Laptop
-- `~/app/MINERvA101` for source code and binaries
+- `CODE=~/app/MINERvA101` for source code and binaries
   - `opt` for **binaries**
   - Directories like `MINERvA-101-Cross-Section` will be populated with **source code** using `git` in the next step
-- `~/Documents/MINERvA101` for **documents**
+- `DOCS=~/Documents/MINERvA101` for **documents**
 
 ### On a Fermilab GPVM
 You might have to create `/minerva/app/users/$USER` or `/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /minerva/app/users/$USER` if so and welcome to the team :)
-- `/minerva/app/users/$USER/MINERvA101` for source code and binaries
+- `CODE=/minerva/app/users/$USER/MINERvA101` for source code and binaries
   - `opt` for **binaries**
   - Directories like `MINERvA-101-Cross-Section` will be populated with **source code** using `git` in the next step
-- `/minerva/data/users/$USER/MINERvA101` for **documents**
+- `DOCS=/minerva/data/users/$USER/MINERvA101` for **documents**
 
-## Your First ROOT Installation On a Linux Laptop
+### Put this File in your Documents Directory
+The packages we're about to install have to be told how to work together to read MINERvA's histogram format.  Something called the dynamic linker does this when we compile a program, but scripts and interpreters need specialized help.  So, we're going to create a ROOT configuration file specific to this MINERvA setup.  Call it `$DOCS/.rootlogon.C`:
+```
+{
+  if( gSystem->Getenv("PLOTUTILSROOT") )
+  {
+    gInterpreter->AddIncludePath( gSystem->ExpandPathName("$PLOTUTILSROOT") );
+    string newpath = string(gROOT->GetMacroPath()) + ":" + string(gSystem->ExpandPathName("$PLOTUTILSROOT")) + "/PlotUtils";
+    gROOT->SetMacroPath( newpath.c_str() );
+
+    //gSystem->Load( "libCintex.so" );  // ROOT 5 only
+    //Cintex::Enable();
+    gSystem->Load( gSystem->ExpandPathName("$PLOTUTILSROOT/libPlotUtils.so") );
+  }
+}
+```
+Starting a file name with `.` makes it a "hidden" file on UNIX-like operating systems.  `ls` won't show it, but `ls -a` will.
+
+## Your First ROOT Installation
+The ROOT Object-Oriented Toolkit was written by physicists to speed up and simplify analysis of large data sets.  It comes with its own libraries, a custom (binary) file format, and an interpreter that treats c++ like a scripting language.  It even has "python bindings" that let us use its libraries from the python scripting language.  It does some things really well and other things we just have to live with.
+
+I recommend a tarball-based installation as your first approach.  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball.
+
+### On a Linux Laptop
 We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because one day, you're going to be such an awesome physicist that you'll work on MINERvA and DUNE or something.  ROOT stays the same for both.
 1. Follow the instructions for a **tarball installation** at https://root.cern/install/.  When installing dependencies on Ubuntu 20.04, I had to leave out libssl-devel and a few others for which `apt install` gave me 404 errors.  They seem to already be installed as part of a fresh OS install.
 2. Please get a ROOT version compiled with c++14 or c++17 support if you can.  I had to change one line in the tutorial CMakeLists.txt on Ubuntu 20 when I got a fairly recent ROOT tarball that was compiled with only c++11 support.
 3. Set up ROOT in a new shell.  You have to `source /path/to/root/bin/thisroot.sh`.  Since I only ever work with 1 ROOT version on my laptop, I make this automatic whenever I open a terminal.  To do that, put it as a new line in your `~/.bashrc`.
 4. To keep your PlotUtils code up to date, you'll need to install kerberos too for now.  On Ubuntu, you want the package `krb5-user` for *MIT kerberos* and not Heimdall Kerberos.  Then, you'll need to update your `/etc/krb5.conf` to match [Fermilab's standards](https://authentication.fnal.gov/krb5conf/).
 
-## Your First ROOT Installation On a MacBook
+### On a MacBook
 With `homebrew`:
 1. `brew install root`
 2. Install xcode to see the c++ standard libraries for things like `std::vector`
 3. You might have to `brew update root` too
 4. To keep your PlotUtils code up to date, you'll need to install kerberos too for now.  You need *MIT kerberos* and not Heimdall Kerberos to talk to Fermilab's code repositories.  Then, you'll need to update your `/etc/krb5.conf` to match [Fermilab's standards](https://authentication.fnal.gov/krb5conf/).
 
-## On one of Fermilab's GPVMs
-Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.
+### On one of Fermilab's GPVMs
+Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
+
+## Every Time you Start Work
+Every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day when you're entrusted with work on another experiment.
+```
+export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #All CVS version control packages come from MINERvA via Fermilab
+kinit #Use your Fermilab computing account.  Don't do this on GPVMs.  There's a way around this if you can't do it on your personal computer.
+source $CODE/root/opt/bin/thisroot.sh #Set up ROOT.  On MacOS installed via Homebrew, might be /usr/local/bin/root/thisroot.sh instead
+```
+
+We're going to add another instruction that I don't usually put in my `.bashrc` at the end of the next step.
 
 ### Next: [[Installation]]
