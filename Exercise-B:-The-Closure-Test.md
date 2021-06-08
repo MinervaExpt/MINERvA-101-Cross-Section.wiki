@@ -11,7 +11,7 @@ The actual closure test consists of:
 Unfortunately, this rarely works on your first few tries.  So far, GENIEXSecExtract is completely independent of your analysis signal definition, so discrepancies between signal definitions are common.  Our machinery for dealing with the flux also got much more complicated when we realized that the Medium Energy era flux delivered was not what we planned for.  There are 3 more steps you can do to help isolate problems in your analysis' closure test.  Most analyzers start here in practice:
 1. Efficiency numerator = unfolded MC-treated-as-data
 2. Efficiency denominator = `pT_xsec_evRate`
-3. MC selected signal in reco variables = reco unfold distribution (??? Figure out what this last thing is)
+You can also check that MC selected signal in reco variables = projection of migration matrix onto reco axis.
 
 ## Interpreting Closure Tests
 * This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
