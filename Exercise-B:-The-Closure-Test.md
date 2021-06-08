@@ -45,4 +45,10 @@ Verify that the `main` branch of this tutorial passes the closure test.
 > * `numerator->Divide(numerator, denominator)`
 > * `numerator->Draw("HIST")`
 
+## Bonus: Debugging with the Closure Test
+I've broken `runEventLoop` in subtle ways on branch `Exercise-B-Bonus`.  If you check out that branch and attempt the closure test, you should get plots like this:
+[[TODO: broken closure]]
+
+Use the debugging closure sub-steps and compare `runXSecLooper` to `runEventLoop` to see if you can fix this analysis.  This is more like what happened to me the first time I tried to run the closure test.  To see the solution, learn to use `git diff` across branches and compare to `main`.
+
 ### Next: [[Exercise C: Warping Studies]]
