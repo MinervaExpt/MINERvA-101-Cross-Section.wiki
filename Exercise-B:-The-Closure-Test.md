@@ -15,15 +15,15 @@ You can also check that MC selected signal in reco variables = projection of mig
 
 ## Interpreting Closure Tests
 * This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
-* Possible reasons and checks why your closure test would fail
-1.  Signal definitions are not identical
-2. Unfolding is not closing
-3. Your "MC bkg" subtraction is not correct
-Normalization issues will come in a few varieties
-1. your fiducial volumes in the analysis and GXSEC aren't identical
-2. you used the wrong flux
-3. you used the wrong number of planes for the number of targets
-4. Wrong splines (would be a small effect I suspect)
+* Shape differences might mean:
+    1.  Signal definitions are not identical
+    2. Unfolding is not closing
+    3. Your "MC bkg" subtraction is not correct
+* Normalization issues will come in a few varieties
+    1. your fiducial volumes in the analysis and GXSEC aren't identical
+    2. you used the wrong flux
+    3. you used the wrong number of planes for the number of targets
+    4. Wrong splines (would be a small effect I suspect)
 
 ## Your Task
 Verify that the `main` branch of this tutorial passes the closure test.
