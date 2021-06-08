@@ -1,5 +1,5 @@
 # Exercises for MINERvA101 2021
-* [[Installing Prerequisites]]
+* [[Prerequisites]]
 * [[Installation]]
 * [[Exercise A: The Event Loop]]
 * [[Exercise B: The Closure Test]]
