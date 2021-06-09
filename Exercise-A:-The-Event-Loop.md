@@ -30,7 +30,17 @@ If you hit the TAB key after typing `runEventLoop `, the shell will list suitabl
 The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  The event loop is really a loop over systematic Universes from the [MINERvA Analysis Toolkit](https://arxiv.org/abs/2103.08677).  Each Universe triggers a separate analysis with an assumption about our detector or our reconstruction changed.  The event selections made are controlled by a `PlotUtils::Cutter`, and the physics model is reweighted to **MnvTunev1** with a `PlotUtils::Model`.  Histograms are mapped to physics quantities by `PlotUtils::Variable`s.  The `main()` function sets all of them up and delegates the event loops to 1 function for each chain.  All of these things are more or less ready for you.
 
 ## Your Task
-Check out the "exerciseA" branch: `cd MINERvA-101-Cross-Section && git checkout Exercise-A`.  You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
+Check out the "exerciseA" branch: 
+
+```
+#from opt/build...
+cd ../../MINERvA-101-Cross-Section
+git checkout Exercise-A
+cd ../opt/build
+make install #Compile the modified code to start this tutorial
+```
+
+You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
 
 1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
 2. `Write()` is in `WriteMC()` or `WriteData()` so it can be plotted in another program
