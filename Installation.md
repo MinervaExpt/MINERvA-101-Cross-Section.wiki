@@ -10,22 +10,21 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 
 ~/app$ mkdir MINERvA101 && cd MINERvA101/ #Make a directory for installing and working on this tutorial
 
-#Check out MINERvA packages from CVS.  This will take a while.
-#TODO: Copy MParamFiles and PlotUtils/data from the tutorial USB stick
+#Check out this tutorial from github
 ~/app/MINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
 
 ~/app/MINERvA101$ mkdir opt && cd opt #Create an install "prefix"
 ~/app/MINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
 
-#Build and install the tutorial.  Builds several packages for you.
+#Build and install the tutorial.  Builds several packages for you.  If you don't have PlotUtils etc. already, checks them out for you.
 ~/app/MINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
 ~/app/MINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
 ```
 
 # Usage
 ```
-#Run an example job over xrootd
-#TODO: Use the USB stick
+#Run an example job over xrootd on a GPVM.
+#If you have the MINERvA 101 USB drive, move on to Exercise A to learn how to find the files to test.
 ~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
