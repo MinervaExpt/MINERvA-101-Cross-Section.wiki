@@ -26,7 +26,18 @@ You can also check that MC selected signal in reco variables = projection of mig
     4. Wrong splines (would be a small effect I suspect)
 
 ## Your Task
-Verify that the `main` branch of this tutorial passes the closure test.
+Verify that the `main` branch of this tutorial passes the closure test:
+
+```
+#from opt/build...
+cd ../../MINERvA-101-Cross-Section
+git checkout main
+cd ../opt/build
+make install #Build the main working copy again
+```
+
+You might recognize these steps from the beginning of exercise A.  In general, when I ask you to move to a different **git branch**, you need to do this.  Updating the code doesn't update the programs!
+
 * From the Event Rate step you should have produced an MC root file, with this root file you want to extract a cross-section using ExtractCrossSection , by running this command `ExtractCrossSection 1 runEventLoopMC.root runEventLoopMC.root`
 * You want to now use `GENIEXSECEXTRACT` to extract a cross-section to compare too. In the /test directory you run `runXSecLooper MCTextFile.txt`
 * Once you have two root files, one from runXSecLooper (GENIEXSECEXTRACT) and the other from ExtractCrossSection (Your cross-section script) you want to check that they produce the same result (to about 0.1%) the easiest way to do this visually is to make a ratio plot of the cross-sections. Typically, you'll use your own plotting scripts and make "pretty plots", but you can also do this quickly by using Root interactively. 
