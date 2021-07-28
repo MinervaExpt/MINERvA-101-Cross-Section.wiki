@@ -16,7 +16,8 @@ All lines begin with `<path>$ ` to illustrate what directory I'm in in case you 
 ~/app/MINERvA101$ mkdir opt && cd opt #Create an install "prefix"
 ~/app/MINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
 
-#Build and install the tutorial.  Builds several packages for you.  If you don't have PlotUtils etc. already, checks them out for you.
+#Build and install the tutorial.  Builds several packages for you.  If you don't have PlotUtils etc. already, checks them out for you. 
+# Need to have ROOT6 Set up or else you will get an error related to C++14 (See Usage section) for how to setup ROOT6)
 ~/app/MINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
 ~/app/MINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
 ```
