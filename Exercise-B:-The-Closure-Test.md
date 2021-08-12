@@ -39,7 +39,7 @@ make install #Build the main working copy again
 You might recognize these steps from the beginning of exercise A.  In general, when I ask you to move to a different **git branch**, you need to do this.  Updating the code doesn't update the programs!
 
 * From the Event Rate step you should have produced an MC root file, with this root file you want to extract a cross-section using ExtractCrossSection , by running this command `ExtractCrossSection 1 runEventLoopMC.root runEventLoopMC.root`
-* You want to now use `GENIEXSECEXTRACT` to extract a cross-section to compare too. In the /test directory you run `runXSecLooper MCTextFile.txt`
+* You want to now use `GENIEXSECEXTRACT` to extract a cross-section to compare too. In the /test directory you run `runXSecLooper MAD_minervame1A_MC_andrewsGPVM.txt #Only argument is the MC playlist file you made/found in Exercise A`
 * Once you have two root files, one from runXSecLooper (GENIEXSECEXTRACT) and the other from ExtractCrossSection (Your cross-section script) you want to check that they produce the same result (to about 0.1%) the easiest way to do this visually is to make a ratio plot of the cross-sections. Typically, you'll use your own plotting scripts and make "pretty plots", but you can also do this quickly by using Root interactively. 
     * First you want to open root with two  attached root files, this can be done by `root -l file1.root file2.root`  
     * Next you want to make a histogram object so you can perform operations on it. The Root files are label as _file0, _file1, ...
