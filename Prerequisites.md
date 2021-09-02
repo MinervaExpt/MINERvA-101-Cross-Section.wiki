@@ -1,18 +1,18 @@
-The main prerequisite for this tutorial is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  I'm also going to walk you through how to organize your first MINERvA files.
+In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  But the first thing you should do is to setup a working area and some directories that will help keep your files organizes.  
 
-## Creating a Working Area
-I put files that I use at work in 3 categories:
+## Create a Working Area
+That files that you'll download and create when working through the tutorial can be divided into three categories:
 1. source code (usually `.h`, `.cxx`, `.sh`, and `.py`)
 2. binaries and libraries (`.so` and compiled programs)
 3. documents (`.root` and most `.txt`)
 
-I **run** my programs in my documents directory so that their files end up in the right place automatically.  So, I often have **two terminals** set up when I'm working: one working in documents and another working on source code.
+You are of course free to organize these files however you want, but we strongly recommend that you create separate directories for each of the above categories, as described below.  We also recommend that you **run** your programs in your documents directory so that their output files end up in the right place automatically.  You may find it convenient to have **two terminals** set up when you are working: one working in documents and another working on source code.
 
-I use my working area's **directory structure** to keep them separate because:
-- Documents and binaries are specific to me and my laptop.  So they shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
-- Fermilab has dedicated disk hardware for each of these categories.  For example, `/minerva/app` probably runs code faster than `/pnfs` but is more expensive.
+It is a good idea to keep these directories separate because:
+- Documents and binaries are specific to you and the computer you are working on.  They shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
+- Fermilab has dedicated disk hardware for each of these categories.  For example, `/minerva/app` runs code faster than `/pnfs` but is more expensive, so you are limited in the amount of data you can store there.  
 
-Here's the directory structure you should use for this tutorial:
+Here's the directory structure you should create and use for this tutorial:
 ### On a Laptop
 - `CODE=~/app/MINERvA101` for source code and binaries
   - `opt` for **binaries**
@@ -20,7 +20,7 @@ Here's the directory structure you should use for this tutorial:
 - `DOCS=~/Documents/MINERvA101` for **documents**
 
 ### On a Fermilab GPVM
-You might have to create `/minerva/app/users/$USER` or `/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /minerva/app/users/$USER` if so and welcome to the team :)
+You might have to create `/minerva/app/users/$USER` and/or `/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /minerva/app/users/$USER` if so and welcome to the team :). You should also create:
 - `CODE=/minerva/app/users/$USER/MINERvA101` for source code and binaries
   - `opt` for **binaries**
   - Directories like `MINERvA-101-Cross-Section` will be populated with **source code** using `git` in the next step
