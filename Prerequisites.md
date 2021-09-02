@@ -1,5 +1,7 @@
 In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  But the first thing you should do is to setup a working area and some directories that will help keep your files organized.  
 
+It is possible to execute this tutorial either on your own laptop or on a MINERvA computer at fermilab (a minervagpvm).  Note that the instructions below are different for each of these cases, so be sure to follow the instructions relevant to your situation.  
+
 ## Create a Working Area
 The files that you'll download and create when working through the tutorial can be divided into three categories:
 1. source code (usually `.h`, `.cxx`, `.sh`, and `.py`)
