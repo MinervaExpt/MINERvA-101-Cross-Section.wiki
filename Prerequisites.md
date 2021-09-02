@@ -49,7 +49,7 @@ Starting a file name with `.` makes it a "hidden" file on UNIX-like operating sy
 ## Your First ROOT Installation
 The ROOT Object-Oriented Toolkit was written by physicists to speed up and simplify analysis of large data sets.  It comes with its own libraries, a custom (binary) file format, and an interpreter that treats c++ like a scripting language.  It even has "python bindings" that let us use its libraries from the python scripting language.  It does some things really well and other things we just have to live with.
 
-I recommend a tarball-based installation as your first approach.  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball.
+If you are working on a minervagpvm, ROOT is already installed, so you will not need to downlaod or build it.  If you are working on your own laptop, we recommend a tarball-based installation as your first approach (more instructions below).  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  Generally speaking, you should choose the newest version of root.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball.
 
 ### On a Linux Laptop
 We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because one day, you're going to be such an awesome physicist that you'll work on MINERvA and DUNE or something.  ROOT stays the same for both.
@@ -69,7 +69,7 @@ With `homebrew`:
 Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this on your own, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
 
 ## Every Time you Start Work
-Every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day when you're entrusted with work on another experiment.
+There are some commands that you will need to run every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day if/when you work on another Fermilab experiment.
 ```
 export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #All CVS version control packages come from MINERvA via Fermilab
 kinit #Use your Fermilab computing account.  Don't do this on GPVMs.  There's a way around this if you can't do it on your personal computer.
