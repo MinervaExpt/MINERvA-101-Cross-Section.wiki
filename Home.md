@@ -6,6 +6,6 @@ For any MINERvA cross section measurement, it is necessary to subtract backgroun
 
 The tutorial is based on Ben Messerly's examples of using the MINERvA Analysis Toolkit and work by Mehreen Sultana on her thesis analysis.
 
-MINERvA is a neutrino scattering experiment that took data in Fermilab's NuMI beamline until Spring 2019.
+MINERvA is a neutrino scattering experiment that took data in Fermilab's NuMI beamline from 2009-2019.  
 
 To start the tutorial, check out the sidebar for installation instructions and tutorial details!
