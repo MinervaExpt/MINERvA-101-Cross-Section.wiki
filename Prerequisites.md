@@ -22,8 +22,8 @@ Here's the directory structure you should create and use for this tutorial:
 ### On a Fermilab GPVM
 You might have to create `/minerva/app/users/$USER` and/or `/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /minerva/app/users/$USER` if so and welcome to the team :). You should also create:
 - `CODE=/minerva/app/users/$USER/MINERvA101` for source code and binaries
-  - `/minerva/app/users/$USER/opt` for **binaries**
-  - Directories like `MINERvA-101-Cross-Section` will be created populated with **source code** using `git` in the next step
+  - `/minerva/app/users/$USER/MINERvA101/opt` for **binaries**
+  - Directories like `/minerva/app/users/$USER/MINERvA101/MINERvA-101-Cross-Section` will be created populated with **source code** using `git` in the next step
 - `DOCS=/minerva/data/users/$USER/MINERvA101` for **documents**
 
 ### Put this File in your Documents Directory
