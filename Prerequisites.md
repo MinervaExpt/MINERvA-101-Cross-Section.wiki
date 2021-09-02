@@ -1,7 +1,7 @@
-In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  But the first thing you should do is to setup a working area and some directories that will help keep your files organizes.  
+In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  But the first thing you should do is to setup a working area and some directories that will help keep your files organized.  
 
 ## Create a Working Area
-That files that you'll download and create when working through the tutorial can be divided into three categories:
+The files that you'll download and create when working through the tutorial can be divided into three categories:
 1. source code (usually `.h`, `.cxx`, `.sh`, and `.py`)
 2. binaries and libraries (`.so` and compiled programs)
 3. documents (`.root` and most `.txt`)
