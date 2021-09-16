@@ -8,4 +8,4 @@ The tutorial is based on Ben Messerly's examples of using the MINERvA Analysis T
 
 MINERvA is a neutrino scattering experiment that took data in Fermilab's NuMI beamline from 2009-2019.  
 
-To start the tutorial, you should walk trhough the links in the sidebar, starting with "Prerequisites".  
+To start the tutorial, you should walk through the links in the sidebar, starting with "Prerequisites".  
