@@ -73,9 +73,9 @@ There are some commands that you will need to run every time you open a new term
 ```
 export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #All CVS version control packages come from MINERvA via Fermilab
 kinit #Use your Fermilab computing account.  Don't do this on GPVMs.  There's a way around this if you can't do it on your personal computer.
-source $CODE/root/opt/bin/thisroot.sh #Set up ROOT.  On MacOS installed via Homebrew, might be /usr/local/bin/root/thisroot.sh instead
+source $CODE/root/opt/bin/thisroot.sh #Set up ROOT.  On MacOS installed via Homebrew, might be /usr/local/bin/root/thisroot.sh instead/. Also don't do this on the gpvm's. 
 ```
 
-We're going to add another instruction that I don't usually put in my `.bashrc` at the end of the next step.
+Note that if you are working on a minervagpvm, you have not yet setup root, so the third line above is not going to workd
 
 ### Next: [[Installation]]
