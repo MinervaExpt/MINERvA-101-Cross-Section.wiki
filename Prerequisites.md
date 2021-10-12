@@ -34,13 +34,15 @@ The packages we're about to install have to be told how to work together to read
 {
   if( gSystem->Getenv("PLOTUTILSROOT") )
   {
-    gInterpreter->AddIncludePath( gSystem->ExpandPathName("$PLOTUTILSROOT") );
-    string newpath = string(gROOT->GetMacroPath()) + ":" + string(gSystem->ExpandPathName("$PLOTUTILSROOT")) + "/PlotUtils";
+    string newpath = string(gROOT->GetMacroPath()) + ":" + string("${PLOTUTILSROOT}/../bin" );
     gROOT->SetMacroPath( newpath.c_str() );
-
-    //gSystem->Load( "libCintex.so" );  // ROOT 5 only
-    //Cintex::Enable();
-    gSystem->Load( gSystem->ExpandPathName("$PLOTUTILSROOT/libPlotUtils.so") );
+    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include" );
+    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include/PlotUtils" );
+    std::vector<std::string> packages = { "MAT", "MAT-MINERvA" };
+    for(const std::string& package: packages)
+    {
+      gSystem->Load( gSystem->ExpandPathName(("$PLOTUTILSROOT/lib" + package + ".so").c_str()) );
+    }
   }
 }
 ```
