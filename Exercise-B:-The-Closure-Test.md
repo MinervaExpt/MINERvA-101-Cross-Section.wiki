@@ -13,6 +13,8 @@ Unfortunately, this rarely works on your first few tries.  So far, GENIEXSecExtr
 2. Efficiency denominator = `pT_xsec_evRate`
 You can also check that MC selected signal in reco variables = projection of migration matrix onto reco axis.
 
+Refer also to [Ben's MINERvA Closure Guide](https://minerva-docdb.fnal.gov/cgi-bin/sso/ShowDocument?docid=30655) for a bit more detail on what specifically is being plotted and compared in these tests.
+
 ## Interpreting Closure Tests
 * This is the step you show to the whole collaboration to show that your analysis closes.  You could skip straight to this step and maybe even succeed if you're lucky.  But you'd have a lot of debugging to do if you failed.  Most analyses do fail step 2 the first time they try to run it.
 * Shape differences might mean:
