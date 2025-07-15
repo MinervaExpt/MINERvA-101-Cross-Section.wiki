@@ -1,26 +1,55 @@
-# Installing the Whole MINERvA 101 2021 Tutorial
+# Installing the MINERvA 101 2021 Tutorial on a MINERvA GPVM
 
-All lines begin with `<path>$ ` to illustrate what directory I'm in in case you run into problems.  Remove this part of the line to run the commands yourself.
+Start by connecting to a MINERvA GPVM through ssh, and try to ensure you have a clean environment. If you've previously done work on MINERvA or a different FNAL experiment, you may have to look at the .profile or .bashrc in your home are to ensure you don't have any lingering set up scripts from a different experiment. 
 
-```#Prerequisites: install ROOT
-~/app$ echo $ROOTSYS #Should be set by thisroot.sh.  See ROOT instructions.
-/home/aolivier/app/root/opt
-~/app$ export CVSROOT=minervacvs@cdcvs.fnal.gov:/cvs/mnvsoft #This is how you check out code from MINERvA CVS repositories
-~/app$ kinit #To check out from CVS, you need a Fermilab kerberos ticket right now.  Our goal is to replace the CVS steps with github soon so this requirement goes away.
-
-~/app$ mkdir MINERvA101 && cd MINERvA101/ #Make a directory for installing and working on this tutorial
-
-#Check out this tutorial from github
-~/app/MINERvA101$ git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
-
-~/app/MINERvA101$ mkdir opt && cd opt #Create an install "prefix"
-~/app/MINERvA101/opt$ mkdir build && cd build #Create a build area to dump extra files CMake will generate
-
-#Build and install the tutorial.  Builds several packages for you.  If you don't have PlotUtils etc. already, checks them out for you. 
-# Need to have ROOT6 Set up or else you will get an error related to C++14 (source ../../MINERvA-101-Cross-Section/bootstrap/setupROOT6OnGPVMs.sh)
-~/app/MINERvA101/opt/build$ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
-~/app/MINERvA101/opt/build$ make install #Prints lots of warnings, but there should be no "error"s
+1. Prerequisites: setup ROOT and other dependencies with spack
 ```
+source /cvmfs/larsoft.opensciencegrid.org/spack-v0.22.0-fermi/setup-env.sh
+spack load root@6.28.12 arch=linux-almalinux9-x86_64_v3
+spack load gcc
+spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
+
+export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
+```
+2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages
+```
+cd /exp/minerva/app/users/$USER/
+mkdir MINERvA101_2025 && cd MINERvA101_2025
+
+git clone https://github.com/MinervaExpt/MAT.git
+git clone https://github.com/MinervaExpt/MAT-MINERvA.git
+git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
+git clone https://github.com/MinervaExpt/UnfoldUtils.git
+git clone https://github.com/MinervaExpt/GENIEXSecExtract.git
+```
+
+3. Create build directories and separately build the tutorial dependencies, and finally the tutorial itself
+```
+mkdir opt && cd opt 
+
+mkdir build_MAT-MINERvA && cd build_MAT-MINERvA
+cmake ../../MAT-MINERvA/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release 
+make install
+
+cd ..
+mkdir build_GENIEXSecExtract && cd build_GENIEXSecExtract
+cmake ../../GENIEXSecExtract -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+make install
+
+cd ..
+mkdir build_MINERvA101 && cd build_MINERvA101
+cmake ../../MINERvA-101-Cross-Section -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+make install
+```
+
+4. Finally, set up the newly built tutorial
+```
+source /exp/minerva/app/users/$USER/MINERvA101_2025/opt/bin/setup.sh
+```
+
+# Installing the MINERvA 101 2021 Tutorial on a general system
+
+TODO
 
 # Usage
 ```
