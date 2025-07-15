@@ -46,6 +46,11 @@ make install
 ```
 source /exp/minerva/app/users/$USER/MINERvA101_2025/opt/bin/setup.sh
 ```
+If everything built successfully and you were able to source the setup script, you should be able to just run:
+```
+runEventLoop
+```
+Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
 
 # Installing the MINERvA 101 2021 Tutorial on a general system
 
