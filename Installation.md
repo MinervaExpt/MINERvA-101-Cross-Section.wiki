@@ -1,4 +1,4 @@
-# Installing the MINERvA 101 2021 Tutorial on a MINERvA GPVM
+# Installing the MINERvA 101 Tutorial on a MINERvA GPVM
 
 Start by connecting to a MINERvA GPVM through ssh, and try to ensure you have a clean environment. If you've previously done work on MINERvA or a different FNAL experiment, you may have to look at the .profile or .bashrc in your home are to ensure you don't have any lingering set up scripts from a different experiment. 
 
@@ -52,7 +52,7 @@ runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
 
-# Installing the MINERvA 101 2021 Tutorial on a general system
+# Installing the MINERvA 101 Tutorial on a general system
 
 TODO
 
@@ -65,17 +65,6 @@ TODO
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
 
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
-```
-
-# Special GPVM Instructions
-
-If you've logged into a computer at Fermilab for this exercise, run this code each time you log in to work on the MINERvA 101 exercises.  That includes before [installing the tutorial](#installing-the-whole-minerva-101-2021-tutorial) for the first time.  We're setting up some of the [dependencies](#dependencies) from a standard location that the Open Science Grid and the FermiGrid can also access.
-
-```
-#Don't do any other setup before or after this.  The normal Gaudi framework setup probably interferes with ROOT 6.
-#If you have problems with conflicting ROOT versions or anything mentions ROOT 5.34 after setup,
-#check your ~/.bash_profile for "source" and comment out any lines like that.
-source /path/to/MINERvA101Tutorial/opt/bin/setupROOT6OnGPVMs.sh
 ```
 
 # If You Have a MINERvA101 USB Drive and No Fermilab Computing Account
