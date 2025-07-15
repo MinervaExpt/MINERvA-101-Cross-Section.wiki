@@ -27,6 +27,7 @@ git clone https://github.com/MinervaExpt/GENIEXSecExtract.git
 ```
 mkdir opt && cd opt 
 
+#Also builds MAT and UnfoldUtils automatically
 mkdir build_MAT-MINERvA && cd build_MAT-MINERvA
 cmake ../../MAT-MINERvA/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release 
 make install
