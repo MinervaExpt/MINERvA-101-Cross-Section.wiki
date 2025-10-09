@@ -72,9 +72,6 @@ Assuming these prerequisites are in place, you can follow the steps in the secti
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
 ```
 
-# If You Have a MINERvA101 USB Drive and No Fermilab Computing Account
-Older versions of our CVS dependencies are on your USB drive at `MAD_MINERvA101_2021/Ana` and `MAD_MINERvA101_2021/MParamFiles`.  You still need GENIEXSecExtract which can be downloaded [here](GENIEXSecExtract.tar.gz).  `cp -r` each directory to `$DOCS/`.  You'll also have to disable automatic code updates by passing this flag to `cmake`: `-DDISABLE_AUTO_UPDATE=ON`.
-
 # Dependencies
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
 1. [CMake 3.10](https://cmake.org/download/): build system generator for lots of operating systems.  **You probably already have this**
