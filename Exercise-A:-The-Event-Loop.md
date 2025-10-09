@@ -59,7 +59,7 @@ Once you have the cross section ingredients installed, you're ready to use `runE
 6. Test your event loop with shorter file lists and systematics off:
     - Turn off systematics with `export MNV101_SKIP_SYST=1`
     - Generate truncated playlists with `tail -n 5 MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 MAD_minervame1A_DATA_xrd.txt > shortData.txt`
-      On the *GPVMs*, instead do `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt > shortData.txt`
+    - On the *GPVMs*, instead do `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt > shortData.txt`
 7. Now `runEventLoop shortData.txt shortMC.txt`.  Do you get a message that says "Success" at the end?  If not, ask for help from the instructor.
 
 Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
