@@ -11,7 +11,7 @@ spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 
 export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
 ```
-2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages
+2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages This is not necessary if you utilize the bootstrap build. (Instructions to be added in the future)
 ```
 cd /exp/minerva/app/users/$USER/
 mkdir MINERvA101_2025 && cd MINERvA101_2025
