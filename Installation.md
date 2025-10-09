@@ -55,7 +55,11 @@ Without any arguments, you will get a help message about the different data and 
 
 # Installing the MINERvA 101 Tutorial on a general system
 
-TODO
+The process is almost exactly the same, with the exception of how the prerequisites are set up. In particular, you need a working root installation that has been properly set up, for which you can find instructions at https://root.cern/install/. This tutorial has been tested specifically for root version 6.28.12, but should work for other similar versions as well. 
+
+The other major dependency is CMake, a powerful software build system and compiler. The easiest way to get this on a Linux system is through a package manager, but it can also be downloaded and installed directly at https://cmake.org/download/. The minimum required CMake version for this tutorial is 3.10, but it has been tested up to CMake 4 which was released in 2025. 
+
+Assuming these prerequisites are in place, you can follow the steps in the section above starting from Step 2, with your own paths to wherever you would like to install the tutorial. 
 
 # Usage
 ```
@@ -73,7 +77,7 @@ Older versions of our CVS dependencies are on your USB drive at `MAD_MINERvA101_
 
 # Dependencies
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
-1. [CMake 2.8](https://cmake.org/install/): build system generator for lots of operating systems.  **You probably already have this**
+1. [CMake 3.10](https://cmake.org/download/): build system generator for lots of operating systems.  **You probably already have this**
 2. [ROOT 6](https://root.cern/install/): object-oriented toolkit for high energy physics analysis.  Make sure to enable at least xrootd, kerberos, and Minuit for this tutorial.  **Already installed on MINERvA GPVMs**
 3. [PlotUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/PlotUtils): the MINERvA Analysis Toolkit and associated systematics tools (TODO: via github)
 4. [UnfoldUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks (TODO: via github)
@@ -84,15 +88,15 @@ Older versions of our CVS dependencies are on your USB drive at `MAD_MINERvA101_
 1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
 We're going to use a newer ROOT version than what the Gaudi framework uses.  Set up ROOT (and CMake) on the GPVMs like this:
 ```
-source /cvmfs/minerva.opensciencegrid.org/minerva/hep_hpc_products/setups
-setup root v6_10_04d -q e14:prof
-setup cmake v3_7_1
+source /cvmfs/larsoft.opensciencegrid.org/spack-v0.22.0-fermi/setup-env.sh
+spack load root@6.28.12 arch=linux-almalinux9-x86_64_v3
+spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 ```
 
 2. What directory should I put the tutorial code in?  Should I run the tutorial code from the same directory?
 I recommend you put the tutorial code in a different directory from the one where you run it.  This way, git won't try to commit your tutorial results if you catch a bug in the tutorial, and you'll be much less likely to erase your code changes by mistake if you start an exercise from scratch.
 - On my personal computer, I put *code* in `~/app/installExampleMINERvA101` and *run the tutorial* in `~/Documents/MINERvA101_2021`
-- On the GPVMs, I put *code* in `/minerva/app/users/$USER/installExampleMINERvA101` and *run the tutorial* in `/minerva/data/users/$USER/MINERvA101_2021`
+- On the GPVMs, I put *code* in `/exp/minerva/app/users/$USER/installExampleMINERvA101` and *run the tutorial* in `/exp/minerva/data/users/$USER/MINERvA101_2021`
 
 3. I got a message about Reflex missing from ROOT.  Is my build OK?
 The following message is normal after installing each package.  Reflex is a part of ROOT 5 that has been replaced in ROOT 6.  This tutorial uses ROOT 6, so it doesn't need Reflex anymore.
