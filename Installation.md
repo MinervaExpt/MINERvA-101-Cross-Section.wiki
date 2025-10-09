@@ -84,7 +84,7 @@ Older versions of our CVS dependencies are on your USB drive at `MAD_MINERvA101_
 5. [MParamFiles](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/MParamFiles): additional reweighting and calibration parameters for MINERvA systematics.  **Included on MINERvA 101 USB drives**
 6. GENIEXSecExtract: "Secret" package in the MINERvA CVS repository used for the closure test.
 
-# FAQs (OUT OF DATE, UPDATE FOR 2025)
+# FAQs
 1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
 We're going to use a newer ROOT version than what the Gaudi framework uses.  Set up ROOT (and CMake) on the GPVMs like this:
 ```
