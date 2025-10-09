@@ -61,6 +61,19 @@ The other major dependency is CMake, a powerful software build system and compil
 
 Assuming these prerequisites are in place, you can follow the steps in the section above starting from Step 2, with your own paths to wherever you would like to install the tutorial. 
 
+# Access to Flux, Reweight, and Parameter Files in The Open Data Product
+
+These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To find the files,
+```
+xrdfs root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles
+```
+then run the following command to download a tarball containing the latest after identifying the latest tarballs name:
+```
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/<tarballName> <copyDestination>
+```
+
+Check back occasionally for the latest version. The files are unlikely to change often, but we will do our best to track changes to the product on minerva.fnal.gov/opendata.
+
 # Usage
 ```
 #Run an example job over xrootd on a GPVM.
