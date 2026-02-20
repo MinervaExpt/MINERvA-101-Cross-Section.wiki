@@ -11,9 +11,9 @@ spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 
 export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
 ```
-2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages This is not necessary if you utilize the bootstrap build. (Instructions to be added in the future)
+2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages This is not necessary if you utilize the bootstrap build. MINERvA Dependencies will be built via the bootstrap build which utilizes CMake to checkout the packages for you.
 ```
-cd /exp/minerva/app/users/$USER/
+cd /exp/minerva/app/users/$USER/ #(Or ~/app on your personal machine)
 mkdir MINERvA101_2025 && cd MINERvA101_2025
 
 git clone https://github.com/MinervaExpt/MAT.git
@@ -63,13 +63,9 @@ Assuming these prerequisites are in place, you can follow the steps in the secti
 
 # Access to Flux, Reweight, and Parameter Files in The Open Data Product
 
-These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To find the files,
+These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To download the latest with XRootD, run the following command:
 ```
-xrdfs root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles
-```
-then run the following command to download a tarball containing the latest after identifying the latest tarballs name:
-```
-xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/<tarballName> <copyDestination>
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz <copyDestination>
 ```
 
 Check back occasionally for the latest version. The files are unlikely to change often, but we will do our best to track changes to the product on minerva.fnal.gov/opendata.
