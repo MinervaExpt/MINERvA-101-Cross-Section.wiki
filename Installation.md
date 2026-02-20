@@ -11,16 +11,13 @@ spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 
 export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
 ```
-2. Create a directory for the MAT & MINERvA101 tutorial and check out required packages This is not necessary if you utilize the bootstrap build. MINERvA Dependencies will be built via the bootstrap build which utilizes CMake to checkout the packages for you.
+
+2. Create a directory for the MAT & MINERvA101 tutorial. The MAT and other MINERvA packages which are dependencies for the tutorial will be cloned via the bootstrap build discussed below in step 4.
 ```
-cd /exp/minerva/app/users/$USER/ #(Or ~/app on your personal machine)
+cd /exp/minerva/app/users/$USER/
 mkdir MINERvA101_2025 && cd MINERvA101_2025
 
-git clone https://github.com/MinervaExpt/MAT.git
-git clone https://github.com/MinervaExpt/MAT-MINERvA.git
 git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
-git clone https://github.com/MinervaExpt/UnfoldUtils.git
-git clone https://github.com/MinervaExpt/GENIEXSecExtract.git
 ```
 
 3. Create build directory and properly unpack the parameter files into this directory before building.
