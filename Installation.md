@@ -23,27 +23,30 @@ git clone https://github.com/MinervaExpt/UnfoldUtils.git
 git clone https://github.com/MinervaExpt/GENIEXSecExtract.git
 ```
 
-3. Create build directories and separately build the tutorial dependencies, and finally the tutorial itself
+3. Create build directory and properly unpack the parameter files into this directory before building.
 ```
 mkdir opt && cd opt 
 
-#Also builds MAT and UnfoldUtils automatically
-mkdir build_MAT-MINERvA && cd build_MAT-MINERvA
-cmake ../../MAT-MINERvA/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release 
-make install
+mkdir build
 
-cd ..
-mkdir build_GENIEXSecExtract && cd build_GENIEXSecExtract
-cmake ../../GENIEXSecExtract -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
-make install
+mkdir etc && cd etc
+tar -zxvf <Path to parameter file tarball>
+```
 
-cd ..
-mkdir build_MINERvA101 && cd build_MINERvA101
-cmake ../../MINERvA-101-Cross-Section -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+Note: If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt`
+
+4. Run the CMake command for the bootstrap build to get the MINERvA code packages through git, and configure the build. Then build everything with one command!
+```
+cd ../build
+
+cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
+
 make install
 ```
 
-4. Finally, set up the newly built tutorial
+WARNING for Developers of MINERvA code (MAT/MAT-MINERvA/etc.): The bootstrap build includes these as external projects on a specific branch. To develop on a different branch, as is recommended, the change needs to be in the `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt`. The CMake and make commands need to be run to ensure that the builder knows that the local version is on the new branch. The branch may need to exist in the remote repository before the new CMake and make commands are run, as I believe it grabs the remote branch if the local has changed branches. This is untested.
+
+5. Finally, set up the newly built tutorial
 ```
 source /exp/minerva/app/users/$USER/MINERvA101_2025/opt/bin/setup.sh
 ```
@@ -72,13 +75,13 @@ Check back occasionally for the latest version. The files are unlikely to change
 
 # Usage
 ```
-#Run an example job over xrootd on a GPVM.
-#If you have the MINERvA 101 USB drive, move on to Exercise A to learn how to find the files to test.
+#Run an example job over XRootD on a MINERvA GPVM. All that changes are the paths, and the setup script for ROOT should be a `thisroot.sh` as discussed previously.
+#These list of files are large and take awhile to run over XRootD. Exercise-A will demonstrate shortening the input list for testing, as well as discuss utilizing a local version of the input data which typically runs faster. 
 ~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
 
-~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_DATA_Inextinguishable_merged.txt ~/app/installExampleMINERvA101/opt/etc/playlists/CCQENu_minervame1A_MC_Inextinguishable_merged.txt
+~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt
 ```
 
 # Dependencies
