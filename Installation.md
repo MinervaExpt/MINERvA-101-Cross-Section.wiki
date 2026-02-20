@@ -73,7 +73,7 @@ Check back occasionally for the latest version. The files are unlikely to change
 # Usage
 ```
 #Run an example job over XRootD on a MINERvA GPVM. All that changes are the paths, and the setup script for ROOT should be a `thisroot.sh` as discussed previously.
-#These list of files are large and take awhile to run over XRootD. Exercise-A will demonstrate shortening the input list for testing, as well as discuss utilizing a local version of the input data which typically runs faster. 
+#These list of files are large and take awhile to run over XRootD. Exercise-A will utilize the shortened the input lists for testing, as well as discuss utilizing a local version of the input data which runs much faster and is strongly recommended where possible. 
 ~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
 ~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
