@@ -51,6 +51,11 @@ You need to install the histograms we'll need to extract a cross section.  The h
 
 There are a few example histograms that are not cross section ingredients to get you started.
 
+Both the Cross Section Approach and Data/MC Comparisons care about the reco level distributions. I will refer to these ingredients which do not care about the true variables or signal definitions as "reconstruction ingredients". Start first by installing these since they are shared between the two split paths this tutorial supports. At the "Split Point" is where the cross section and data/MC comparison approaches separate in these instructions. 
+
+A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms? Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
+   - e.g. `//I just want to tell whoever is reading my code hello`
+
 Once you have the reconstruction ingredients (for simulation and data) installed, you're ready to use the majority of `runEventLoop`! In a new shell:
 1. Set up ROOT. This might be automatic on your personal laptop. On the GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
 2. `source <pathToTutorialArea>/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
