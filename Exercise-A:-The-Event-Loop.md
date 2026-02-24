@@ -5,7 +5,9 @@ Our **macro stage** event loop will reduce AnaTuples to the ingredients we need 
 ## The Cross Section Ingredients
 [[CrossSectionFormula.png]]
 
-[Alex's talk yesterday](https://minerva-docdb.fnal.gov/cgi-bin/sso/DisplayMeeting?sessionid=10677) explained what a cross section is, why they're important to measure, and one common procedure for extracting a cross section from our data using a **Monte Carlo** simulation.  How do we turn his formula into a program for reducing AnaTuples to the histograms we'll need to extract a cross section?
+For those on MINERvA, [Alex Ramírez's talk](https://minerva-docdb.fnal.gov/cgi-bin/sso/DisplayMeeting?sessionid=10677) explained what a cross section is, why they're important to measure, and one common procedure for extracting a cross section from our data using a **Monte Carlo** simulation. For those participating in an open data product, a similar document should have been sent to you. Ask your contact if you have not received this. For those self-guiding, we are working to provide complimentary resources akin to help contextualize the pursuit of measuring cross sections. They may already be available on the [MINERvA Open Data Webpage](https://minerva.fnal.gov/opendata).
+
+How do we turn the formula above into a program for reducing AnaTuples to the histograms we'll need to extract a cross section?
 
 Since i and j are true and reco bin indices, then each symbol in Alex's figure is a histogram.  The efficiency * acceptance correction will turn out to be the ratio of two different histograms.  We can sort these histograms along two axes:
 
