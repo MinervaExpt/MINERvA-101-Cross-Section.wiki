@@ -68,7 +68,11 @@ Once you have the reconstruction ingredients (for simulation and data) installed
     - If you are streaming and need a shorter playlist from full files `tail -n 5 <Playlist>_<MC/Data>.txt > short<MC/Data>.txt` will grab the last five lines of the input file.
 7. Now `runEventLoop shortData.txt shortMC.txt`. Do you get a message that says "Success" at the end? If not, ask for help from the instructor.
 
-# Split Point!!!
+In "The Solution" are the root files which you can open and compare your results to.
+
+### Split Point!!!
+
+If you are carrying through the data/MC comparison portion of this tutorial, jump to exercise E. Otherwise continue on here.
 
 Once you have the cross section ingredients installed, you're ready to use `runEventLoop`.  In a new shell:
 1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
