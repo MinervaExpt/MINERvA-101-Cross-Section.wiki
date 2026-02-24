@@ -1,15 +1,15 @@
-An **event loop** reads independent neutrino interactions and reduces them to some simplified format.  Every data preservation analysis starts with one or more event loops over so-called Tuples.  There are actually other event loops that were used to produce these Tuples, but they have already been run by the MINERvA production team. Test changing something.
+An **event loop** reads independent neutrino interactions and reduces them to some simplified format.  Every data preservation analysis starts with one or more event loops over so-called Tuples.  There are actually other event loops that were used to produce these Tuples, but they have already been run by the MINERvA production team.
 
 Our **macro stage** event loop will reduce Tuples to the ingredients we need for either a **cross section**, or for comparisons between data simulation under modified simulation hypotheses.  There are many shared ingredients, so the We're going to learn to run and edit a simple 1-stage macro stage event loop.  Analyses that produce multi-dimensional cross sections or have other unique computing needs might split their event loops up into more stages by memory requirements or run time.  At the end of this exercise, you'll be have a .root file with cross section ingredients from the `runEventLoop` program you updated.
 
 ## The Cross Section Ingredients
 [[CrossSectionFormula.png]]
 
-For those on MINERvA, [Alex Ramírez's talk](https://minerva-docdb.fnal.gov/cgi-bin/sso/DisplayMeeting?sessionid=10677) explained what a cross section is, why they're important to measure, and one common procedure for extracting a cross section from our data using a **Monte Carlo** simulation. For those participating in an open data product, a similar document should have been sent to you. Ask your contact if you have not received this. For those self-guiding, we are working to provide complimentary resources akin to help contextualize the pursuit of measuring cross sections. They may already be available on the [MINERvA Open Data Webpage](https://minerva.fnal.gov/opendata).
+For those on MINERvA, [Alex Ramírez's talk](https://minerva-docdb.fnal.gov/cgi-bin/sso/DisplayMeeting?sessionid=10677) explained what a cross section is, why they're important to measure, and one common procedure for extracting a cross section from our data using a **Monte Carlo** simulation. For those participating in an open data product tutorial, a similar document should have been sent to you. Ask your contact if you have not received this. For those self-guiding, we are working to provide complimentary resources akin to help contextualize the pursuit of measuring cross sections. They may already be available on the [MINERvA Open Data Webpage](https://minerva.fnal.gov/opendata).
 
 How do we turn the formula above into a program for reducing AnaTuples to the histograms we'll need to extract a cross section?
 
-Since i and j are true and reco bin indices, then each symbol in Alex's figure is a histogram.  The efficiency * acceptance correction will turn out to be the ratio of two different histograms.  We can sort these histograms along two axes:
+Since i and j are true and reco bin indices, then each symbol in Alex's figure (pictured above) is a histogram.  The efficiency * acceptance correction will turn out to be the ratio of two different histograms.  We can sort these histograms along two axes:
 
 * reco/true variables on their axes
 * which cuts are applied
@@ -50,6 +50,20 @@ You need to install the histograms we'll need to extract a cross section.  The h
 4. `Fill()` it in `runEventLoop.cxx` in a function like `LoopAndFillData()` after a Universe passes the necessary Cuts.
 
 There are a few example histograms that are not cross section ingredients to get you started.
+
+Once you have the reconstruction ingredients (for simulation and data) installed, you're ready to use the majority of `runEventLoop`! In a new shell:
+1. Set up ROOT. This might be automatic on your personal laptop. On the GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
+2. `source <pathToTutorialArea>/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
+3. Create a working directory that is not in the source code directory of the build area. On my laptop, I put this in `Documents/MINERvA101`. On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
+4. Create a "playlist" file that will tell `runEventLoop` where to find the local tuple files you are working with (if you're on streaming them). The files provided in the `opt/etc/playlists` area are examples of these for streaming all or a subset of the playlist.
+5. `runEventLoop --help` to get a summary of how it works.
+6. Test your event loop with shorter file lists and systematics off:
+    - Turn off systematics with `export MNV101_SKIP_SYST=1`
+    - Generate truncated playlists like the example of the short streaming playlists provided in the area, but for your local files if you are using them.
+    - If you are streaming and need a shorter playlist from full files `tail -n 5 <Playlist>_<MC/Data>.txt > short<MC/Data>.txt` will grab the last five lines of the input file.
+7. Now `runEventLoop shortData.txt shortMC.txt`. Do you get a message that says "Success" at the end? If not, ask for help from the instructor.
+
+# Split Point!!!
 
 Once you have the cross section ingredients installed, you're ready to use `runEventLoop`.  In a new shell:
 1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
