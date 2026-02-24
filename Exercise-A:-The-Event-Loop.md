@@ -56,7 +56,7 @@ Both the Cross Section Approach and Data/MC Comparisons care about the reco leve
 A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms? Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
    - e.g. `//I just want to tell whoever is reading my code hello`
 
-Once you have the reconstruction ingredients (for simulation and data) installed, you're ready to use the majority of `runEventLoop`! In a new shell:
+Once you have the reconstruction ingredients (for simulation and data) installed (and built: recall you have to rebuild after any changes you want to test), you're ready to use the majority of `runEventLoop`! In a new shell:
 1. Set up ROOT. This might be automatic on your personal laptop. On the GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
 2. `source <pathToTutorialArea>/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
 3. Create a working directory that is not in the source code directory of the build area. On my laptop, I put this in `Documents/MINERvA101`. On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
@@ -72,7 +72,7 @@ In "The Solution" are the root files which you can open and compare your results
 
 ### Split Point!!!
 
-If you are carrying through the data/MC comparison portion of this tutorial, jump to exercise E. Otherwise continue on here.
+If you are carrying through the data/MC comparison portion of this tutorial, jump to exercise E. Otherwise continue on here. Now you are going to finish adding, and rerunning the 
 
 Once you have the cross section ingredients installed, you're ready to use `runEventLoop`.  In a new shell:
 1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
