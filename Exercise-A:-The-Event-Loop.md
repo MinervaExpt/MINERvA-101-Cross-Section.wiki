@@ -42,6 +42,11 @@ cd ../opt/build
 make install #Compile the modified code to start this tutorial
 ```
 
+If this is your first time installing the code, and have not confirmed that it will run, test this now with the following:
+```
+runEventLoop
+```
+
 You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
 
 1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
