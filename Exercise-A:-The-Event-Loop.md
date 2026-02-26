@@ -48,6 +48,15 @@ If this is your first time installing the code, and have not confirmed that it w
 runEventLoop
 ```
 
+without arguments <ANDREW'S TEXT ABOUT MESSAGE YOU'LL GET>. To test that the code will run completely, it is worth running the following:
+```
+runEventLoop MAD_minervame1A_DATA_xrd_1File.txt MAD_minervame1A_MC_xrd_1File.txt
+```
+
+to test running over one file. You can stop the command with `Ctrl+C` once you see the following line:
+```
+```
+
 ## Your Task
 
 You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
