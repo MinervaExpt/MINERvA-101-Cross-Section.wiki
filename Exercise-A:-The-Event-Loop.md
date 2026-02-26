@@ -32,7 +32,6 @@ If you hit the TAB key after typing `runEventLoop `, the shell will list suitabl
 The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  The event loop is really a loop over systematic Universes from the [MINERvA Analysis Toolkit](https://arxiv.org/abs/2103.08677).  Each Universe triggers a separate analysis with an assumption about our detector or our reconstruction changed.  The event selections made are controlled by a `PlotUtils::Cutter`, and the physics model is reweighted to **MnvTunev1** with a `PlotUtils::Model`.  Histograms are mapped to physics quantities by `PlotUtils::Variable`s.  The `main()` function sets all of them up and delegates the event loops to 1 function for each chain.  All of these things are more or less ready for you.
 
 ## Building Exercise A
-
 Check out the "exerciseA" branch: 
 
 ```
@@ -48,14 +47,22 @@ If this is your first time installing the code, and have not confirmed that it w
 runEventLoop
 ```
 
-without arguments <ANDREW'S TEXT ABOUT MESSAGE YOU'LL GET>. To test that the code will run completely, it is worth running the following:
+without arguments <ANDREW'S TEXT ABOUT MESSAGE YOU'LL GET>. To test that the code will run completely, it is worth running the following in a different area than your build directory (this is discussed more below):
 ```
-runEventLoop MAD_minervame1A_DATA_xrd_1File.txt MAD_minervame1A_MC_xrd_1File.txt
+runEventLoop <path to area with code>/opt/etc/playlists/MAD_minervame1A_DATA_xrd_1File.txt <path to area with code>/opt/etc/playlists/MAD_minervame1A_MC_xrd_1File.txt
 ```
 
 to test running over one file. You can stop the command with `Ctrl+C` once you see the following line:
 ```
+weightRPA: have read in ratios from file /home/dlast/WorkDirs/MINERvA/TutorialDev_Feb_2026/opt/etc/MParamFiles/data/Reweight//outNievesRPAratio-nu16O-20GeV-20170202.root
 ```
+
+Because the command is using XRootD to stream the data at runtime, it can be slower than directly running over a local copy, so stopping the command will likely save quite some time. The line above is the last line before the Monte Carlo loop runs, which after taking some time to load in the file as needed, runs quite quickly, so the running progress messages might be missed. If this happens and this line doesn't catch your attention, you should see:
+```
+Finished MC reco loop.
+```
+
+and can stop the program there before it runs the Truth loop. It's not the end of the world if the full test runs, but it'll create ROOT output files.
 
 ## Your Task
 
@@ -74,7 +81,7 @@ A hint to save some code running time: Do you need to run the truth loop when on
    - e.g. `//I just want to tell whoever is reading my code hello`
 
 Once you have the reconstruction ingredients (for simulation and data) installed (and built: recall you have to rebuild after any changes you want to test), you're ready to use the majority of `runEventLoop`! In a new shell:
-1. Set up ROOT. This might be automatic on your personal laptop. On the GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
+1. Set up ROOT. This might be automatic on your personal laptop. On the MINERvA GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
 2. `source <pathToTutorialArea>/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
 3. Create a working directory that is not in the source code directory of the build area. On my laptop, I put this in `Documents/MINERvA101`. On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
 4. Create a "playlist" file that will tell `runEventLoop` where to find the local tuple files you are working with (if you're on streaming them). The files provided in the `opt/etc/playlists` area are examples of these for streaming all or a subset of the playlist.
