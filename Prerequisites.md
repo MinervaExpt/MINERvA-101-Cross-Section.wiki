@@ -55,7 +55,7 @@ If you are working on a minervagpvm, ROOT is already installed, so you will not 
 
 **It is crucial that your ROOT installation has XRootD enabled as this is the bare minimum for accessing the data.** Due to both the code running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching 10. This currently requires `xrdcp` set up. ROOT's pre-compiled binaries do not by default have XRootD built in. For installation information for XRootD, visit [their website]{https://xrootd.org/dload.html}. It can be built from source following their instructions. We have not tested this though.
 
-We know for certain that Ubuntu versions older than 22 do not have XRootD available through `apt`, so please be warned that this may be the case as well for your operating system. We have noticed in testing that some package managers where you may get ROOT from (e.g. homebrew) will give you XRootD as well. If you are building ROOT from source, you can pass the build option `builtin\_xrootd`.
+We know for certain that Ubuntu versions older than 22 do not have XRootD available through `apt`, so please be warned that this may be the case as well for your operating system. We have noticed in testing that some package managers where you may get ROOT from (e.g. homebrew) will give you XRootD as well. If you are building ROOT from source, you can pass the build option `builtin_xrootd`.
 
 ### On a Linux Laptop
 We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because ROOT stays the same for any number of experiments and applications.
