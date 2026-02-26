@@ -42,27 +42,12 @@ cd ../opt/build
 make install #Compile the modified code to start this tutorial
 ```
 
-If this is your first time installing the code, and have not confirmed that it will run, test this now with the following:
+If this is your first time installing the code, and have not confirmed that it will run, test this now.
+
+First, set up the code and set the environment variable
 ```
 runEventLoop
 ```
-
-without arguments <ANDREW'S TEXT ABOUT MESSAGE YOU'LL GET>. To test that the code will run completely, it is worth running the following in a different area than your build directory (this is discussed more below):
-```
-runEventLoop <path to area with code>/opt/etc/playlists/MAD_minervame1A_DATA_xrd_1File.txt <path to area with code>/opt/etc/playlists/MAD_minervame1A_MC_xrd_1File.txt
-```
-
-to test running over one file. You can stop the command with `Ctrl+C` once you see the following line:
-```
-weightRPA: have read in ratios from file /home/dlast/WorkDirs/MINERvA/TutorialDev_Feb_2026/opt/etc/MParamFiles/data/Reweight//outNievesRPAratio-nu16O-20GeV-20170202.root
-```
-
-Because the command is using XRootD to stream the data at runtime, it can be slower than directly running over a local copy, so stopping the command will likely save quite some time. The line above is the last line before the Monte Carlo loop runs, which after taking some time to load in the file as needed, runs quite quickly, so the running progress messages might be missed. If this happens and this line doesn't catch your attention, you should see:
-```
-Finished MC reco loop.
-```
-
-and can stop the program there before it runs the Truth loop. It's not the end of the world if the full test runs, but it'll create ROOT output files.
 
 ## Your Task
 
