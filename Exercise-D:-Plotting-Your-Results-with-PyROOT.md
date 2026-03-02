@@ -38,13 +38,15 @@ ROOT ships with "python bindings" that make c++ objects available as python obje
 [[pTmuDataMCRatio.png]]
 
 ## If you skipped here from Exercise A
-You may have skipped here from Exercise A in the context of a shorter-time in-person tutorial. For the following, it is expected that you have run the code to extract the Cross Section result. You can do this in an area set up to run the event loop with the following command:
+You may have skipped here from Exercise A in the context of a shorter-time in-person tutorial. For the following, it is expected that you have run the code to extract the Cross Section result. You can do this in an area set up to run the event loop with the following command, where the input `.root` files are those produced at the end of Exercise A:
 ```
-ExtractCrossSection 10 
+ExtractCrossSection 10 runEventLoopData.root runEventLoopMC.root
 ```
 
+We are in the process of solving a novel segmentation fault when running over files for which systematics were not fully implemented (and possibly when they are). The code still produces the output ROOT file with the extracted and predicted cross sections. However, you will see errors when opening them as the files didn't fully close properly. They are still workable with the following task. Hopefully, this has been fixed by the time you are reading it.
+
 ## Your Task
-1. Write a python script that compares the cross section from data with the cross section GENIEXSecExtract predicted.  Start with just opening the right files and `Draw()`ing both histograms at once.  Then try to produce a second data/MC ratio plot with an error envelope around the MC line and points for the data.  As a final challenge, try merging both plots into one plot on the same `TCanvas`.
+1. Write a python script that compares the cross section from data with the cross section GENIEXSecExtract predicted (If you skipped Exercise B, compare to the extracted simulated cross section in your cross section file). Start with just opening the correct files and `Draw()`ing both histograms at once.  Then try to produce a second data/MC ratio plot with an error envelope around the MC line and points for the data.  As a final challenge, try merging both plots into one plot on the same `TCanvas`.
 2. In [Amy's 2D Inclusive cross section Wine and Cheese presentation](https://minerva-docdb.fnal.gov/cgi-bin/sso/RetrieveFile?docid=25818&filename=W%26C_2DInclusive.pdf&version=3), one of her plots broke down the predicted event rate by which GENIE process produced each neutrino interaction.  Using the background histograms as an example, add a `Categorized<>` to `runEventLoop` that breaks the selected events down by `GetInteractionType()`.  If you follow Amy's work closely, you'll notice that she breaks GENIE's DIS category into "Soft DIS" and "True DIS" categories based on kinematics.  Finally, write a python script to plot the total predicted selected event rate along with the individual GENIE categories and data points.
 
 ## Solution
