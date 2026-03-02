@@ -142,6 +142,9 @@ Now, let's look at some of the histograms you produced to make sure they're not 
 You should see something like this, with potentially different statistics:
 [[exampleEventLoopHistogram.png]]
 
+## Next Steps
+If you are pursuing the data/MC Comparison pathway, continue to Exercise E. If you are following an in-person tutorial, skip ahead to Exercise D to plot results. You can return to Exercises B/C if you have time, or if you follow up on this in retrospect. For those self-guiding continue onto Exercise B. This is the intended order, when you have the full time to explore, as this provides important insights into the care behind cross section extraction results.
+
 ## The Solution
 The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to [example data](runEventLoopData.root) and [example MC](runEventLoopMC.root).
 
