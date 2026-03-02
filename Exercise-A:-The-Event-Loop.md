@@ -101,7 +101,7 @@ Now, let's look at some of the histograms you produced to make sure they're not 
 3. `pTmu_data->SetLineWidth(3) #Make histogram line easier to see`
 4. `pTmu_data->Draw("HIST")`
 
-You should see something like this:
+You should see something like this, with potentially different statistics:
 [[exampleEventLoopDATAHistogram.png]]
 
 ### Split Point!!!
@@ -138,7 +138,7 @@ Now, let's look at some of the histograms you produced to make sure they're not 
 3. `pTmu_efficiency_numerator->SetLineWidth(3) #Make histogram line easier to see`
 4. `pTmu_efficiency_numerator->Draw("HIST")`
 
-You should see something like this:
+You should see something like this, with potentially different statistics:
 [[exampleEventLoopHistogram.png]]
 
 ## The Solution
