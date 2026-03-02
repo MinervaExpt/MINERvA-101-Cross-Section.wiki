@@ -37,6 +37,12 @@ ROOT ships with "python bindings" that make c++ objects available as python obje
 
 [[pTmuDataMCRatio.png]]
 
+## If you skipped here from Exercise A
+You may have skipped here from Exercise A in the context of a shorter-time in-person tutorial. For the following, it is expected that you have run the code to extract the Cross Section result. You can do this in an area set up to run the event loop with the following command:
+```
+ExtractCrossSection 10 
+```
+
 ## Your Task
 1. Write a python script that compares the cross section from data with the cross section GENIEXSecExtract predicted.  Start with just opening the right files and `Draw()`ing both histograms at once.  Then try to produce a second data/MC ratio plot with an error envelope around the MC line and points for the data.  As a final challenge, try merging both plots into one plot on the same `TCanvas`.
 2. In [Amy's 2D Inclusive cross section Wine and Cheese presentation](https://minerva-docdb.fnal.gov/cgi-bin/sso/RetrieveFile?docid=25818&filename=W%26C_2DInclusive.pdf&version=3), one of her plots broke down the predicted event rate by which GENIE process produced each neutrino interaction.  Using the background histograms as an example, add a `Categorized<>` to `runEventLoop` that breaks the selected events down by `GetInteractionType()`.  If you follow Amy's work closely, you'll notice that she breaks GENIE's DIS category into "Soft DIS" and "True DIS" categories based on kinematics.  Finally, write a python script to plot the total predicted selected event rate along with the individual GENIE categories and data points.
