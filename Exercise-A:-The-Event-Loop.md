@@ -80,24 +80,9 @@ Once you have the reconstruction ingredients (for simulation and data) installed
     - If you are streaming and need a shorter playlist from full files `tail -n 5 <Playlist>_<MC/Data>.txt > short<MC/Data>.txt` will grab the last five lines of the input file.
 7. Now `runEventLoop shortData.txt shortMC.txt`. Do you get a message that says "Success" at the end? If not, ask for help from the instructor.
 
-In "The Solution" are the root files which you can open and compare your results to.
+In "The Solution" are the root files which you can open and to which you can compare your results.
 
-### Split Point!!!
-
-If you are carrying through the data/MC comparison portion of this tutorial, jump to exercise E. Otherwise continue on here. Now you are going to finish adding, and rerunning the 
-
-Once you have the cross section ingredients installed, you're ready to use `runEventLoop`.  In a new shell:
-1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
-2. `source /path/to/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
-3. Create a working directory _that is not in the source code directory or the build area_.  On my laptop, I put this in `Documents/MINERvA101`.  On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
-4. Create a "playlist" file that will tell `runEventLoop` where to find anaTuple files. There is an example of what these look like in  `/MINERvA101/opt/etc/playlists`
-    - On the gpvms the full path would be `/exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt`
-5. `runEventLoop --help` to get a summary of how it works.
-6. Test your event loop with shorter file lists and systematics off:
-    - Turn off systematics with `export MNV101_SKIP_SYST=1`
-    - Generate truncated playlists with `tail -n 5 MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 MAD_minervame1A_DATA_xrd.txt > shortData.txt`
-    - On the *GPVMs*, instead do `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt > shortData.txt`
-7. Now `runEventLoop shortData.txt shortMC.txt`.  Do you get a message that says "Success" at the end?  If not, ask for help from the instructor.
+### Comparisons
 
 Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
 1. `root -l runEventLoopMC.root`
@@ -105,17 +90,50 @@ Now, let's look at some of the histograms you produced to make sure they're not 
    ```
    TFile**		runEventLoopMC.root	
     TFile*		runEventLoopMC.root	
-     KEY: PlotUtils::MnvH1D	pTmu_background_Wrong_Sign;1	Wrong_Sign
-     KEY: PlotUtils::MnvH1D	pTmu_background_NC;1	NC
-     KEY: PlotUtils::MnvH1D	pTmu_background_Other;1	Other
-     KEY: PlotUtils::MnvH1D	pTmu_efficiency_numerator;1	pTmu
-     KEY: PlotUtils::MnvH1D	pTmu_efficiency_denominator;1	pTmu
-     KEY: PlotUtils::MnvH2D	pTmu_migration;1	pTmu
-     KEY: PlotUtils::MnvH1D	pTmu_selected_signal_reco;1	pTmu
+     .
+     .
+     .
      KEY: PlotUtils::MnvH1D	pTmu_data;1	pTmu
-     KEY: TParameter<double>	POTUsed;1	
-     KEY: PlotUtils::MnvH1D	pTmu_reweightedflux_integrated;1	pTmu
-     KEY: TParameter<double>	pTmu_fiducial_nucleons;1	
+     .
+     .
+     .
+   ```
+3. `pTmu_data->SetLineWidth(3) #Make histogram line easier to see`
+4. `pTmu_data->Draw("HIST")`
+
+You should see something like this:
+[[exampleEventLoopDATAHistogram.png]]
+
+### Split Point!!!
+
+If you are carrying through the data/MC comparison portion of this tutorial, jump to exercise E. Otherwise continue on here. Now you are going to finish adding the cross section ingredients, and rerunning the code to have them filled.
+
+Once you have the cross section ingredients installed, you're ready to use ALL of `runEventLoop`.  As before, in a new shell:
+1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
+2. `source /path/to/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
+3. Create a working directory _that is not in the source code directory or the build area_.  On my laptop, I put this in `Documents/MINERvA101`.  On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
+4. `runEventLoop --help` to get a reminder summary of how it works.
+5. Test your event loop with shorter file lists and systematics off:
+    - Turn off systematics with `export MNV101_SKIP_SYST=1`
+    - RECALL from previous developments: Generate truncated playlists with `tail -n 5 MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 MAD_minervame1A_DATA_xrd.txt > shortData.txt`
+    - On the *GPVMs*, instead do `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt > shortMC.txt` and `tail -n 5 /exp/minerva/app/users/$USER/MINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt > shortData.txt`
+6. Now `runEventLoop shortData.txt shortMC.txt`.  Do you get a message that says "Success" at the end?  If not, ask for help from the instructor, if not self-guided.
+
+### Comparisons
+
+Now, let's look at some of the histograms you produced to make sure they're not empty.  They're in .root files, so we're going to open them **interactively** using ROOT's c++ **interpreter**:
+1. `root -l runEventLoopMC.root`
+2. `.ls #Lists ROOT objects like histograms in the current TDirectory`
+   ```
+   TFile**		runEventLoopMC.root	
+    TFile*		runEventLoopMC.root	
+     . # The other objects listed should include ALL the ingredients you expect!
+     .
+     .
+     KEY: PlotUtils::MnvH1D	pTmu_efficiency_numerator;1	pTmu
+     .
+     .
+     .
    ```
 3. `pTmu_efficiency_numerator->SetLineWidth(3) #Make histogram line easier to see`
 4. `pTmu_efficiency_numerator->Draw("HIST")`
