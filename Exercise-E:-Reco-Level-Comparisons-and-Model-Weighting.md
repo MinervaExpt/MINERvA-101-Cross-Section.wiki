@@ -20,6 +20,6 @@ This exercise follows the same principles described in [Exercise D](https://gith
 
    * REFERENCE PLOT WITHOUT ANY WEIGHTS
 
-3. Now, it's time to add some weights. You can add any weights you wish (do I add any guidance here?), which will change the populations in both the selected event histograms and the interaction type histograms. 
+3. Now, it's time to add some weights. You can add any weights you wish (DO I ADD ANY GUIDANCE HERE?), which will change the populations in both the selected event histograms and the interaction type histograms. 
    * Note that you do not have to keep your binning the same! This binning was optimized for unfolding in pT, but it is possible that features from your new model are only visible if you change the binning. 
    * There is no solution for this part of the Exercise, as you can choose any re-weighting you wish. But, assuming your weights have an effect, re-making the plot from Step 2 should result in a different distribution than before. 
