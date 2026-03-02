@@ -9,13 +9,17 @@ After running an event selection and creating histograms, there are some reasons
 
 Of course, there are also some associated downsides with reco level comparisons as well:
 * No direct comparisons to the model
-* Alternate models need to be reweighted to, or properly pushed back through detector effects (forward folding)
+* Alternate models need to be re-weighted to, or properly pushed back through detector effects (forward folding)
 
-In terms of plotting, this exercise follows the same principles described in [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D:-Plotting-Your-Results-with-PyROOT), using reco level histograms in place of cross-section histograms. If you haven't taken a look at that page yet, you should do so before continuing. 
+This exercise follows the same principles described in [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D:-Plotting-Your-Results-with-PyROOT), and also begins with the same task described in the second task of Exercise D (adding truth categories to the event loop). The difference is the focus here is not on the plotting itself, but adding the truth categories and seeing how they shift with additional re-weighting. 
 
 ## Your task
-Your first objective is to add truth categories to the signal events selected in `runEventLoop`. 
+1. Your first objective is to add truth categories by interaction type to the signal events selected in `runEventLoop`. Using the background histograms as an example, add a Categorized<> to runEventLoop that breaks the selected events down by `GetInteractionType()`, with categories for "QE", "RES", "DIS", and "2p2h". The enumeration of these interaction types is from GENIE and consistent across experiments, but there is a solution branch `Exercise-E-Solution` from which you could find the mapping. 
 
-Plot your Data/MC comparisons in reco space, yadda yadda, AT THIS POINT COMPARE YOUR PLOT TO THIS SOLUTION PLOT:
+2. Compile your changes and re-run the event loop with the new changes. Your root file should now have additional histograms which are each filled with events of the corresponding interaction type. At this point, before doing any re-weighting, plot your results using `INSERT NEW PLOTTING SCRIPT`. You should get this: 
 
-Now mess with the reweighting, add whatever weighting you want (provide some guidance on this?)
+REFERENCE PLOT WITHOUT ANY WEIGHTS
+
+3. Now, it's time to add some weights. You can add any weights you wish (do I add any guidance here?), which will change the populations in both the selected event histograms and the interaction type histograms. 
+* Note that you do not have to keep your binning the same! This binning was optimized for unfolding in pT, but it is possible that features from your new model are only visible if you change the binning. 
+* There is no solution for this part of the Exercise, as you can choose any re-weighting you wish. But, assuming your weights have an effect, re-making the plot from Step 2 should result in a different distribution than before. 
