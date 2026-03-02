@@ -1,6 +1,6 @@
 We're not quite done yet because we don't just publish .root files for other researchers to look at.  We publish **plots**, graphical representations of histograms.  A plot might display only a certain bin range, display multiple histograms together, or split a multi-dimensional histogram into multiple 1D histograms.
 
-We separate _plotting_ from _histogram filling_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms yesterday, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
+We separate _plotting_ from _histogram filling_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms earlier, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
 * Which files you compare
 * What exactly is in the axis labels
 * Displaying related plots together in a regular grid
@@ -12,7 +12,7 @@ We can write **plotting scripts** to make our solutions to these problems reprod
 ## ROOT's Plotting Interfaces
 ROOT provides a lot of tools for plotting histograms.  The vast majority of them can be accessed from the [TH1 base class](https://root.cern.ch/doc/master/classTH1.html) that all histograms (even `PlotUtils::MnvH1D`) derive from.  But TH1 itself is very complex, so I'll break down some commonly used tools.
 
-We might want to perform mathematical histograms on histograms before plotting them.  `TH1` provides the interface that allow us to plot ratios of histograms, area normalize them, and subtract backgrounds.  Some common histogram operations are:
+We might want to perform mathematical operations on histograms before plotting them.  `TH1` provides the interface that allow us to plot ratios of histograms, area normalize them, and subtract backgrounds.  Some common histogram operations are:
 * `TH1::Scale()`: multiply each bin by the same constant.  If that constant is the `TH1::GetIntegral()`, then the scaled histogram is said to be **area-normalized**.
 * `TH1::Divide()`: take the ratio of two histograms.  We usually use `TH1::Divide(TH1*, TH1*, /*...*/)`, which replaces the contents of the first histogram with the ratio, because it's the only interface that propagates systematics between `MnvH1D`s.
 * `TH1::Add()`: add corresponding bins from two histograms **that have the same axes**.  Notice the multiplicative factor in the second parameter.  We use -1 for the scale factor to subtract background histograms from the data in `ExtractCrossSection`.
@@ -27,8 +27,6 @@ You'll notice in the example that I also interact with the axes of a plot, via [
 
 ## PlotUtils
 A MINERvA-specific package called [PlotUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/PlotUtils) associates systematic Universes with "central value", or unmodified, histograms.  So, we have to provide plotting functionality for summarizing systematic uncertainties too.  The PlotUtils "histogram with systematics" class, `MnvH1D`, broadcasts operations like `Add()` and `Scale()` to each Universe's histogram.  The error bands on an `MnvH1D` are statistical-only by default though.  To get full error bands, you have to `GetCVHistoWithSystematics()`.  `MnvPlotter` has lots of useful functions like `PlotErrorSummary()` for making sense of Universe histograms as systematic uncertainties.
-
-We are in the process of releasing PlotUtils to the public via [github](https://github.com/DPUtils/DPUtils).  Check back on this project in a couple of months.
 
 ## PyROOT Primer
 ROOT ships with "python bindings" that make c++ objects available as python objects in a module named `ROOT`.  So, a `TH1D` histogram could be created like: `hist = ROOT.TH1D("name", "title", nBins, min, max)`.  Python works well with ROOT because they use the same kind of memory model.  ROOT often returns opaque pointers to a universal base class called `TObject`, and pyROOT lets us use the full list of functions available to the underlying object.  Make ROOT's python bindings available in a python script by importing it like a module: `import ROOT`.  ROOT also comes with machinery to generate python bindings for user-defined classes when it generates a "dictionary" for c++ code.  We take advantage of this in PlotUtils, so you can also `from ROOT import PlotUtils`.
