@@ -61,7 +61,7 @@ You need to install the histograms we'll need to extract a cross section.  The h
 1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
 2. `Write()` is in `WriteMC()` or `WriteData()` so it can be plotted in another program
 3. Call `SyncCVHistos()` in `SyncCVHistos()` so that systematics work correctly
-4. `Fill()` it in `runEventLoop.cxx` in a function like `LoopAndFillData()` after a Universe passes the necessary Cuts.
+4. `Fill()` it in `runEventLoop.cpp` in a function like `LoopAndFillData()` after a Universe passes the necessary Cuts.
 
 There are a few example histograms that are not cross section ingredients to get you started.
 
