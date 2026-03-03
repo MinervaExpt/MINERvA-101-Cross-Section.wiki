@@ -11,14 +11,14 @@ Of course, there are also some associated downsides with reco level comparisons 
 * No direct comparisons to the model
 * Alternate models need to be re-weighted to, or properly pushed back through detector effects (forward folding)
 
-This exercise follows the same principles described in [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D:-Plotting-Your-Results-with-PyROOT), and also begins with the same task described in step 2 of Exercise D (adding truth categories to the event loop). The difference is the focus here is not on the plotting itself, but adding the truth categories and seeing how they shift with additional re-weighting. 
+This exercise follows the same principles described in [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D:-Plotting-Your-Results-with-PyROOT), and also begins with the same task described in step 2 of Exercise D (adding truth categories to the event loop), except for the reco-level categories as opposed to breaking apart the cross section. The difference is the focus on the additional task of seeing how truth categories they shift with additional model re-weighting. 
 
 ## Your task
 1. Your first objective is to add truth categories by interaction type to the signal events selected in `runEventLoop`. Using the background histograms as an example, add a Categorized<> to runEventLoop that breaks the selected events down by `GetInteractionType()`, with categories for "QE", "RES", "DIS", and "2p2h". The enumeration of these interaction types is from GENIE and is consistent across experiments, but there is a solution branch `Exercise-E-Solution` from which you could find the mapping. 
 
-2. Compile your changes and re-run the event loop with the new changes. Your root file should now have additional histograms which are each filled with events of the corresponding interaction type. At this point, before doing any re-weighting, plot your results using `INSERT NEW PLOTTING SCRIPT`. You should get this: 
+2. Compile your changes and re-run the event loop with the new changes. Your root file should now have additional histograms which are each filled with events of the corresponding interaction type. At this point, before doing any re-weighting, plot your results with each signal category getting its own curve not stacked on each other. The script necessary will be provided in "The Solution" if you are stuck. Your result should appear akin to the following:
 
-   * REFERENCE PLOT WITHOUT ANY WEIGHTS
+[[pTmuRecoComparisonNotStacked.png]]
 
 3. Now, it's time to add some weights. You can add any weights you wish (DO I ADD ANY GUIDANCE HERE?), which will change the populations in both the selected event histograms and the interaction type histograms. 
    * Note that you do not have to keep your binning the same! This binning was optimized for unfolding in pT, but it is possible that features from your new model are only visible if you change the binning. 
