@@ -81,14 +81,15 @@ Check back occasionally for the latest version. The files are unlikely to change
 ~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt
 ```
 
-# Dependencies
+# Dependencies (3-7 are described/built above)
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
 1. [CMake 3.10](https://cmake.org/download/): build system generator for lots of operating systems.  **You probably already have this**
 2. [ROOT 6](https://root.cern/install/): object-oriented toolkit for high energy physics analysis.  Make sure to enable at least xrootd, kerberos, and Minuit for this tutorial.  **Already installed on MINERvA GPVMs**
-3. [PlotUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/PlotUtils): the MINERvA Analysis Toolkit and associated systematics tools
-4. [UnfoldUtils](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks
-5. [MParamFiles](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/MParamFiles) and [MATFluxAndReweightFiles](https://cdcvs.fnal.gov/redmine/projects/minerva-sw/repository/show/AnalysisFramework/Ana/MATFluxAndReweightFiles): additional reweighting, flux, and calibration parameters for MINERvA systematics.
-6. GENIEXSecExtract: "Secret" package in the MINERvA CVS repository used for the closure test.
+3. [MINERvA Analysis Toolkit (MAT)](https://github.com/MinervaExpt/MAT): the MINERvA Analysis Toolkit and associated systematics tools
+4. [MINERvA-specific tools (MAT-MINERvA)](https://github.com/MinervaExpt/MAT-MINERvA): MINERvA-specific tools using the MAT
+5. [UnfoldUtils](https://github.com/MinervaExpt/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks
+6. MParamFiles and MATFluxAndReweightFiles: additional reweighting, flux, and calibration parameters for MINERvA systematics.
+7. [GENIEXSecExtract](https://github.com/MinervaExpt/GENIEXSecExtract): "Secret" package in the MINERvA CVS repository used for the closure test.
 
 # FAQs
 1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
