@@ -1,4 +1,4 @@
-**Under Construction: We're updating this to better match new details from MINERvA's more recent approaches, and to better serve the purposes of the Open Data Product. This will still give a good idea of how MINERvA validates its results, with the updates coming to only better serve that purpose.**
+## Under Construction: We're updating this to better match new details from MINERvA's more recent approaches, and to better serve the purposes of the Open Data Product. This will still give a good idea of how MINERvA validates its results, with the updates coming to only better serve that purpose. 
  
 ## Why do we need a closure test? 
 * “You must not fool yourself, and you are the easiest person to fool" -Feynman 
