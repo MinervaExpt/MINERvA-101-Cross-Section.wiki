@@ -20,7 +20,7 @@ mkdir MINERvA101_2025 && cd MINERvA101_2025
 git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
 ```
 
-3. Create build directory and properly unpack the parameter files (acquired through [Flux File Section Below]()) into this directory before building.
+3. Create build directory and properly unpack the parameter files (acquired through [Flux File Section Below](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Installation#access-to-flux-reweight-and-parameter-files-in-the-open-data-product)) into this directory before building.
 ```
 mkdir opt && cd opt 
 
