@@ -110,7 +110,7 @@ You should see something like this, with potentially different statistics:
 
 If you are carrying through the data/MC comparison portion of this tutorial, jump to [Exercise E](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-E:-Reco-Level-Comparisons-and-Model-Weighting). Otherwise continue on here. Now you are going to finish adding the cross section ingredients, and rerunning the code to have them filled.
 
-Once you have the cross section ingredients installed, you're ready to use ALL of `runEventLoop`.  As before, in a new shell:
+Once you have the cross section ingredients installed, you're ready to use ALL of `runEventLoop`. The instructions for running the event loop are essentially the same as above. As before, in a new shell:
 1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
 2. `source /path/to/opt/bin/setup.sh` #Do this every time you open a new terminal or log into a GPVM to work on this project
 3. Create a working directory _that is not in the source code directory or the build area_.  On my laptop, I put this in `Documents/MINERvA101`.  On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
@@ -144,7 +144,7 @@ You should see something like this, with potentially different statistics:
 [[exampleEventLoopHistogram.png]]
 
 ## Next Steps
-If you are pursuing the data/MC Comparison pathway, continue to Exercise E. If you are following an in-person tutorial, skip ahead to Exercise D to plot results. You can return to Exercises B/C if you have time, or if you follow up on this in retrospect. For those self-guiding continue onto Exercise B. This is the intended order, when you have the full time to explore, as this provides important insights into the care behind cross section extraction results.
+If you are pursuing the data/MC Comparison pathway, continue to [Exercise E](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-E:-Reco-Level-Comparisons-and-Model-Weighting). If you are following an in-person tutorial, skip ahead to [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D%3A-Plotting-Your-Results-with-PyROOT) to plot results. You can return to Exercises B/C if you have time, or if you follow up on this in retrospect. For those self-guiding continue onto [Exercise B](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-B%3A-The-Closure-Test). This is the intended order, when you have the full time to explore, as this provides important insights into the care behind cross section extraction results.
 
 ## The Solution
 The "main" branch combines the code for the solutions to all exercises.  Compare its `runEventLoop.cpp` and `utils/Variable.h` to your own with `git diff`.  Compare the histograms in `runEventLoopMC.root` and `runEventLoopData.root` to [example data](runEventLoopData.root) and [example MC](runEventLoopMC.root).
