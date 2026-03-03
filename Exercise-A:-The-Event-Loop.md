@@ -56,7 +56,7 @@ Without any arguments, you will get a help message about the different data and 
 
 ## Your Task
 
-You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `Variable.h`.  You'll need to do these things for each histogram:
+You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `util/Variable.h`.  You'll need to do these things for each histogram:
 
 1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
 2. `Write()` is in `WriteMC()` or `WriteData()` so it can be plotted in another program
@@ -65,7 +65,7 @@ You need to install the histograms we'll need to extract a cross section.  The h
 
 There are a few example histograms that are not cross section ingredients to get you started.
 
-Both the Cross Section Approach and Data/MC Comparisons care about the reco level distributions. I will refer to these ingredients which do not care about the true variables or signal definitions as "reconstruction ingredients". Start first by installing these since they are shared between the two split paths this tutorial supports. At the "Split Point" is where the cross section and data/MC comparison approaches separate in these instructions. 
+Both the Cross Section Approach and Data/MC Comparisons care about the reco level distributions. I will refer to these ingredients which do not care about the true variables or signal definitions as "reconstruction ingredients". Start first by installing these, **specifically for muon transverse momentum ("pT")** since they are shared between the two split paths this tutorial supports. At the "Split Point" is where the cross section and data/MC comparison approaches separate in these instructions. 
 
 A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms? Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
    - e.g. `//I just want to tell whoever is reading my code hello`
