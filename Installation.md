@@ -1,6 +1,6 @@
 # Installing the MINERvA 101 Tutorial on a MINERvA GPVM
 
-You are either on a GPVM at Fermilab, or on an independent installation somewhere.   You have installed your own version of root, or you are using one that someone prepared for you on your system.  And you prepared your working areas and downloaded between three and eleven MINERvA files from the [[prerequisites] page.
+You are either on a GPVM at Fermilab, or on an independent installation somewhere.   You have installed your own version of root, or you are using one that someone prepared for you on your system.  And you prepared your working areas and downloaded between three and eleven MINERvA files from the [[prerequisites]] page.
 
 ## On a GPVM
 
