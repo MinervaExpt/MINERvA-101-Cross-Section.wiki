@@ -27,25 +27,24 @@ Like at Fermilab, another institution (university computing cluster, CERN) someo
 
 # Now build the tutorial
 
-2. Create a directory for the MAT & MINERvA101 tutorial. The MAT and other MINERvA packages which are dependencies for the tutorial will be cloned via the bootstrap build discussed below in step 4.
+2. We asked you to build a working area in the prerequisites, and suggested ~/app/MINERvA101 and ~/Documents/MINERvA101 (or ~/app/MINERvA101/doc) If you didn't do that, go back to [[prerequisites]] and do it and download the files.  The MAT and other MINERvA packages which are dependencies for the tutorial will be cloned via the bootstrap build automatically, with more discussion below.
 ```
-cd /exp/minerva/app/users/$USER/
-mkdir MINERvA101_2025 && cd MINERvA101_2025
+cd ~/app/MINERvA101
 
 git clone https://github.com/MinervaExpt/MINERvA-101-Cross-Section.git
 ```
 
-3. Create build directory and properly unpack the parameter files (acquired through [Flux File Section Below](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Installation#access-to-flux-reweight-and-parameter-files-in-the-open-data-product)) into this directory before building.
+3. Create opt, opt/build, and etc directories and move the parameter files to here.
 ```
 mkdir opt && cd opt 
 
 mkdir build
 
 mkdir etc && cd etc
-tar -zxvf <Path to parameter file tarball>
+tar -zxvf <Path to parameter file tarball, probably in ~/Documents/ or ~/MINERvA101/doc/>
 ```
 
-Note: If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt`
+Note: If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt` or putting a symlink in your etc working directory.
 
 4. Run the CMake command for the bootstrap build to get the MINERvA code packages through git, and configure the build. Then build everything with one command!
 ```
@@ -67,16 +66,10 @@ If everything built successfully and you were able to source the setup script, y
 runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
-
-# Installing the MINERvA 101 Tutorial on a general system
-
-The process is almost exactly the same, with the exception of how the prerequisites are set up. Locations like `/exp/minerva/app/users/$USER` are to be replaced by `$APP` as stated in the "Prerequisites" tab. In particular, you need a working root installation that has been properly set up, for which you can find instructions at https://root.cern/install/. This tutorial has been tested specifically for root version 6.28.12 and appears to work through 6.38.04, but should work for other similar versions as well. 
-
-The other major dependency is CMake, a powerful software build system and compiler. The easiest way to get this on a Linux system is through a package manager, but it can also be downloaded and installed directly at https://cmake.org/download/. The minimum required CMake version for this tutorial is 3.10, but it has been tested up to CMake 4 which was released in 2025.  Note, systems can have both versions of cmake installed during transitions between major versions (python is like this too), sometimes called cmake3 and cmake4, adjust your cmake commands according to your local install.
-
-Assuming these prerequisites are in place, you can follow the steps in the section above starting from Step 2, with your own paths to wherever you would like to install the tutorial. 
-
+ 
 # Access to Flux, Reweight, and Parameter Files in The Open Data Product
+
+Delete this, its in the prerequisites
 
 These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To download the latest with XRootD, run the following command:
 ```
