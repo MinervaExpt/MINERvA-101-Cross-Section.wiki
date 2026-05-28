@@ -84,6 +84,9 @@ With `homebrew`:
 ### On one of Fermilab's GPVMs
 Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this on your own, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
 
+## get xrootd
+This is typically done using a package manager and official repositories on SL9 and Fedora. Not sure how it is distributed on MacOS.  Try (sudo) yum install xrootd-client for example.  The executables, especially xrdcp, are not packaged with ROOT itself either in binary or source form.  There is some interdependency with root that makes a recent version of xrootd not work with old versions of ROOT and vice verse, because they need to be using the identical version of the API, and maybe even have a library or two in common.
+
 ## Every Time you Start Work
 There are some commands that you will need to run every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day if/when you work on another Fermilab experiment.
 ```
