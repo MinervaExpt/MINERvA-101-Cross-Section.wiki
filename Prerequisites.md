@@ -89,6 +89,10 @@ Note that if you are working on a minervagpvm, you have not yet setup root, so t
 
 This version downloads five data and five MC files and a tarball with input files for flux and other weights.  There is a facility to stream the data and MC files live, but typically that will be slow.  In this case wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just one file of each type if 
 ```
+mkdir data
+
+mkdir mc
+
 xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./ ;
 
 tar -zxvf FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ;
