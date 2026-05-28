@@ -55,9 +55,9 @@ Without any arguments, you will get a help message about the different data and 
 
 # Installing the MINERvA 101 Tutorial on a general system
 
-The process is almost exactly the same, with the exception of how the prerequisites are set up. Locations like `/exp/minerva/app/users/$USER` are to be replaced by `$APP` as stated in the "Prerequisites" tab. In particular, you need a working root installation that has been properly set up, for which you can find instructions at https://root.cern/install/. This tutorial has been tested specifically for root version 6.28.12, but should work for other similar versions as well. 
+The process is almost exactly the same, with the exception of how the prerequisites are set up. Locations like `/exp/minerva/app/users/$USER` are to be replaced by `$APP` as stated in the "Prerequisites" tab. In particular, you need a working root installation that has been properly set up, for which you can find instructions at https://root.cern/install/. This tutorial has been tested specifically for root version 6.28.12 and appears to work through 6.38.04, but should work for other similar versions as well. 
 
-The other major dependency is CMake, a powerful software build system and compiler. The easiest way to get this on a Linux system is through a package manager, but it can also be downloaded and installed directly at https://cmake.org/download/. The minimum required CMake version for this tutorial is 3.10, but it has been tested up to CMake 4 which was released in 2025. 
+The other major dependency is CMake, a powerful software build system and compiler. The easiest way to get this on a Linux system is through a package manager, but it can also be downloaded and installed directly at https://cmake.org/download/. The minimum required CMake version for this tutorial is 3.10, but it has been tested up to CMake 4 which was released in 2025.  Note, systems can have both versions of cmake installed during transitions between major versions (python is like this too), sometimes called cmake3 and cmake4, adjust your cmake commands according to your local install.
 
 Assuming these prerequisites are in place, you can follow the steps in the section above starting from Step 2, with your own paths to wherever you would like to install the tutorial. 
 
