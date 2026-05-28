@@ -1,6 +1,6 @@
-In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit.  But the first thing you should do is to setup a working area and some directories that will help keep your files organized.  
+In addition to the MAT and tutorial software (which we'll discuss how to download and build in the next step), you need some other basic software and files in order to do the tutorial.  The main prerequisite is the [ROOT](https://root.cern/) Object-Oriented Toolkit and a separate utility xrdcp to download MINERvA data files.
 
-It is possible to execute this tutorial either on your own laptop or on a MINERvA computer at fermilab (a minervagpvm).  Note that the instructions below are different for each of these cases, so be sure to follow the instructions relevant to your situation.
+But the first thing you should do is to setup a working area and some directories that will help keep your files organized.  It is possible to execute this tutorial either on your own laptop or on a MINERvA or other computer at Fermilab, such as a minervagpvm.  Note that the instructions below are different for each of these cases, so be sure to follow the instructions relevant to your situation.
 
 **In any case, we have found significant speed improvements by way of having a local copy of the data. If you are participating in a hands-on tutorial, it is greatly recommended to have some files copied locally to whichever machine you are running the tutorial on. Your tutorial instructor should have sent around more detailed instructions with specifics driven by the adjustments needed for an in-person version itself.**  
 
@@ -14,14 +14,14 @@ You are of course free to organize these files however you want, but we strongly
 
 It is a good idea to keep these directories separate because:
 - Documents and binaries are specific to you and the computer you are working on.  They shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
-- Fermilab has dedicated disk hardware for each of these categories.  For example, `/exp/minerva/app` runs code faster than `/pnfs` but is more expensive, so you are limited in the amount of data you can store there.  
+- Fermilab has dedicated disk hardware for each of these categories.  For example, `/exp/minerva/app` runs code faster than `/pnfs` but is more expensive, and needs to be protected from the disk accidentally filling up with huge data files, so you are limited in the amount of data you can store there.  `\pnfs` is dedicated to storing large files permanently or temporarily similar to a `\scratch` area on the grid or a dedicated workstation.
 
 Here's the directory structure you should create and use for this tutorial:
-### On a Laptop
+### On a Laptop where ~ in Linux and MacOS means your home directory path 
 - `CODE=~/app/MINERvA101` for source code and binaries
-  - `~/app/MINERvA101/opt` for **binaries**
+  - `~/app/MINERvA101/opt` for **binaries** in the typical cmake style
   - Directories like `~/app/MINERvA101/MINERvA-101-Cross-Section` will be created and populated with **source code** using `git` in the next step
-- `DOCS=~/Documents/MINERvA101` for **documents**
+- `DOCS=~/Documents/MINERvA101` for **documents** such as the input and output files. Or if you have a single disk laptop or workstation, this could be `~/app/MINERvA101/doc` and still be true to the format.
 
 ### On a MINERvA GPVM (Instructions untested on other GPVMs)
 You might have to create `/exp/minerva/app/users/$USER` and/or `/exp/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /exp/minerva/app/users/$USER` if so and welcome to the team :). You should also create:
@@ -29,6 +29,7 @@ You might have to create `/exp/minerva/app/users/$USER` and/or `/exp/minerva/dat
   - `/exp/minerva/app/users/$USER/MINERvA101/opt` for **binaries**
   - Directories like `/exp/minerva/app/users/$USER/MINERvA101/MINERvA-101-Cross-Section` will be created populated with **source code** using `git` in the next step
 - `DOCS=/exp/minerva/data/users/$USER/MINERvA101` for **documents**
+
 
 ### Put this File in your Documents Directory
 The packages we're about to install have to be told how to work together to read MINERvA's histogram format.  Something called the dynamic linker does this when we compile a program, but scripts and interpreters need specialized help.  So, we're going to create a ROOT configuration file specific to this MINERvA setup.  Call it `$DOCS/.rootlogon.C` (`~/.rootlogon.C` ensures this is called every time you open ROOT):
