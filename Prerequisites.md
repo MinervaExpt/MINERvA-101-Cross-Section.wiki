@@ -66,7 +66,11 @@ We know for certain that Ubuntu versions older than 22 do not have XRootD availa
 We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because ROOT stays the same for any number of experiments and applications.
 1. Follow the instructions for a **tarball installation** at https://root.cern/install/.  When installing dependencies on Ubuntu 20.04, I had to leave out libssl-devel and a few others for which `apt install` gave me 404 errors.  They seem to already be installed as part of a fresh OS install.
 2. Please get a ROOT version compiled with c++14 or c++17 support if you can.  I had to change one line in the tutorial CMakeLists.txt on Ubuntu 20 when I got a fairly recent ROOT tarball that was compiled with only c++11 support.
-3. Set up ROOT in a new shell.  You have to `source /path/to/root/bin/thisroot.sh`.  Since I only ever work with 1 ROOT version on my laptop, I make this automatic whenever I open a terminal.  To do that, put it as a new line in your `~/.bashrc`.
+3. Set up ROOT in a new shell.  You have to `source /path/to/root/bin/thisroot.sh`.  Since I only ever work with one ROOT version on my laptop, I make this automatic whenever I open a terminal.  To do that, put it as a new line in your `~/.bashrc`.   Some MINERvA people use more than one ROOT version (to support old versions of GENIE for example), so they source the appropriate one each time.
+
+### On a AlmaLinux9 laptop or workstation
+This enterprise-adjacent distribution is the standard at Fermilab and CERN
+Unlucky, there is a "standard" installation using yum that you can make to be default for all users, but it does not automatically install all the optional packages, and it takes a while to determine which ones are needed.  So do NOT do this because anyway almost nobody does it this way, so it doesn't matter they have a design error.  Use the installation instructions above but for your version of AlmaLinux.  Use the `source /path/to/root/bin/thisroot.sh` trick.  The 6.38.04 version downloaded and installed this way has enough options included that it works.
 
 ### On a MacBook
 With `homebrew`:
