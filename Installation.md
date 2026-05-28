@@ -66,6 +66,11 @@ If everything built successfully and you were able to source the setup script, y
 runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
+
+
+### Next: [[Exercise A: The Event Loop]]
+
+Below are some explainers, hints, and debris from old versions of this tutorial
  
 # Access to Flux, Reweight, and Parameter Files in The Open Data Product
 
