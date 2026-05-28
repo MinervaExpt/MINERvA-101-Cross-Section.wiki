@@ -2,6 +2,14 @@
 
 You are either on a GPVM at Fermilab, or on an independent installation somewhere.   You have installed your own version of root, or you are using one that someone prepared for you on your system.  And you prepared your working areas and downloaded between three and eleven MINERvA files from the [[prerequisites]] page.
 
+## On your own system
+Assuming gcc and cmake are default as on AlmaLinux9, and you installed your choice of root yourself, you only need this
+```
+source /PATH/TO/MY/ROOTINSTALLATION/bin/thisroot.sh
+```
+
+## On another institution system
+Like at Fermilab, another institution (university computing cluster, CERN) someone may have an adequate setup for you already, including other software and an overall setup script.  Source it.
 ## On a GPVM
 
 Start by connecting to a GPVM through ssh, and try to ensure you have a clean environment. If you've previously done work on MINERvA or a different FNAL experiment, you may have to look at the .profile or .bashrc in your home area to ensure you don't have any lingering set up scripts from a different experiment.  We suppose this works for most neutrino experiment GPVMs.
@@ -16,14 +24,7 @@ spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
 ```
 
-## On your own system
-Assuming gcc and cmake are default as on AlmaLinux9, and you installed your choice of root yourself, you only need this
-```
-source /PATH/TO/MY/ROOTINSTALLATION/bin/thisroot.sh
-```
 
-## On another institution system
-Like at Fermilab, another institution (university computing cluster, CERN) someone may have an adequate setup for you already, including other software and an overall setup script.  Source it.
 
 # Now build the tutorial
 
@@ -44,7 +45,7 @@ mkdir etc && cd etc
 tar -zxvf <Path to parameter file tarball, probably in ~/Documents/ or ~/MINERvA101/doc/>
 ```
 
-Note: If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt` or putting a symlink in your etc working directory.
+
 
 4. Run the CMake command for the bootstrap build to get the MINERvA code packages through git, and configure the build. Then build everything with one command!
 ```
@@ -67,8 +68,68 @@ runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
 
+## Download the input files to the right location
 
-### Next: [[Exercise A: The Event Loop]]
+The command above won't do anything without input files in the right location.
+
+## Let's download the input files you need for the tutorial in advance.
+
+This version downloads five data and five MC files and a tarball with input files for flux and other weights.  There is a facility to stream the data and MC files live via xrootd, but typically that will be slow, only use it if you don't have enough disk storage for the data set.  These are big files, so lets respect the code/build vs. big file on disk or scratch split that is often used.  Wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just one file of each type if 
+```
+mkdir data
+
+mkdir mc
+
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./ ;
+
+tar -zxvf FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010062_Playlist.root ./data/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010063_Playlist.root ./data/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010064_Playlist.root ./data/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010065_Playlist.root ./data/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010066_Playlist.root ./data/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110036_Playlist.root ./mc/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110037_Playlist.root ./mc/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110038_Playlist.root ./mc/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110039_Playlist.root ./mc/ ;
+
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110040_Playlist.root ./mc/ ;
+
+```
+
+To make these files available for use, you need two more steps.  The MINERvA software is expecting the flux and reweight files to be in the etc directory.  Change directory there and make some symbolic links to MATFluxAndReweightFiles and MParamFiles.  An alternative is to change the path in the 
+
+```
+cd [whereverapp]/MINERvA101/opt/etc
+ln -s [whereverdoc]/MATFluxAndReweightFiles ./
+ln -s [whereverdoc]/MParamFiles ./
+```
+
+Doing multiple versions of an analysis against the same input files?  If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt` before any compiling.  For the tutorial, we're simply putting a symlink in your etc working directory by hand, or you could even literally copy the file directories there.
+
+Secondly, those input data and MC files need to be formed into playlists.   The runEventLoop script will start with the first event of the first file in the playlist and continue to the last event of the last file of the playlist.  You can make this work with full path or relative path using commands like this:
+
+```
+ls -1 [fullPathToDocs]/data/* > playlist_DATA.txt
+ls -1 [fullPathToDocs]/mc/* > playlist_MC.txt
+```
+
+Doing multiple versions of an analysis against the same input files ? Need to put them on a different (shared?) disk for some practical reason ?  So of course do that instead.
+
+By the way, the tutorial comes with the streaming version of these inputs, even though we don't recommend it for the tutorial for performance reasons.  They are in MINERvA101/opt/etc/playlists and you can inspect how they might work.
+
+
+
+## Next: [[Exercise A: The Event Loop]]
 
 Below are some explainers, hints, and debris from old versions of this tutorial
  
