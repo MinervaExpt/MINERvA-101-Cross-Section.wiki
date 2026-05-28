@@ -85,18 +85,30 @@ source $CODE/root/opt/bin/thisroot.sh #Set up ROOT.  On MacOS installed via Home
 
 Note that if you are working on a minervagpvm, you have not yet setup root, so the third line above is not going to workd
 
-## Let's download the input files you need for the tutorial in advance.   This version downloads five data and five MC files and a tarball with input files for flux and other weights.  There is a facility to stream the data and MC files live, but typically that will be slow.  In this case wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then
+## Let's download the input files you need for the tutorial in advance.   
+
+This version downloads five data and five MC files and a tarball with input files for flux and other weights.  There is a facility to stream the data and MC files live, but typically that will be slow.  In this case wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just one file of each type if 
 ```
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010062_Playlist.root data/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010063_Playlist.root data/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010064_Playlist.root data/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010065_Playlist.root data/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010066_Playlist.root data/
 
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110036_Playlist.root mc/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110037_Playlist.root mc/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110038_Playlist.root mc/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110039_Playlist.root mc/
+
 xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110040_Playlist.root mc/
 ```
 
