@@ -41,15 +41,13 @@ mkdir opt && cd opt
 
 mkdir build
 
-mkdir etc && cd etc
-tar -zxvf <Path to parameter file tarball, probably in ~/Documents/ or ~/MINERvA101/doc/>
+mkdir etc
 ```
-
 
 
 4. Run the CMake command for the bootstrap build to get the MINERvA code packages through git, and configure the build. Then build everything with one command!
 ```
-cd ../build
+cd build
 
 cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. -DCMAKE_BUILD_TYPE=Release
 
@@ -68,64 +66,35 @@ runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
 
-## Download the input files to the right location
+## Download the input files finish setting them up.
 
-The command above won't do anything without input files in the right location.
+If you have not done this yet, go back and do it here [[Prerequisites#lets-download-the-input-files-you-need-for-the-tutorial-in-advance]] .  In that step, we recommended keeping those large files with the documents and separate from the code and executables, which may or may not also be on a different file system for safety.
 
-## Let's download the input files you need for the tutorial in advance.
+The runEventLoop command above won't do anything without input files in the right location.   We are going to finish making links and things now that the rest of the software is built.
 
-This version downloads five data and five MC files and a tarball with input files for flux and other weights.  There is a facility to stream the data and MC files live via xrootd, but typically that will be slow, only use it if you don't have enough disk storage for the data set.  These are big files, so lets respect the code/build vs. big file on disk or scratch split that is often used.  Wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just one file of each type if 
-```
-mkdir data
+The 
 
-mkdir mc
-
-xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./ ;
-
-tar -zxvf FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010062_Playlist.root ./data/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010063_Playlist.root ./data/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010064_Playlist.root ./data/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010065_Playlist.root ./data/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010066_Playlist.root ./data/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110036_Playlist.root ./mc/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110037_Playlist.root ./mc/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110038_Playlist.root ./mc/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110039_Playlist.root ./mc/ ;
-
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110040_Playlist.root ./mc/ ;
 
 ```
-
-To make these files available for use, you need two more steps.  The MINERvA software is expecting the flux and reweight files to be in the etc directory.  Change directory there and make some symbolic links to MATFluxAndReweightFiles and MParamFiles.  An alternative is to change the path in the 
-
-```
-cd [whereverapp]/MINERvA101/opt/etc
-ln -s [whereverdoc]/MATFluxAndReweightFiles ./
-ln -s [whereverdoc]/MParamFiles ./
+cd <app directory>/MINERvA101/opt/etc
+ln -s <doc directory>/MATFluxAndReweightFiles ./
+ln -s <doc directory>/MParamFiles ./
 ```
 
-Doing multiple versions of an analysis against the same input files?  If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt` before any compiling.  For the tutorial, we're simply putting a symlink in your etc working directory by hand, or you could even literally copy the file directories there.
+Doing multiple versions of an analysis against the same input files?  If you wanted to build multiple versions of the code against a fixed location for the parameter files, that can be done by changing the symlink made in `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt` before any compiling.  A centralized build of MAT and MAT_MINERvA can also be configured the same way. For the tutorial, we're simply putting a symlink in your etc working directory by hand, or you could even literally mv or cp the two directories there.
 
 Secondly, those input data and MC files need to be formed into playlists.   The runEventLoop script will start with the first event of the first file in the playlist and continue to the last event of the last file of the playlist.  You can make this work with full path or relative path using commands like this:
 
 ```
-ls -1 [fullPathToDocs]/data/* > playlist_DATA.txt
-ls -1 [fullPathToDocs]/mc/* > playlist_MC.txt
+ls -1 /Full/Path/To/Doc/data/* > MAD_minervame1A_DATA_short.txt
+ls -1 /Full/Path/To/Doc/mc/* > MAD_minervame1A_MC_short.txt
 ```
 
-Doing multiple versions of an analysis against the same input files ? Need to put them on a different (shared?) disk for some practical reason ?  So of course do that instead.
+Here we've suggested a naming convention MAD = MINERvA something something, minervame1A is the earliest 1/10th of the ME neutrino mode running, DATA or MC, and short because these are just the last five files from me1A for fast prototyping.   And I'm using a syntax of ls that generates full pathnames, not relative pathnames, which you can change to suit your setup.
 
-By the way, the tutorial comes with the streaming version of these inputs, even though we don't recommend it for the tutorial for performance reasons.  They are in MINERvA101/opt/etc/playlists and you can inspect how they might work.
+Doing multiple versions of an analysis against the same input files ? Need to put them on a different (shared? mounted across network?) disk for some practical reason ?  So of course do that instead.
+
+By the way, the tutorial comes with the streaming version of these inputs, even though we don't recommend it for the tutorial for performance reasons.  They are in MINERvA101/opt/etc/playlists and you can inspect how they might work.  What we had you download is literally the last five files from these two playlists which is why I gave the name short to the file above.  With this information, you can imagine how to expand to use the entire data set streaming or downloaded after the tutorial is done and when you are ready to start your real project.
 
 
 
