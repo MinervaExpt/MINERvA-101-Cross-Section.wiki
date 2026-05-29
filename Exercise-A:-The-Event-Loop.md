@@ -50,7 +50,7 @@ make install #Compile the modified code to start this tutorial
 
 If this is your first time installing the code, and have not confirmed that it will run, test this now. First set up the newly built version of the tutorial:
 ```
-source /exp/minerva/app/users/$USER/MINERvA101_2025/opt/bin/setup.sh
+source <path to your app area>/MINERvA101/opt/bin/setup.sh
 ```
 If everything built successfully and you were able to source the setup script, you should be able to just run:
 ```
