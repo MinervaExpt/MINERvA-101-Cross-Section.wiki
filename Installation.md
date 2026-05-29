@@ -101,38 +101,19 @@ By the way, the tutorial comes with the streaming version of these inputs, even 
 ## Next: [[Exercise A: The Event Loop]]
 
 Below are some explainers, hints, and debris from old versions of this tutorial
- 
-# Access to Flux, Reweight, and Parameter Files in The Open Data Product
 
-Delete this, its in the prerequisites
 
-These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To download the latest with XRootD, run the following command:
-```
-xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz <copyDestination>
-```
-
-Check back occasionally for the latest version. The files are unlikely to change often, but we will do our best to track changes to the product on minerva.fnal.gov/opendata.
-
-# Usage
-```
-#Run an example job over XRootD on a MINERvA GPVM. All that changes are the paths, and the setup script for ROOT should be a `thisroot.sh` as discussed previously.
-#These list of files are large and take awhile to run over XRootD. Exercise-A will utilize the shortened the input lists for testing, as well as discuss utilizing a local version of the input data which runs much faster and is strongly recommended where possible. 
-~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
-~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
-~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
-
-~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt
-```
 
 # Dependencies (3-7 are described/built above)
 0. [git](https://git-scm.com/downloads): version control system.  **You probably already have this**
 1. [CMake 3.10](https://cmake.org/download/): build system generator for lots of operating systems.  **You probably already have this**
 2. [ROOT 6](https://root.cern/install/): object-oriented toolkit for high energy physics analysis.  Make sure to enable at least xrootd, kerberos, and Minuit for this tutorial.  **Already installed on MINERvA GPVMs**
-3. [MINERvA Analysis Toolkit (MAT)](https://github.com/MinervaExpt/MAT): the MINERvA Analysis Toolkit and associated systematics tools
-4. [MINERvA-specific tools (MAT-MINERvA)](https://github.com/MinervaExpt/MAT-MINERvA): MINERvA-specific tools using the MAT
-5. [UnfoldUtils](https://github.com/MinervaExpt/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks
-6. MParamFiles and MATFluxAndReweightFiles: additional reweighting, flux, and calibration parameters for MINERvA systematics.
-7. [GENIEXSecExtract](https://github.com/MinervaExpt/GENIEXSecExtract): "Secret" package in the MINERvA CVS repository used for the closure test.
+3. xrootd-client for the xrdcp executable
+4. [MINERvA Analysis Toolkit (MAT)](https://github.com/MinervaExpt/MAT): the MINERvA Analysis Toolkit and associated systematics tools
+5. [MINERvA-specific tools (MAT-MINERvA)](https://github.com/MinervaExpt/MAT-MINERvA): MINERvA-specific tools using the MAT
+6. [UnfoldUtils](https://github.com/MinervaExpt/UnfoldUtils): MINERvA's fork of [RooUnfold](https://gitlab.cern.ch/RooUnfold/RooUnfold) with a compatibility layer for embedding systematics in histograms and MINERvA-specific systematics tweaks
+7. MParamFiles and MATFluxAndReweightFiles: additional reweighting, flux, and calibration parameters for MINERvA systematics.
+8. [GENIEXSecExtract](https://github.com/MinervaExpt/GENIEXSecExtract): "Secret" package in the MINERvA CVS repository used for the closure test.
 
 # FAQs
 1. How do I set up ROOT on the Fermilab-hosted MINERvA GPVMs?  Is the ROOT version that comes with the Gaudi framework new enough?
@@ -166,5 +147,31 @@ The following message is normal after installing each package.  Reflex is a part
 #Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
 #I don't need Cintex on this platform, so skipping it...
 ```
+
+# Access to Flux, Reweight, and Parameter Files in The Open Data Product
+
+Delete this, its in the prerequisites, saving it here temporarily during the editing process.
+
+These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To download the latest with XRootD, run the following command:
+```
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz <copyDestination>
+```
+
+Check back occasionally for the latest version. The files are unlikely to change often, but we will do our best to track changes to the product on minerva.fnal.gov/opendata.
+
+
+# Usage
+Rik can't remember why this was here.   Don't delete it yet until I'm sure its not needed.
+
+```
+#Run an example job over XRootD on a MINERvA GPVM. All that changes are the paths, and the setup script for ROOT should be a `thisroot.sh` as discussed previously.
+#These list of files are large and take awhile to run over XRootD. Exercise-A will utilize the shortened the input lists for testing, as well as discuss utilizing a local version of the input data which runs much faster and is strongly recommended where possible. 
+~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
+~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
+~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
+
+~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt
+```
+
 
 ### Next: [[Exercise A: The Event Loop]]
