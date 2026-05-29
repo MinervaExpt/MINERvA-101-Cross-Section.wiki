@@ -14,14 +14,14 @@ You are of course free to organize these files however you want, but we strongly
 
 It is a good idea to keep these directories separate because:
 - Documents and binaries are specific to you and the computer you are working on.  They shouldn't be in a version control system like git.  If someone else wants them, they should usually make their own.
-- Fermilab has dedicated disk hardware for each of these categories.  For example, `/exp/minerva/app` runs code faster than `/pnfs` but is more expensive, and needs to be protected from the disk accidentally filling up with huge data files, so you are limited in the amount of data you can store there.  `\pnfs` is dedicated to storing large files permanently or temporarily similar to a `\scratch` area on the grid or a dedicated workstation.
+- Fermilab has dedicated disk hardware for each of these categories.  For example, `/exp/minerva/app` runs code faster than `/pnfs` but is more expensive, and needs to be protected from the disk accidentally filling up with huge data files, so you are limited in the amount of data you can store there.  `/pnfs` is dedicated to storing large files permanently or temporarily similar to a `/scratch` area on the grid or a dedicated workstation.
 
 Here's the directory structure you should create and use for this tutorial:
 ### On a Laptop where ~ in Linux and MacOS means your home directory path 
 - `CODE=~/app/MINERvA101` for source code and binaries
   - `~/app/MINERvA101/opt` for **binaries** in the typical cmake style
   - Directories like `~/app/MINERvA101/MINERvA-101-Cross-Section` will be created and populated with **source code** using `git` in the next step
-- `DOCS=~/Documents/MINERvA101` for **documents** such as the input and output files. Or if you have a single disk laptop or workstation, this could be `~/app/MINERvA101/doc` and still be true to the format.
+- `DOCS=~/Documents/MINERvA101` for **documents** such as the input and output files. Or if you have a single disk laptop or workstation, this could be `~/app/MINERvA101/docs` and still be true to the format.
 
 ### On a MINERvA GPVM (Instructions untested on other GPVMs)
 You might have to create `/exp/minerva/app/users/$USER` and/or `/exp/minerva/data/users/$USER` if you're new to MINERvA.  Just use e.g. `mkdir /exp/minerva/app/users/$USER` if so and welcome to the team :). You should also create:
@@ -30,32 +30,11 @@ You might have to create `/exp/minerva/app/users/$USER` and/or `/exp/minerva/dat
   - Directories like `/exp/minerva/app/users/$USER/MINERvA101/MINERvA-101-Cross-Section` will be created populated with **source code** using `git` in the next step
 - `DOCS=/exp/minerva/data/users/$USER/MINERvA101` for **documents**
 
-
-### Put this File in your Documents Directory
-The packages we're about to install have to be told how to work together to read MINERvA's histogram format.  Something called the dynamic linker does this when we compile a program, but scripts and interpreters need specialized help.  So, we're going to create a ROOT configuration file specific to this MINERvA setup.  Call it `$DOCS/.rootlogon.C` (`~/.rootlogon.C` ensures this is called every time you open ROOT):
-```
-{
-  if( gSystem->Getenv("PLOTUTILSROOT") )
-  {
-    string newpath = string(gROOT->GetMacroPath()) + ":" + string("${PLOTUTILSROOT}/../bin" );
-    gROOT->SetMacroPath( newpath.c_str() );
-    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include" );
-    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include/PlotUtils" );
-    std::vector<std::string> packages = { "MAT", "MAT-MINERvA" };
-    for(const std::string& package: packages)
-    {
-      gSystem->Load( gSystem->ExpandPathName(("$PLOTUTILSROOT/lib" + package + ".so").c_str()) );
-    }
-  }
-}
-```
-Starting a file name with `.` makes it a "hidden" file on UNIX-like operating systems.  `ls` won't show it, but `ls -a` will.
-
 ## Your First ROOT Installation
 
 Did someone install ROOT for you already ?   Then you just need to know where it is and the setup script (sometimes just /PATH/TO/ROOT/bin/thisroot.sh) to put it in your path.   At some institutions (Fermilab, on the GVPMs, a university computing cluster, CERN, etc.) this software package is so prevalent, it's already available for you.  As long as it includes enough standard features, and also includes the external xrootd software that includes xrdcp, you can just use it.   Note, the versions of root through AlmaLinux9 extra repositories and yum that put things in /usr/bin/root do NOT include enough standard features, but one installed from the binary tarball from the root download page does.
 
-The ROOT Object-Oriented Toolkit was written by physicists to speed up and simplify analysis of large data sets.  It comes with its own libraries, a custom (binary) file format, and an interpreter that treats c++ like a scripting language.  It even has "python bindings" that let us use its libraries from the python scripting language.  It does some things really well and other things we just have to live with.
+The ROOT Object-Oriented Toolkit was written by physicists to speed up and simplify analysis of large data sets.  It comes with its own libraries, a custom (binary) file format, and an interpreter that treats c++ like a scripting language.  It even has "python bindings" that let us use its libraries from the python scripting language.  It does some things really well and other things not so well, which we just have to live with.
 
 If you are working on a minervagpvm, ROOT is already installed, so you will not need to download or build it.  If you are working on your own laptop, we recommend a tarball-based installation as your first approach (more instructions below).  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  Generally speaking, you should choose the newest version of root.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball. The current version of this tutorial has been tested primarily with 6.28.12, but newer versions have worked without issue.
 
