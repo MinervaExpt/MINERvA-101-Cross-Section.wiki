@@ -5,11 +5,12 @@ You are on your laptop, a workstation at your institution, or a GPVM at Fermilab
 ## On your own system
 Assuming gcc and cmake are default as on AlmaLinux9, and you installed your choice of root yourself, you only need this
 ```
-source /PATH/TO/MY/ROOTINSTALLATION/bin/thisroot.sh
+source <pathtoROOT>/bin/thisroot.sh
 ```
 
 ## On another institution system
 Like at Fermilab, another institution (university computing cluster, CERN) someone may have an adequate setup for you already, including other software and an overall setup script.  Source it.
+
 ## On a GPVM
 
 Start by connecting to a GPVM through ssh, and try to ensure you have a clean environment. If you've previously done work on MINERvA or a different FNAL experiment, you may have to look at the .profile or .bashrc in your home area to ensure you don't have any lingering set up scripts from a different experiment.  We suppose this works for most neutrino experiment GPVMs.
@@ -23,7 +24,6 @@ spack load cmake@3.27.9%gcc@11.4.1 arch=linux-almalinux9-x86_64_v3
 
 export LD_LIBRARY_PATH=${ROOTSYS}/lib/root:${LD_LIBRARY_PATH} #Necessary as spack doesn't automatically set this
 ```
-
 
 
 # Now build the tutorial
