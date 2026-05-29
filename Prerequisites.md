@@ -74,10 +74,26 @@ Note that if you are working on a minervagpvm, you have not yet setup root, so t
 
 ## Get xrdcp from the xrootd-client standalone package
 
-Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching ten.  Unlike streaming, copying the data currently requires the XRootD copy command `xrdcp` available via full external XRootD build, not from within ROOT. ROOT's pre-compiled binaries do not include these runtime commands. More work is needed. For installation information for XRootD, visit [their website](https://xrootd.org/dload.html). Their documentation strongly prefers you use a package manager putting the executables in /usr/bin .  For example, `yum install xrootd-client` on AlmaLinux, assuming you have sudo access).   If you have experience, you can get the RPM manager to install in alternate location like your home directory (if you don't have sudo access) or even build from source using familiar cmake commands and put wherever you want.  There are signs that an installation of xrdcp in /usr/bin and simultaneously having version of root you installed separately in your LD_LIBRARY_PATH, may accidentally have xrdcp try to use an incompatible ROOT build of the xrootd library.
+Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching ten. Unlike streaming, copying the data currently requires the XRootD copy command `xrdcp` available via full external XRootD build, not from within ROOT. ROOT's pre-compiled binaries do not include these runtime commands. More work is needed. For installation information for XRootD, visit [their website](https://xrootd.org/dload.html). Their documentation strongly prefers you use a package manager putting the executables in /usr/bin (for example, `yum install xrootd-client` on AlmaLinux, assuming you have sudo access). If you have experience, you can get the RPM manager to install in alternate location like your home directory (if you don't have sudo access) or even build from source using familiar cmake commands and put it wherever you want.  There are signs that an installation of xrdcp in /usr/bin and simultaneously having the version of root you installed separately in your LD_LIBRARY_PATH may accidentally have xrdcp try to use an incompatible ROOT build of the xrootd library.
 
-Rik suspects the xrootd streaming interface built into ROOT could be scripted to stream and simple write with the same bottom line of having a local copy.  Then one could skip the xrdcp install.  A search engine did not quickly reveal this functionality.   Let us know if you learn this is a thing.
+Ubuntu versions 22.04 and newer can install the xrootd-client easily with `apt`, which should give you the `xrdcp` command:
+`sudo apt install xrootd-client`
 
+For older versions of Ubuntu (and MacOS), we found a workaround using miniconda to get the xrootd-client and then symlinking from miniconda to your base environment:
+```
+#Download miniconda and install it, if you don't already have it
+wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh 
+bash Miniconda3-latest-Linux-x86_64.sh 
+
+#Create a conda environment with xrootd and symlink it to the default user area, allowing you to use it from outside the conda environment
+conda create -n xrootd-env -c conda-forge xrootd
+ln -s ~/miniconda3/envs/xrootd-env/bin/xrdcp ~/.local/bin/xrdcp 
+```
+
+The same instructions should work on macOS (untested, since I don't have a mac), just replace the wget line with:
+```curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh```
+
+Rik also suspects the xrootd streaming interface built into ROOT could be scripted to stream and simple write with the same bottom line of having a local copy.  Then one could skip the xrdcp install.  A search engine did not quickly reveal this functionality.   Let us know if you learn this is a thing.
 
 ## Let's download the input files you need for the tutorial in advance.
 
