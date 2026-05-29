@@ -102,7 +102,9 @@ Rik suspects the xrootd streaming interface built into ROOT could be scripted to
 
 ## Let's download the input files you need for the tutorial in advance.
 
-This version downloads five data and five MC files and a tarball with input files for flux and other weights.  You will see more about this when the MINERvA software is installed.  There is a facility to stream the data and MC files live, but typically that will be slow.  In this case wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just one file of each type if 
+This version downloads five data and five MC files and a tarball with input files for flux and other weights.  You will see more about this when the MINERvA software is installed.  The data data is 2 GB, the MC is 102 GB, and two directories of Flux and Parameters are about 2 GB each when unpacked.
+
+There is a facility to stream the data and MC files live, but typically that will be slow.  In this case wherever your Documents directory is `~/Documents/MINERvA101` or `~/app/MINERvA101/doc` cd into it and `mkdir data` and `mkdir mc` then run the following commands to get a total of eleven files.   This normally takes less than an hour, but you could get just two of the five MC files if its too much for your system.
 ```
 mkdir data
 
