@@ -59,7 +59,7 @@ The ROOT Object-Oriented Toolkit was written by physicists to speed up and simpl
 
 If you are working on a minervagpvm, ROOT is already installed, so you will not need to download or build it.  If you are working on your own laptop, we recommend a tarball-based installation as your first approach (more instructions below).  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  Generally speaking, you should choose the newest version of root.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball. The current version of this tutorial has been tested primarily with 6.28.12, but newer versions have worked without issue.
 
-**It is crucial that your ROOT installation has XRootD enabled as this is the bare minimum for accessing the data.** Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching 10, so in addition you want the standalone xrootd-client package and its executable xrdcp installed on your system, which can be done by package manager or build from source. Instructions should have been sent as part of any in-person tutorial. The [Get Data page](https:://minerva.fnal.gov/getdata) from the Open Data Product website has instructions if you have not been sent any, with the caveat that the files you copy should match one of the volumes of the 3 provided sizes in the playlist directory. 
+**It is crucial that your ROOT installation has XRootD enabled as this is the bare minimum for accessing the data.** Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching 10, so in addition you want the standalone xrootd-client package and its executable xrdcp installed on your system, which can be done by package manager or build from source. Instructions should have been sent as part of any in-person tutorial. The [Get Data page](https://minerva.fnal.gov/getdata) from the Open Data Product website has instructions if you have not been sent any, with the caveat that the files you copy should match one of the volumes of the 3 provided sizes in the playlist directory. 
 
 We know for certain that Ubuntu versions older than 22 do not have XRootD available through `apt`, so please be warned that this may be the case as well for your operating system. We have noticed in testing that some package managers where you may get ROOT from (e.g. homebrew) will give you XRootD as well without any specific intervention. If you are building ROOT from source, you can pass the build option `builtin_xrootd`, to build XRootD also from source (requires network) during the ROOT build.
 
@@ -73,7 +73,7 @@ We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I kee
 3. Set up ROOT in a new shell.  You have to `source /path/to/root/bin/thisroot.sh`.  Since I only ever work with one ROOT version on my laptop, I make this automatic whenever I open a terminal.  To do that, put it as a new line in your `~/.bashrc`.   Some MINERvA people use more than one ROOT version (to support old versions of GENIE for example), so they source the appropriate one each time.
 
 ### On AlmaLinux9 laptop or workstation
-This enterprise-adjacent distribution is the standard at Fermilab and CERN.  Unlucky, there is a "standard" installation using yum that you can make to be default for all users, but it does not automatically install all the optional packages, and it takes a while to determine which ones are needed.  We recommend you not bother trying this because anyway almost nobody does it this way, so it doesn't matter they have a design error.  As long as I'm mentioning it, if you build your own for some reason, you also need to know which features to turn on, so it's only a design error in the packaging sense.  Use the installation instructions above but for your version of AlmaLinux.  
+This enterprise-adjacent distribution is the standard at Fermilab and CERN.  Unluckily, there is a "standard" installation using yum that you can make to be default for all users, but it does not automatically install all the optional packages, and it takes a while to determine which ones are needed.  We recommend you not bother trying this because anyway almost nobody does it this way, so it doesn't matter they have a design error.  As long as I'm mentioning it, if you build your own for some reason, you also need to know which features to turn on, so it's only a design error in the packaging sense.  Use the installation instructions above but for your version of AlmaLinux.  
 
 ### On a MacBook
 The binary tarball like above might just work.
@@ -110,29 +110,29 @@ mkdir data
 
 mkdir mc
 
-xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./ ;
+xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ./
 
-tar -zxvf FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz ;
+tar -zxvf FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010062_Playlist.root ./data/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010062_Playlist.root ./data/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010063_Playlist.root ./data/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010063_Playlist.root ./data/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010064_Playlist.root ./data/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010064_Playlist.root ./data/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010065_Playlist.root ./data/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010065_Playlist.root ./data/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010066_Playlist.root ./data/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/Data/Playlist1A/MasterAnaDev_data_AnaTuple_run00010066_Playlist.root ./data/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110036_Playlist.root ./mc/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110036_Playlist.root ./mc/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110037_Playlist.root ./mc/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110037_Playlist.root ./mc/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110038_Playlist.root ./mc/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110038_Playlist.root ./mc/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110039_Playlist.root ./mc/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110039_Playlist.root ./mc/
 
-xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110040_Playlist.root ./mc/ ;
+xrdcp root://fndcadoor.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/MediumEnergy_FHC/MC/StandardMC/Playlist1A/MasterAnaDev_mc_AnaTuple_run00110040_Playlist.root ./mc/
 
 ```
 
