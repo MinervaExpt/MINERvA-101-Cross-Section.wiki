@@ -125,6 +125,10 @@ Now, let's look at some of the histograms you produced to make sure they're not 
 You should see something like this, with potentially different statistics:
 [[exampleEventLoopDATAHistogram.png]]
 
+### Comments on code
+
+Notice we are doing a typical C++ thing of encapsulating and reusing code.  At the lowest level, we are manipulating standard ROOT TH1D histograms, so here in exercise A you can imagine thats what we are working with.   But we are wrapping them in a vector of Variable.h objects because every 1D variable we want to look at will get the same treatment.   And you don't realize it yet because the code is indirect, the TH1Ds are wrapped in a MnvH1D object, which is a container with methods to carry one TH1D histogram for each systematic universe.
+
 ### Split Point!!!
 
 If you are carrying through the data/MC comparison portion of this tutorial, jump to [Exercise E](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-E:-Reco-Level-Comparisons-and-Model-Weighting). Otherwise continue on here. Now you are going to finish adding the cross section ingredients, and rerunning the code to have them filled.
