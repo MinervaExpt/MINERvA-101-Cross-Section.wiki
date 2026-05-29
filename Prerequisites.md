@@ -59,11 +59,12 @@ The ROOT Object-Oriented Toolkit was written by physicists to speed up and simpl
 
 If you are working on a minervagpvm, ROOT is already installed, so you will not need to download or build it.  If you are working on your own laptop, we recommend a tarball-based installation as your first approach (more instructions below).  Building ROOT "from source" requires some knowledge of CMake and can get nasty quickly, but it allows you to enable optional features like reading detector geometry files that aren't available in some tarballs.  Generally speaking, you should choose the newest version of root.  The only reason not to get the newest ROOT version is that *it might require a newer CMake or python version* than what you have on your laptop.  If that happens, especially on a Mac, just get a slightly older ROOT 6 tarball. The current version of this tutorial has been tested primarily with 6.28.12, but newer versions have worked without issue.
 
-**It is crucial that your ROOT installation has XRootD enabled as this is the bare minimum for accessing the data.** Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching 10. Instructions should have been sent as part of any in-person tutorial. The [Get Data page](https:://minerva.fnal.gov/getdata) from the Open Data Product website has instructions if you have not been sent any, with the caveat that the files you copy should match one of the volumes of the 3 provided sizes in the playlist directory. 
-
-Copying the data currently requires the XRootD copy command `xrdcp` set up from what constitutes a full XRootD build. ROOT's pre-compiled binaries do not by default have XRootD built in. They are still XRootD-enabled to allow data access by streaming, but for copies of the data, more work is needed. For installation information for XRootD, visit [their website](https://xrootd.org/dload.html). It can be built from source following their instructions. We have not tested this though.
+**It is crucial that your ROOT installation has XRootD enabled as this is the bare minimum for accessing the data.** Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching 10, so in addition you want the standalone xrootd-client package and its executable xrdcp installed on your system, which can be done by package manager or build from source. Instructions should have been sent as part of any in-person tutorial. The [Get Data page](https:://minerva.fnal.gov/getdata) from the Open Data Product website has instructions if you have not been sent any, with the caveat that the files you copy should match one of the volumes of the 3 provided sizes in the playlist directory. 
 
 We know for certain that Ubuntu versions older than 22 do not have XRootD available through `apt`, so please be warned that this may be the case as well for your operating system. We have noticed in testing that some package managers where you may get ROOT from (e.g. homebrew) will give you XRootD as well without any specific intervention. If you are building ROOT from source, you can pass the build option `builtin_xrootd`, to build XRootD also from source (requires network) during the ROOT build.
+
+
+
 
 ### On a Linux Laptop
 We're going to get (mostly) **binaries** for ROOT, so put it in `~/app/`.  I keep it separate because ROOT stays the same for any number of experiments and applications.
@@ -84,9 +85,6 @@ With `homebrew`:
 ### On one of Fermilab's GPVMs
 Already done for you.  I'll show you how to set up ROOT 6 on the GPVMs on the next page.  If you ever need to do this on your own, research a website by Fermilab called [SciSoft](https://scisoft.fnal.gov/).
 
-## get xrootd
-This is typically done using a package manager and official repositories on SL9 and Fedora. Not sure how it is distributed on MacOS.  Try (sudo) yum install xrootd-client for example.  The executables, especially xrdcp, are not packaged with ROOT itself either in binary or source form.  There is some interdependency with root that makes a recent version of xrootd not work with old versions of ROOT and vice verse, because they need to be using the identical version of the API, and maybe even have a library or two in common.
-
 ## Every Time you Start Work
 There are some commands that you will need to run every time you open a new terminal on your laptop or log in to a Fermilab GPVM.  There's a script for this under the `bash` command line, `~/.bashrc` on most laptops and `~/.bash_profile` on the GPVMs, that you can put these commands into.  Just remember that you might have to edit it one day if/when you work on another Fermilab experiment.
 ```
@@ -94,6 +92,13 @@ source $CODE/root/opt/bin/thisroot.sh #Set up ROOT.  On MacOS installed via Home
 ```
 
 Note that if you are working on a minervagpvm, you have not yet setup root, so the third line above is not going to work.
+
+## Get xrdcp from the xrootd-client standalone package
+
+Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching ten.  Unlike streaming, copying the data currently requires the XRootD copy command `xrdcp` available via full external XRootD build, not from within ROOT. ROOT's pre-compiled binaries do not include these runtime commands. More work is needed. For installation information for XRootD, visit [their website](https://xrootd.org/dload.html). Their documentation strongly prefers you use a package manager putting the executables in /usr/bin .  For example, `yum install xrootd-client` on AlmaLinux, assuming you have sudo access).   If you have experience, you can get the RPM manager to install in alternate location like your home directory (if you don't have sudo access) or even build from source using familiar cmake commands and put wherever you want.  There are signs that an installation of xrdcp in /usr/bin and simultaneously having version of root you installed separately in your LD_LIBRARY_PATH, may accidentally have xrdcp try to use an incompatible ROOT build of the xrootd library.
+
+Rik suspects the xrootd streaming interface built into ROOT could be scripted to stream and simple write with the same bottom line of having a local copy.  Then one could skip the xrdcp install.  A search engine did not quickly reveal this functionality.   Let us know if you learn this is a thing.
+
 
 ## Let's download the input files you need for the tutorial in advance.
 
