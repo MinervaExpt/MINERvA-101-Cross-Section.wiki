@@ -87,22 +87,11 @@ So to bring this all together, imagine you are coming back to this from a fresh 
 0.  Create two or three shells, one to run (from Documents or doc), one to edit code (cd to MINERvA101/MINERvA-101-Cross-Section), and one to build (cd to MINERvA101/opt/build)
 1.  In each shell, set up ROOT by sourcing <pathToRoot>/bin/thisroot.sh or a version appropriate to a GVPM or other pre-configured environment.
 2.  Also set up the MINERvA software <pathToTutorialArea>/opt/bin/setup.sh. (or create one setup script to do 2. and 3. at once).
-3.  In the edit shell, make the edits, then in the compile shell type make install, then in the run shell runEventLoop playlistData.txt playlistMC.txt
-4.  Fix compile errors of course, and then see that you get a "Success" message.
+3.  In the edit shell, make the edits, then in the compile shell type make install, then in the run shell MNV101_SKIP_SYST=1 and runEventLoop MAD_minervame1A_DATA_short.txt MAD_minervame1A_MC_short.txt
+4.  Fix compile errors of course, rinse, repeat.  Then see that you get a "Success" message.
 
 Remove the things below when I'm sure this is right.
 
-Once you have the reconstruction ingredients (for simulation and data) installed (and built: recall you have to rebuild after any changes you want to test), you're ready to use the majority of `runEventLoop`! In a new shell:
-1. Set up ROOT. This might be automatic on your personal laptop. On the MINERvA GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
-2. `source <pathToTutorialArea>/opt/bin/setup.sh` - Do this every time you open a new terminal or log into a GPVM to work on this project
-3. Create a working directory that is not in the source code directory of the build area. On my laptop, I put this in `Documents/MINERvA101`. On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
-4. Create a "playlist" text file that will tell `runEventLoop` where to find the local tuple files you are working with (if you're not streaming them through the xrootd paths). The files provided in the `opt/etc/playlists` area are examples of these for streaming all or a subset of the playlist.
-5. `runEventLoop --help` to get a summary of how it works.
-6. Test your event loop with shorter file lists and systematics off:
-    - Turn off systematics with `export MNV101_SKIP_SYST=1`
-    - Generate truncated playlists like the example of the short streaming playlists provided in the area, but for your local files if you are using them.
-    - If you are streaming and need a shorter playlist from full files `tail -n 5 <Playlist>_<MC/Data>.txt > short<MC/Data>.txt` will grab the last five lines of the input file.
-7. Now `runEventLoop shortData.txt shortMC.txt`. Do you get a message that says "Success" at the end? If not, ask for help from the instructor.
 
 In "The Solution" are the root files which you can open and to which you can compare your results.
 
@@ -127,6 +116,8 @@ Now, let's look at some of the histograms you produced to make sure they're not 
 
 You should see something like this, with potentially different statistics:
 [[exampleEventLoopDATAHistogram.png]]
+
+Do the same for the data file and see it also has stuff in it.
 
 ### Comments on code
 
@@ -187,3 +178,18 @@ By the incompleteness of the reweighting, the true event rate can potentially be
 However, the bias may exist in the efficiency denominator itself, and carry through an MC-only extraction to where your result doesn't match the underlying model exactly. This is where it may become useful to carry around the true event rate separately from the efficiency denominator. This will allow you to know what the model predicts from inside your code for comparisons, but also still check that everything for the cross section extraction is filled correctly. It should be filled at the same moment and for the same events as the efficiency denominator, but only be weighted by the weights meant to achieve the CV model tune of the neutrino interactions, and not correct for GEANT/detector mismodelings. As noted above, we are developing an example of how to carry this around.
 
 ### Next: [[Exercise B: The Closure Test]]
+
+
+# Debris from editing, ignore
+
+Once you have the reconstruction ingredients (for simulation and data) installed (and built: recall you have to rebuild after any changes you want to test), you're ready to use the majority of `runEventLoop`! In a new shell:
+1. Set up ROOT. This might be automatic on your personal laptop. On the MINERvA GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
+2. `source <pathToTutorialArea>/opt/bin/setup.sh` - Do this every time you open a new terminal or log into a GPVM to work on this project
+3. Create a working directory that is not in the source code directory of the build area. On my laptop, I put this in `Documents/MINERvA101`. On the GPVMs, I use `/exp/minerva/data/users/$USER/MINERvA101`.
+4. Create a "playlist" text file that will tell `runEventLoop` where to find the local tuple files you are working with (if you're not streaming them through the xrootd paths). The files provided in the `opt/etc/playlists` area are examples of these for streaming all or a subset of the playlist.
+5. `runEventLoop --help` to get a summary of how it works.
+6. Test your event loop with shorter file lists and systematics off:
+    - Turn off systematics with `export MNV101_SKIP_SYST=1`
+    - Generate truncated playlists like the example of the short streaming playlists provided in the area, but for your local files if you are using them.
+    - If you are streaming and need a shorter playlist from full files `tail -n 5 <Playlist>_<MC/Data>.txt > short<MC/Data>.txt` will grab the last five lines of the input file.
+7. Now `runEventLoop shortData.txt shortMC.txt`. Do you get a message that says "Success" at the end? If not, ask for help from the instructor.
