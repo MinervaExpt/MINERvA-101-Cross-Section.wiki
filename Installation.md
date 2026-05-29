@@ -54,11 +54,9 @@ cmake ../../MINERvA-101-Cross-Section/bootstrap -DCMAKE_INSTALL_PREFIX=`pwd`/.. 
 make install
 ```
 
-WARNING for Developers of MINERvA code (MAT/MAT-MINERvA/etc.): The bootstrap build includes these as external projects on a specific branch. To develop on a different branch, as is recommended, the change needs to be in the `MINERvA-101-Cross-Section/bootstrap/CMakeLists.txt`. The CMake and make commands need to be run to ensure that the builder knows that the local version is on the new branch. The branch may need to exist in the remote repository before the new CMake and make commands are run, as I believe it grabs the remote branch if the local has changed branches. This is untested.
-
 5. Finally, set up the newly built tutorial
 ```
-source ../bin/setup.sh #full path will be /path/to/MINERvA101/opt/bin/setup.sh
+source ../bin/setup.sh #full path will be <app directory>/MINERvA101/opt/bin/setup.sh
 ```
 Every time you open a new shell to work on this tutorial, you will first need to setup root (the first step on this page), followed by the tutorial itself using this setup script. If everything built successfully and you were able to setup correctly, you should be able to just run:
 ```
@@ -68,12 +66,9 @@ Without any arguments, you will get a help message about the different data and 
 
 ## Download the input files finish setting them up.
 
-If you have not done this yet, go back and do it here [[Prerequisites#lets-download-the-input-files-you-need-for-the-tutorial-in-advance]] .  In that step, we recommended keeping those large files with the documents and separate from the code and executables, which may or may not also be on a different file system for safety.
+If you have not done this yet, go back and do it [[here|Prerequisites#lets-download-the-input-files-you-need-for-the-tutorial-in-advance]].  In that step, we recommended keeping those large files with the documents and separate from the code and executables, which may or may not also be on a different file system for safety.
 
 The runEventLoop command above won't do anything without input files in the right location.   We are going to finish making links and things now that the rest of the software is built.
-
-The 
-
 
 ```
 cd <app directory>/MINERvA101/opt/etc
@@ -90,18 +85,17 @@ ls -1 /Full/Path/To/Doc/data/* > MAD_minervame1A_DATA_short.txt
 ls -1 /Full/Path/To/Doc/mc/* > MAD_minervame1A_MC_short.txt
 ```
 
-Here we've suggested a naming convention MAD = MINERvA something something, minervame1A is the earliest 1/10th of the ME neutrino mode running, DATA or MC, and short because these are just the last five files from me1A for fast prototyping.   And I'm using a syntax of ls that generates full pathnames, not relative pathnames, which you can change to suit your setup.
+Here we've suggested a naming convention MAD = MasterAnaDev (the tool used to produce these files), minervame1A is the playlist which consists of the earliest 1/10th of the ME neutrino mode running, DATA or MC, and short because these are just the last five files from me1A for fast prototyping. And I'm using a syntax of ls that generates full pathnames, not relative pathnames, which you can change to suit your setup.
 
-Doing multiple versions of an analysis against the same input files ? Need to put them on a different (shared? mounted across network?) disk for some practical reason ?  So of course do that instead.
+If you need to put the files themselves on a different (shared? mounted across network?) disk for some practical reason, you can of course do that instead and keep the playlists of text files that point to them in your working directory.
 
-By the way, the tutorial comes with the streaming version of these inputs, even though we don't recommend it for the tutorial for performance reasons.  They are in MINERvA101/opt/etc/playlists and you can inspect how they might work.  What we had you download is literally the last five files from these two playlists which is why I gave the name short to the file above.  With this information, you can imagine how to expand to use the entire data set streaming or downloaded after the tutorial is done and when you are ready to start your real project.
+By the way, the tutorial comes with the streaming version of these inputs, even though we don't recommend it for the tutorial for performance reasons.  They are in MINERvA101/opt/etc/playlists and you can inspect how they might work. What we had you download is simply the last five files from these two playlists which is why I gave the name short to the file above.  With this information, you can imagine how to expand this to use the entire data set, either through streaming or downloaded, after the tutorial is done and when you are ready to start your real project.
 
 
 
 ## Next: [[Exercise A: The Event Loop]]
 
 Below are some explainers, hints, and debris from old versions of this tutorial
-
 
 
 # Dependencies (3-7 are described/built above)
@@ -147,31 +141,5 @@ The following message is normal after installing each package.  Reflex is a part
 #Hmm, ROOT failed to set up genreflex for some weird reason.  I'll go off and try to find it myself...
 #I don't need Cintex on this platform, so skipping it...
 ```
-
-# Access to Flux, Reweight, and Parameter Files in The Open Data Product
-
-Delete this, its in the prerequisites, saving it here temporarily during the editing process.
-
-These files were tracked internally in MINERvA by CVS and have remain largely stable for quite some time. The instructions in various places reference an ability to access these files through CVS or CVMFS. As part of the open data product, we provide them similarly to the data as described at minerva.fnal.gov/getdata with an ability to get them in the directory OpenData. To download the latest with XRootD, run the following command:
-```
-xrdcp root://fndca1.fnal.gov:1095/pnfs/fnal.gov/usr/minerva/persistent/OpenData/FluxAndReweightFiles/FluxAndReweightFiles_Tarred_Feb_20_2026_1145_FNALTime.tgz <copyDestination>
-```
-
-Check back occasionally for the latest version. The files are unlikely to change often, but we will do our best to track changes to the product on minerva.fnal.gov/opendata.
-
-
-# Usage
-Rik can't remember why this was here.   Don't delete it yet until I'm sure its not needed.
-
-```
-#Run an example job over XRootD on a MINERvA GPVM. All that changes are the paths, and the setup script for ROOT should be a `thisroot.sh` as discussed previously.
-#These list of files are large and take awhile to run over XRootD. Exercise-A will utilize the shortened the input lists for testing, as well as discuss utilizing a local version of the input data which runs much faster and is strongly recommended where possible. 
-~/app/MINERvA101/opt/build$ cd ~/Documents/MINERvA101
-~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setupROOT6OnGPVMs.sh
-~/Documents/MINERvA101$ source ~/app/MINERvA101/opt/bin/setup.sh
-
-~/app/installExampleMINERvA101/test$ runEventLoop ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_DATA_xrd.txt ~/app/installExampleMINERvA101/opt/etc/playlists/MAD_minervame1A_MC_xrd.txt
-```
-
 
 ### Next: [[Exercise A: The Event Loop]]
