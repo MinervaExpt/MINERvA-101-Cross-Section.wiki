@@ -77,7 +77,7 @@ Note that if you are working on a minervagpvm, you have not yet setup root, so t
 Due to the running speed over XRootD streaming, it is highly recommended to copy the files locally to run as it can speed things up by factors approaching ten. Unlike streaming, copying the data currently requires the XRootD copy command `xrdcp` available via full external XRootD build, not from within ROOT. ROOT's pre-compiled binaries do not include these runtime commands. More work is needed. For installation information for XRootD, visit [their website](https://xrootd.org/dload.html). Their documentation strongly prefers you use a package manager putting the executables in /usr/bin (for example, `yum install xrootd-client` on AlmaLinux, assuming you have sudo access). If you have experience, you can get the RPM manager to install in alternate location like your home directory (if you don't have sudo access) or even build from source using familiar cmake commands and put it wherever you want.  There are signs that an installation of xrdcp in /usr/bin and simultaneously having the version of root you installed separately in your LD_LIBRARY_PATH may accidentally have xrdcp try to use an incompatible ROOT build of the xrootd library.
 
 Ubuntu versions 22.04 and newer can install the xrootd-client easily with `apt`, which should give you the `xrdcp` command:
-`sudo apt install xrootd-client`
+```sudo apt install xrootd-client```
 
 For older versions of Ubuntu (and MacOS), we found a workaround using miniconda to get the xrootd-client and then symlinking from miniconda to your base environment:
 ```
