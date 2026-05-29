@@ -1,4 +1,8 @@
 
+In this exercise, you will do a normal task of adding a new variable and creating new histogram(s) from existing code so that you can study and possibly unfold a cross section for that new variable.  We took these lines out of the original code so that you would add them back in. The existing variable that is your example is pz, the component of the muon momentum in the direction of the neutrino, the new one central to this tutorial (and the paper) is pT, the component transverse to the neutrino beam.  You also need to instantiate a new type of histogram, and in so doing get a feel for what are the minimum histograms for common tasks.   
+
+This will require modifying exactly two files and a single environment variable.  Thats the idea of the tutorial, make about three modifications, see the result, then make another few, see the next result, and so on until you have the big picture.  The tutorial also has a pathway for just comparing reconstructed events MC to data, and one for extracting a cross section.   The former is a good way to get a quick Look at where the modeling falls down, the latter is the bread and butter of the MINERvA cross section factory operation.
+
 An **event loop** reads independent neutrino interactions and reduces them to some simplified format.  Every data preservation analysis starts with one or more event loops over so-called Tuples.  There are actually other event loops that were used to produce these Tuples, but they have already been run by the MINERvA production team.
 
 Our **macro stage** event loop will reduce Tuples to the ingredients we need for either a **cross section**, or for comparisons between data and simulation under modified simulation hypotheses.  There are many shared ingredients, so both paths will start from the same point up until a designated split point further below. In this tutorial we're going to learn how to run and edit a simple event loop; analyses that produce multi-dimensional cross sections or have other unique computing needs might split their event loops up into more stages by memory requirements or run time.  At the end of this exercise, you'll have a .root file with cross section ingredients from the `runEventLoop` program you updated.
@@ -29,9 +33,9 @@ The DATA histogram will also be unique because it comes from the data sample.  A
 `runEventLoop` calculates the cross section ingredients in one pass over the data and MC samples.  The flux our detector receives changed throughout data taking, so we split our data sample, and our MC sample to match, into flux periods called **playlists**.  We're going to be analyzing the minervame1A playlist throughout this tutorial.  `runEventLoop` is designed to process only 1 playlist at a time, and we have to tell it which files to process on the command line like this:
 ```runEventLoop data.txt mc.txt```
 
-If you hit the TAB key after typing `runEventLoop `, the shell will list suitable file lists.  This is a feature of the **bash shell** called auto-completion.  If you run `runEventLoop` with no arguments, it will tell you about its input and output.  This is typical behavior for programs in UNIX-based operating systems.  If you read its "help text" closely, you'll notice that `runEventLoop` also looks for some environment variables.
+If you hit the TAB key after typing `runEventLoop `, the shell will list suitable file lists.  This is a feature of the **bash shell** called auto-completion.  If you run `runEventLoop` with no arguments, it will tell you about its input and output.  This is typical behavior for programs in UNIX-based operating systems.  If you read its "help text" closely, you'll notice that `runEventLoop` also looks for some environment variables, one of which you are going to use right away.
 
-The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  The event loop is really a loop over systematic Universes from the [MINERvA Analysis Toolkit](https://arxiv.org/abs/2103.08677).  Each Universe triggers a separate analysis with an assumption about our detector or our reconstruction changed.  The event selections made are controlled by a `PlotUtils::Cutter`, and the physics model is reweighted to **MnvTunev1** with a `PlotUtils::Model`.  Histograms are mapped to physics quantities by `PlotUtils::Variable`s.  The `main()` function sets all of them up and delegates the event loops to 1 function for each chain.  All of these things are more or less ready for you.
+The event loop itself is split into loops over 3 **chains** of `TTree`s for data, Monte Carlo, and the so-called "Truth Tree" that's used for the efficiency denominator.  The event loop is really a loop over systematic Universes from the [MINERvA Analysis Toolkit](https://arxiv.org/abs/2103.08677).  Each Universe triggers a separate analysis with an assumption about our detector or our reconstruction changed.  The event selections made are controlled by a `PlotUtils::Cutter`, and the physics model is reweighted to **MnvTunev1** with a `PlotUtils::Model`.  Histograms are mapped to physics quantities by `PlotUtils::Variable`s.  The `main()` function sets all of them up and delegates the event loops to one function for each chain.  All of these things are more or less ready for you, so you can modify localized amounts of code together started without having to learn and modify the other sections until later.
 
 ## Building Exercise A
 Check out the "exerciseA" branch: 
@@ -56,19 +60,34 @@ Without any arguments, you will get a help message about the different data and 
 
 ## Your Task
 
-You need to install the histograms we'll need to extract a cross section.  The histograms need to be created for each physics observable, so make them **member variables** in `util/Variable.h`.  You'll need to do these things for each histogram:
+You need to instantiate the basic histograms we'll need to extract a cross section for each variable inside a class called Variable.h, and you need to add the new variable pT to runEventLoop that the tutorial will guide through completion.  
 
+The first histogram you should create is going to hold the reconstructed data. Both the Cross Section Approach and Data/MC Comparisons care about the reco level distributions. I will refer to these ingredients which do not care about the true variables or signal definitions as "reconstruction ingredients".  These distributions uniquely will be valid for both data and fully simulated MC and compared apples to apples.  The histograms need to be created for each physics observable, so make them **member variables** in `util/Variable.h`.  You'll need to do these things for each histogram:
+
+0. Plan to call it dataHist
 1. Initialize it in `InitializeMCHists()` or `InitializeDataHists()`
 2. `Write()` is in `WriteMC()` or `WriteData()` so it can be plotted in another program
 3. Call `SyncCVHistos()` in `SyncCVHistos()` so that systematics work correctly
 4. `Fill()` it in `runEventLoop.cpp` in a function like `LoopAndFillData()` after a Universe passes the necessary Cuts.
 
-There are a few example histograms that are not cross section ingredients to get you started.
+There are a few example histograms that are not cross section ingredients to get you started, and in fact a commented out version of dataHist is in a few of the above four locations.  Inspect the code and put these in.  
 
-Both the Cross Section Approach and Data/MC Comparisons care about the reco level distributions. I will refer to these ingredients which do not care about the true variables or signal definitions as "reconstruction ingredients". Start first by installing these, **specifically for muon transverse momentum ("pT")** since they are shared between the two split paths this tutorial supports. At the "Split Point" is where the cross section and data/MC comparison approaches separate in these instructions. 
+Now turn your attention to editing runEventLoop.cpp  Here you want to create a new variable for muon transverse momentum pT .  It's a separate story how to get pT from the data files we supply, you can add this variable by copying the lines for pz and changing to pT every where.  The pT bins in the paper we are following (Dan's paper, of the Ruterbories Dans) are {0, 0.075, 0.15, 0.25, 0.325, 0.4, 0.475, 0.55, 0.7, 0.85, 1, 1.25, 1.5, 2.5, 4.5};
 
-A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms? Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
+A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms?  Not until a later exercise, so for now turn that off.   Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
    - e.g. `//I just want to tell whoever is reading my code hello`
+You can see what loops are run in the try block, the only truth loop is LoopAndFillEffDenom() which you can inspect earlier in the code.
+
+A second hint to save running time for now is to turn off most of the systematic uncertainties.  There is a Linux environment variable to do this with a single toggle, because it's such a comment test and development thing for us.  export MNV101_SKIP_SYST=1 
+
+So to bring this all together, imagine you are coming back to this from a fresh login, you would do these literal steps:
+
+0.  Create two or three shells, one to run (from Documents or doc), one to edit code (cd to MINERvA101/MINERvA-101-Cross-Section), and one to build (cd to MINERvA101/opt/build)
+1.  In each shell, set up root by sourcing <pathToRoot>/bin/thisroot.sh or a version appropriate to a GVPM or other pre-configured environment, and also set up the MINERvA software <pathToTutorialArea>/opt/bin/setup.sh. (or create one setup script to rule them all).
+2.  In the edit shell, make the edits, then in the compile shell type make install, then in the run shell runEventLoop playlistData.txt playlistMC.txt
+3.  Fix compile errors of course, and then see that you get a "Success" message.
+
+Remove the things below when I'm sure this is right.
 
 Once you have the reconstruction ingredients (for simulation and data) installed (and built: recall you have to rebuild after any changes you want to test), you're ready to use the majority of `runEventLoop`! In a new shell:
 1. Set up ROOT. This might be automatic on your personal laptop. On the MINERvA GPVMs, `source <pathToTutorialArea>/opt/bin/setupROOT6OnGPVMs.sh`.
