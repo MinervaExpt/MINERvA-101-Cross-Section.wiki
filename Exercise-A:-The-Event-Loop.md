@@ -74,6 +74,8 @@ There are a few example histograms that are not cross section ingredients to get
 
 Now turn your attention to editing runEventLoop.cpp  Here you want to create a new variable for muon transverse momentum pT .  It's a separate story how to get pT from the data files we supply, you can add this variable by copying the lines for pz and changing to pT every where.  The pT bins in the paper we are following (Dan's paper, of the Ruterbories Dans) are {0, 0.075, 0.15, 0.25, 0.325, 0.4, 0.475, 0.55, 0.7, 0.85, 1, 1.25, 1.5, 2.5, 4.5};
 
+One more addition you can get by searching for pz and copying lines.  In Variable.h you made a histogram that didn't exist before, so in runEventLoop of course you have to call the method to fill that particular one (for each variable).  Search runEventLoop.cpp for examples of FillUniverse.   They have the form var->someHist->FillUniverse(universe, function returning some value, some weight); You made a object called dataHist, and because it is data, you would normally return a weight of 1.0, all other syntax is the same.   Where does it go ?   In the TODO section of the function LoopAndFillData.
+
 A hint to save some code running time: Do you need to run the truth loop when only filling these reconstruction histograms?  Not until a later exercise, so for now turn that off.   Recall: in C++, you can turn a line of code into a comment by preceding it with `//`
    - e.g. `//I just want to tell whoever is reading my code hello`
 You can see what loops are run in the try block, the only truth loop is LoopAndFillEffDenom() which you can inspect earlier in the code.
