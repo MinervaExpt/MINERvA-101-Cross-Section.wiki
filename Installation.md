@@ -58,9 +58,9 @@ WARNING for Developers of MINERvA code (MAT/MAT-MINERvA/etc.): The bootstrap bui
 
 5. Finally, set up the newly built tutorial
 ```
-source /exp/minerva/app/users/$USER/MINERvA101_2025/opt/bin/setup.sh
+source ../bin/setup.sh #full path will be /path/to/MINERvA101/opt/bin/setup.sh
 ```
-If everything built successfully and you were able to source the setup script, you should be able to just run:
+Every time you open a new shell to work on this tutorial, you will first need to setup root (the first step on this page), followed by the tutorial itself using this setup script. If everything built successfully and you were able to setup correctly, you should be able to just run:
 ```
 runEventLoop
 ```
