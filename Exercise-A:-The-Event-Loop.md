@@ -83,9 +83,10 @@ A second hint to save running time for now is to turn off most of the systematic
 So to bring this all together, imagine you are coming back to this from a fresh login, you would do these literal steps:
 
 0.  Create two or three shells, one to run (from Documents or doc), one to edit code (cd to MINERvA101/MINERvA-101-Cross-Section), and one to build (cd to MINERvA101/opt/build)
-1.  In each shell, set up root by sourcing <pathToRoot>/bin/thisroot.sh or a version appropriate to a GVPM or other pre-configured environment, and also set up the MINERvA software <pathToTutorialArea>/opt/bin/setup.sh. (or create one setup script to rule them all).
-2.  In the edit shell, make the edits, then in the compile shell type make install, then in the run shell runEventLoop playlistData.txt playlistMC.txt
-3.  Fix compile errors of course, and then see that you get a "Success" message.
+1.  In each shell, set up ROOT by sourcing <pathToRoot>/bin/thisroot.sh or a version appropriate to a GVPM or other pre-configured environment.
+2.  Also set up the MINERvA software <pathToTutorialArea>/opt/bin/setup.sh. (or create one setup script to do 2. and 3. at once).
+3.  In the edit shell, make the edits, then in the compile shell type make install, then in the run shell runEventLoop playlistData.txt playlistMC.txt
+4.  Fix compile errors of course, and then see that you get a "Success" message.
 
 Remove the things below when I'm sure this is right.
 
