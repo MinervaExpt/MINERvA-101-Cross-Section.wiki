@@ -77,4 +77,9 @@ Solution: Copy `backgroundStack.py` to your working directory and run it like th
 ```
 libCPyCppyy.so: undefined symbol: PyErr_GetRaisedException
 ```
-For some reason, the binary installation of ROOT 6.38.x for AL9 is build against Python 3.12 , but AL9 is shipped with Python 3.9 .  You can install 3.12 in parallel by hand direct from python or with the AL9 package manager: (sudo) yum -y install python3.12 python 3.12-devel python3.12-scipy python3.12-numpy (and other options).  Then you need to put the resulting /usr/lib64/python3.12 in your LD_LIBRARY_PATH and invoke python as python3.12 .
+For some reason, the binary installation of ROOT 6.38.x for AL9 is build against Python 3.12 , but AL9 is shipped with Python 3.9 .  This kind of thing may persist in the future if ROOT gets ahead of the python shipped with certain distributions.  You can snoop this out with these two commands:
+```
+root-config --python-version
+python --version
+```
+Are they not almost the same?  A solution is you can install 3.12 (or some later version) in parallel by hand direct from python or with the AL9 package manager: (sudo) yum -y install python3.12 python 3.12-devel python3.12-scipy python3.12-numpy (and other options).  Then you need to put the resulting /usr/lib64/python3.12 in your LD_LIBRARY_PATH and invoke python as python3.12 .  The particular version encountered here seems to be a specific mistake on the part of the ROOT packaging team, because effectively this version of root doesn't work on this version of AL9.   But it could happen generically too.
