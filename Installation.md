@@ -64,6 +64,28 @@ runEventLoop
 ```
 Without any arguments, you will get a help message about the different data and MC playlists you can use as input, confirming that the tutorial was set up correctly. 
 
+## Loading MAT & MAT-MINERvA libraries in ROOT
+
+We also need to add one more file to tell ROOT to load the libraries we built in the previous step. Something called the dynamic linker does this when we compile a program, but scripts and interpreters need specialized help. So, we're going to create a ROOT configuration file specific to this MINERvA setup. Name the file `.rootlogon.C` and place it in your home directory ( `~/.rootlogon.C` ), which ensures that ROOT can find it everytime it runs. 
+```
+{
+  if( gSystem->Getenv("PLOTUTILSROOT") )
+  {
+    string newpath = string(gROOT->GetMacroPath()) + ":" + string("${PLOTUTILSROOT}/../bin" );
+    gROOT->SetMacroPath( newpath.c_str() );
+    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include" );
+    gInterpreter->AddIncludePath( "${PLOTUTILSROOT}/../include/PlotUtils" );
+    std::vector<std::string> packages = { "MAT", "MAT-MINERvA" };
+    for(const std::string& package: packages)
+    {
+      gSystem->Load( gSystem->ExpandPathName(("$PLOTUTILSROOT/lib" + package + ".so").c_str()) );
+    }
+  }
+}
+
+```
+Alternatively you could place it somewhere in your `$DOCS` area, but then certain scripts will only work if run from the same directory where the `.rootlogon.C` is located. 
+
 ## Download the input files finish setting them up.
 
 If you have not done this yet, go back and do it [[here|Prerequisites#lets-download-the-input-files-you-need-for-the-tutorial-in-advance]].  In that step, we recommended keeping those large files with the documents and separate from the code and executables, which may or may not also be on a different file system for safety.
