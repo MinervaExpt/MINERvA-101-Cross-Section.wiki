@@ -90,8 +90,11 @@ conda create -n xrootd-env -c conda-forge xrootd
 ln -s ~/miniconda3/envs/xrootd-env/bin/xrdcp ~/.local/bin/xrdcp 
 ```
 
-The same instructions should work on macOS (untested), just replace the wget line with:
+The same instructions work on macOS, just replace the wget line with:
 ```curl -O https://repo.anaconda.com/miniconda/Miniconda3-latest-MacOSX-x86_64.sh```
+
+OR with `homebrew` simply run: 
+```brew install xrootd```
 
 Rik also suspects the xrootd streaming interface built into ROOT could be scripted to stream and simple write with the same bottom line of having a local copy.  Then one could skip the xrdcp install.  A search engine did not quickly reveal this functionality.   Let us know if you learn this is a thing.
 
