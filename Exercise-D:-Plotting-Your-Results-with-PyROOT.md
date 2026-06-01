@@ -1,5 +1,7 @@
 New prerequisite:  Solution: make sure you run in a directory with a `.rootlogon.C` file like the one in <your MINERVA101 area>/MAT/setup/.rootlogon.C or in your home directory, or cutpaste the core text into one you already have and use in your home directory.   Just copy it into the directory you are running in.
 
+The script used here uses the python bindings with both ROOT and the MAT and MAT-MINERvA libraries.  There is a FAQ at the bottom because if everything before now works, the python installation (often version skew) can trip you up here.  If this doesn't work out of the box, compare your python error message with the ones in the FAQ to decide how to proceed.
+
 We're not quite done yet because we don't just publish .root files for other researchers to look at.  We publish **plots**, graphical representations of histograms.  A plot might display only a certain bin range, display multiple histograms together, or split a multi-dimensional histogram into multiple 1D histograms.
 
 We separate _plotting_ from _histogram filling_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms earlier, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
