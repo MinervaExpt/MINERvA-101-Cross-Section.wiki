@@ -1,3 +1,5 @@
+New prerequisite:  Solution: make sure you run in a directory with a `.rootlogon.C` file like the one in <your MINERVA101 area>/MAT/setup/.rootlogon.C or in your home directory, or cutpaste the core text into one you already have and use in your home directory.   Just copy it into the directory you are running in.
+
 We're not quite done yet because we don't just publish .root files for other researchers to look at.  We publish **plots**, graphical representations of histograms.  A plot might display only a certain bin range, display multiple histograms together, or split a multi-dimensional histogram into multiple 1D histograms.
 
 We separate _plotting_ from _histogram filling_ in MINERvA analyses because plotting is usually a lot faster than the event loop.  Imagine rerunning `runEventLoop` with full systematics just to change the units on your x axis from "GeV" to "GeV/c"!  We produced histograms earlier, and we've turned them into quick-and-dirty plots during the closure test and warping studies.  But for publication-quality plots, interactive ROOT sessions aren't usually enough.  You might have to worry about:
@@ -61,7 +63,8 @@ Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUti
 Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvVertErrorBand
 Error in <TInterpreter::TCling::AutoLoad>: failure loading library libG__PlotUtilsDict.so for PlotUtils::MnvVertErrorBand
 ```
-Solution: make sure you run in a directory with a `.rootlogon.C` file like the one in [[Prerequisites]]
+Solution: make sure you run in a directory with a `.rootlogon.C` file like the one in <your MINERVA101 area>/MAT/setup/.rootlogon.C .  
+
 
 2. I get a message about ROOT not being a module:
 ```
@@ -69,3 +72,9 @@ from ROOT import *
 ImportError: No module named ROOT
 ```
 Solution: Copy `backgroundStack.py` to your working directory and run it like this instead: `python3 backgroundStack.py`.  The problem is that your ROOT installation was built against python3, but your system `python` command points to python 2.  I ran out of time to juggle this requirements across platforms.
+
+3.  I get a message about 
+```
+libCPyCppyy.so: undefined symbol: PyErr_GetRaisedException
+```
+For some reason, the binary installation of ROOT 6.38.x for AL9 is build against Python 3.12 , but AL9 is shipped with Python 3.9 .  You can install 3.12 in parallel by hand direct from python or with the AL9 package manager: (sudo) yum -y install python3.12 python 3.12-devel python3.12-scipy python3.12-numpy (and other options).  Then you need to put the resulting /usr/lib64/python3.12 in your LD_LIBRARY_PATH and invoke python as python3.12 .
