@@ -23,7 +23,7 @@ There is a solution branch `Exercise-E-Solution` from which you could find more 
 
 3. At this point, before doing any re-weighting, plot your results with each signal category getting its own curve not stacked on each other.   We'll guide you through a minimalist plot without error bands that can be done on the root command line, and a maximalist plot that draws from a python (in this case, a C++ equivalent is easy) script in the MINERvA framework but includes the error bands and a ratio section.
 
-3a.  Here is the bare minimum to plot.  You could cut and paste these into the root command line environtment, but its better practice to put them in a file you might call plotme.C
+3a.  Here is the bare minimum to plot.  You could cut and paste these into the root command line environment, but it's better practice to put them in a file you might call plotme.C. .   If you are experienced plotting the MC breakdown, you would have done these by inspection like in Example A , except for the POT scale step.
 ```
 {
   // minimum plot script for exercise E
@@ -98,13 +98,15 @@ There is a solution branch `Exercise-E-Solution` from which you could find more 
 }
 ```
 
-
-
-The script necessary will be provided in "The Solution" if you are stuck. Your result should appear akin to the following:
-
-
+3b.  The result should look similar to the upper panel below, but without a legend, error band, or ratio panel.  Look back at the script and notice two things.   All these abstracted containers got saved to the root file as MNVH1D containers which contain a CV universe and possibly multiple systematic universes.  Accessing the CV universe (the [0] index universe) only requires a syntax identical to any TH1D.  Second, notice that the MINERvA framework saved the accumulated protons on target (POT) the measure of beam delivery for both the data and the MC.  Five lines of code create a normalization factor from the two saved quantities and additional lines scale the MC histograms to the data POT.  This is an absolute minimum step to compare MC to data.  Typically when you run over a whole playlist, there is about 4x POT in the MC compared to data.
 
 [[pTmuRecoComparisonNotStacked.png]]
+
+4.  Let's modify one of MINERvA's plotting scripts to make the plot above with all the extra features.  Grab a copy of <path to code>MINERvA-101-Cross-Section/backgroundStack.py into your doc running directory and rename int inttypeStack.py .  Like above, find the one place with the word background and change it to inttype.  This happens in a loop over all the histograms trying to find 
+
+4a. This is (?) the first time in the tutorial where we are using the Python interface.  
+
+
 
 3. Now, it's time to add some weights. You can add any weights you wish, which will change the populations in both the selected event histograms and the interaction type histograms. We recommend that you make sure it applies to one of the signal categories and makes a shape change, though messing with backgrounds could be interesting/nothing stops you from doing whatever you like.
    * Note that you do not have to keep your binning (or even the variable) the same! This binning was optimized for unfolding in pT, but it is possible that features from your new model are only visible if you change the binning/variable. 
