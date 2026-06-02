@@ -108,13 +108,14 @@ There is a solution branch `Exercise-E-Solution` from which you could find more 
 ```
         double extraweights = 1.0;
         // two big weights saved in the Tuple as seven-element arrays, GENIE-style
-        double tempMaCCQEweight = universe->GetVecElem("truth_genie_wgt_MaCCQE",4);
-        double tempMaCCResweight = universe->GetVecElem("truth_genie_wgt_MaRES",4);
+        // array element index 4 is the +1 sigma weight for each event
+        double weightMaCCQE = universe->GetVecElem("truth_genie_wgt_MaCCQE",4);
+        double weightMaCCRes = universe->GetVecElem("truth_genie_wgt_MaRES",4);
         // a gratuitous scale factor weight set to +20%
-        double tempDISweight = 1.0;
-        if(universe->GetInteractionType()==3)tempDISweight = 1.2;
+        double weightDIS = 1.0;
+        if(universe->GetInteractionType()==3)weightDIS = 1.2;
         // to do, add a call to one of MINERvA's nusystematics-like weight functions
-        if(true)extraweights *= tempMaCCQEweight * tempMaCCResweight * tempDISweight; 
+        if(true)extraweights *= weightMaCCQE * weightMaCCRes * weightDIS; 
 ```
 And in that `const double weight = ` line, multiply by extraweights.  Compile and rerun.  Then replot, and see that the total MC and most of the individual lines are now substantially higher than they were before.  Because this is an inclusive event rate distribution in a simple variable, I've chosen straightforward (and large) cross section weights, and not picked FSI, energy scale, or Geant4-related hadron weights.  One could create a more sophisticated plot that puts the original MC and the modified MC on the same plot, with ratios and all that.   Is there a weight you want to try out special that you think MINERvA already has ?   Ask your instructor how to find it in a Tuple branch or a MAT-MINERvA function.
 
