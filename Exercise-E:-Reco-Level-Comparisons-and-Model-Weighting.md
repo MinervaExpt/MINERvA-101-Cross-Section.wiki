@@ -14,9 +14,95 @@ Of course, there are also some associated downsides with reco level comparisons 
 This exercise follows the same principles described in [Exercise D](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-D:-Plotting-Your-Results-with-PyROOT), and also begins with the same task described in step 2 of Exercise D (adding truth categories to the event loop), except for the reco-level categories as opposed to breaking apart the cross section. The difference is the focus on the additional task of seeing how truth categories they shift with additional model re-weighting over the details of plotting. 
 
 ## Your task
-1. Your first objective is to add truth categories by interaction type to the signal events selected in `runEventLoop`. Using the background histograms as an example, add a Categorized<> to runEventLoop that breaks the selected events down by `GetInteractionType()`, with categories for "QE", "RES", "DIS", and "2p2h", and "OTH" other to catch anything else. The enumeration of these interaction types is from GENIE.   Unlucky, it changed from MINERvA and GENIE v2 (which originally didn't have the 2p2h type) to GENIE v3, so it's not exactly consistent.  In MINERvA's tuples the first four types are 1, 2, 3, 8 when returned from GetInteractionType().  There is a solution branch `Exercise-E-Solution` from which you could find the mapping. 
+1. Your first objective is to add truth categories by interaction type to the signal events selected in `runEventLoop` and `Variable.h`. Using the background histograms as an example (search on background) and name your new ones inttypeHists and so on.  In `Variable.h` add a Categorized<> to runEventLoop that breaks the selected events down by `GetInteractionType()`, with a map of categories for "QE", "RES", "DIS", and "2p2h", and "OTH" = 0 other to catch anything else.  Notice, this thing is just a container to make it easier to move around, update, and loop through a pile of subcategories, you are seeing this strategy a lot.  It would work to instantiate all of them on their own or design a container a different way.  The downside is that it abstracts what you are working with and it takes experience to see through the abstraction.  Then instantiate the histogram, and follow through with the Write and SyncCVHisto parts, all the time following the background histograms example.
 
-2. Compile your changes and re-run the event loop with the new changes. Your root file should now have additional histograms which are each filled with events of the corresponding interaction type. At this point, before doing any re-weighting, plot your results with each signal category getting its own curve not stacked on each other. The script necessary will be provided in "The Solution" if you are stuck. Your result should appear akin to the following:
+2.  In runEventLoop you are going to ask what is the inttype and call the Fill method.  Find the place where the background histograms are done.  Notice it has a GetCurrent()==2 call to separate the NC from all other backgrounds event by event.   You need a similar thing, but since these are the signal process, it needs to be above the else in the `if(isSignal)` part, not in the block with the background.  The GetInteractionType() in the Tuple stores the GENIE version of the interaction type.  Unlucky, it changed from MINERvA and GENIE v2 (which originally didn't have the 2p2h type) to GENIE v3, so it's not exactly consistent.  In MINERvA's tuples the first four types are 1, 2, 3, 8 when returned from GetInteractionType(), I recommend assigning them to 1, 2, 3, 4 with a final else assigning them to 0.  Note through the abstraction that the background example is going to use this 0,1,2,3,4 and the array access syntax for a container to fill the correct histogram.  Recompile, fix typos, recompile again, and run.   Open the resulting MC file and see you have five new histograms for each variable.  
+There is a solution branch `Exercise-E-Solution` from which you could find more hints.
+
+2a. Side note.  That 2p2h is inttype 8 is a relic of the fact that the 2p2h code was developed for GENIE v2 by MINERvA.  There was not yet an official one assigned, and at the time 8 was the undefined category, so thats what is saved in our Tuples.  The ordering and number of interaction types in GENIE v3 is different and larger.  Or you might want to code up effective definitions like breaking Delta and higher Res, or  DIS into Q2 < 1 GeV2 (and maybe 1 < Q2 < 4 GeV2) and W > 2 GeV2 with the rest some kind of SIS category.  Or make a version that is more like NEUT and NUISANCE, which MINERvA typically doesn't do.   There is nothing magical about the GENIE categories physics wise, only that they refer to specific code paths within GENIE.  The Tuple contains a nearly complete GENIE event record to support what you want to do, and MAT-MINERvA has some examples of using it.
+
+3. At this point, before doing any re-weighting, plot your results with each signal category getting its own curve not stacked on each other.   We'll guide you through a minimalist plot without error bands that can be done on the root command line, and a maximalist plot that draws from a python (in this case, a C++ equivalent is easy) script in the MINERvA framework but includes the error bands and a ratio section.
+
+3a.  Here is the bare minimum to plot.  You could cut and paste these into the root command line environtment, but its better practice to put them in a file you might call plotme.C
+```
+{
+  // minimum plot script for exercise E
+
+  // set some style parameters, if you don't already
+  gROOT->SetStyle("Plain");
+  gStyle->SetOptStat(kFALSE);
+  gStyle->SetOptTitle(kFALSE);
+  gStyle->SetLineWidth(3);
+  gStyle->SetHistLineWidth(3);
+  gStyle->SetHistLineWidth(3);
+  //gStyle->SetMarkerStyle(7);
+  gStyle->SetLabelSize(0.05,"xyz");
+  gStyle->SetTitleSize(0.05,"xyz");
+  gROOT->ForceStyle();
+  
+  // open the files
+  TFile *fdata = new TFile("runEventLoopData.root");
+  TFile *fmc = new TFile("runEventLoopMC.root");
+  
+  // get the POT to scale the MC to the data
+  double mcPOT = ((TParameter<double>*)fmc->Get("POTUsed"))->GetVal();
+  double dataPOT = ((TParameter<double>*)fdata->Get("POTUsed"))->GetVal();
+  
+  // get the subset of histograms and draw each one
+  PlotUtils::MnvH1D *pTmu_data = (PlotUtils::MnvH1D*)fdata->Get("pTmu_data");
+
+  // draw the data
+  pTmu_data->Draw("E");
+  pTmu_data->GetXaxis()->SetTitle("reconstructed muon transverse momentum (GeV/c)");
+  pTmu_data->GetYaxis()->SetTitle("events per bin (not scaled by width)");
+
+  // draw the MC histograms
+  PlotUtils::MnvH1D *pTmu_mcdata = (PlotUtils::MnvH1D*)fmc->Get("pTmu_data");
+  pTmu_mcdata->Scale(dataPOT/mcPOT);
+  pTmu_mcdata->SetLineColor(kRed+2);
+  pTmu_mcdata->Draw("HIST SAME");
+
+  PlotUtils::MnvH1D *pTmu_inttype_QE = (PlotUtils::MnvH1D*)fmc->Get("pTmu_inttype_QE");
+  pTmu_inttype_QE->Scale(dataPOT/mcPOT);
+  pTmu_inttype_QE->SetLineColor(kOrange+8);
+  pTmu_inttype_QE->Draw("HIST SAME");
+  
+  PlotUtils::MnvH1D *pTmu_inttype_RES = (PlotUtils::MnvH1D*)fmc->Get("pTmu_inttype_RES");
+  pTmu_inttype_RES->Scale(dataPOT/mcPOT);
+  pTmu_inttype_RES->SetLineColor(kBlue+2);
+  pTmu_inttype_RES->Draw("HIST SAME");
+
+  PlotUtils::MnvH1D *pTmu_inttype_DIS = (PlotUtils::MnvH1D*)fmc->Get("pTmu_inttype_DIS");
+  pTmu_inttype_DIS->Scale(dataPOT/mcPOT);
+  pTmu_inttype_DIS->SetLineColor(kGreen+3);
+  pTmu_inttype_DIS->Draw("HIST SAME");
+
+  PlotUtils::MnvH1D *pTmu_inttype_2p2h = (PlotUtils::MnvH1D*)fmc->Get("pTmu_inttype_2p2h");
+  pTmu_inttype_2p2h->Scale(dataPOT/mcPOT);
+  pTmu_inttype_2p2h->SetLineColor(kOrange+1);
+  pTmu_inttype_2p2h->Draw("HIST SAME");
+
+  PlotUtils::MnvH1D *pTmu_inttype_OTH = (PlotUtils::MnvH1D*)fmc->Get("pTmu_inttype_OTH");
+  pTmu_inttype_OTH->Scale(dataPOT/mcPOT);
+  pTmu_inttype_OTH->SetLineColor(kGray+1);
+  pTmu_inttype_OTH->Draw("HIST SAME");
+
+  PlotUtils::MnvH1D *pTmu_inttype_BKG = (PlotUtils::MnvH1D*)fmc->Get("pTmu_background_NC");
+  pTmu_inttype_BKG->Scale(dataPOT/mcPOT);
+  pTmu_inttype_BKG->SetLineColor(kGray+2);
+  pTmu_inttype_BKG->Draw("HIST SAME");
+
+
+  // add minimum labels
+  
+}
+```
+
+
+
+The script necessary will be provided in "The Solution" if you are stuck. Your result should appear akin to the following:
+
+
 
 [[pTmuRecoComparisonNotStacked.png]]
 
