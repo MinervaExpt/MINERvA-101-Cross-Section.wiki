@@ -127,7 +127,13 @@ Notice we are doing a typical C++ thing of encapsulating and reusing code.  At t
 
 ### Split Point!!!
 
-If you are carrying through the data/MC comparison portion of this tutorial, jump to [Exercise E](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-E:-Reco-Level-Comparisons-and-Model-Weighting). Otherwise continue on here. Now you are going to finish adding the cross section ingredients, and rerunning the code to have them filled.
+If you are carrying through the data/MC comparison portion of this tutorial, jump to [Exercise E](https://github.com/MinervaExpt/MINERvA-101-Cross-Section/wiki/Exercise-E:-Reco-Level-Comparisons-and-Model-Weighting). 
+
+THE half-day 3 JUNE 2026 version of the tutorial will almost all go to [Exercise E] !
+
+## Continue to add the next cross section ingredients.
+
+Otherwise continue on here. Now you are going to finish adding the cross section ingredients the efficiency numerator and denominator and the migration matrix, and rerunning the code to have them filled.  Note, some of the steps may not be fully updated yet to the latest MINERvA data and software release, but will be soon.
 
 Once you have the cross section ingredients installed, you're ready to use ALL of `runEventLoop`. The instructions for running the event loop are essentially the same as above. As before, in a new shell:
 1. Set up ROOT.  This might be automatic on your personal laptop.  On the GPVMs, `source /path/to/opt/bin/setupROOT6OnGPVMs.sh`.
