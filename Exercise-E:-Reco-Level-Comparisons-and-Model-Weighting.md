@@ -122,7 +122,7 @@ And in that `const double weight = ` line, multiply by extraweights.  Compile an
 6. This is the end of the tutorial.  Things you might do on your own:  expand to use a whole playlist or all playlists, add a different inclusive variable to pzmu and pTmu, add different weights and unfold (warping tests) to see if you get the same answer, or put the reco distributions into a chi2 test.  From here you can design (with the help of Ph.D. student and PostDoc code examples in the MINERvA git area) your analysis of interest.
 
 
-// debris from editing the wiki, will be deleted or incorporated above
+## debris from editing the wiki, will be deleted or incorporated above
 
 You can add any weights you wish, which will change the populations in both the selected event histograms and the interaction type histograms. We recommend that you make sure it applies to one of the signal categories and makes a shape change, though messing with backgrounds could be interesting/nothing stops you from doing whatever you like.
    * Note that you do not have to keep your binning (or even the variable) the same! This binning was optimized for unfolding in pT, but it is possible that features from your new model are only visible if you change the binning/variable. 
