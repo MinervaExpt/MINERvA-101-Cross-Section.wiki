@@ -85,3 +85,5 @@ root-config --python-version
 python --version
 ```
 Are they not almost the same?  A solution is you can install 3.12 (or some later version) in parallel by hand direct from python or with the AL9 package manager: (sudo) yum -y install python3.12 python 3.12-devel python3.12-scipy python3.12-numpy (and other options).  Then you need to put the resulting /usr/lib64/python3.12 in your LD_LIBRARY_PATH and invoke python as python3.12 .  The particular version encountered here seems to be a specific mistake on the part of the ROOT packaging team, because effectively this version of root doesn't work on this version of AL9.   But it could happen generically too.
+
+4. Runtime library is missing libtiff (on Ubuntu) causes runtime crash, not complier error.  Just need to install it `sudo apt install libtiff6`
